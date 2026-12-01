@@ -53,13 +53,16 @@ class RiskConfig:
     max_positions: int = 2              # 동시에 보유할 최대 종목 수
     max_trades_per_day: int = 10
     reentry_cooldown_min: int = 10      # 같은 종목 청산 후 재진입 대기시간
-    commission_pct: float = 0.015       # 매수/매도 각각 수수료(%) — 증권사마다 다름
+    commission_pct: float = 0.01        # 매수/매도 각각 수수료(%) — 나무 API 기본 0.01%, 증권사마다 다름
     sell_tax_pct: float = 0.20          # 매도 시 증권거래세(%) — 연도/시장별로 확인할 것
 
 
 @dataclass
 class ScreenerConfig:
-    candidates_from_volume_rank: int = 30   # 거래량 상위 몇 종목을 후보로 볼지
+    candidates_from_volume_rank: int = 30   # (한투) 거래량 상위 몇 종목을 후보로 볼지
+    candidates_from_news: int = 25          # 뉴스에 많이 나온 종목 몇 개를 후보로 볼지
+    # 오늘 '움직이는 종목'을 찾을 때 쓰는 뉴스 검색어
+    discover_queries: tuple = ("특징주", "급등", "강세 종목", "상한가", "수주 공시", "거래량 급증")
     watch_count: int = 5                    # 최종적으로 감시할 종목 수
     min_price: int = 2_000
     max_price: int = 200_000
@@ -88,6 +91,15 @@ class KisConfig:
 
 
 @dataclass
+class NhConfig:
+    """NH투자증권 나무 PLUG (www.nhplug.com)"""
+    app_key: str = ""
+    app_secret: str = ""
+    account_no: str = ""        # 비워두면 계좌목록에서 자동 선택 (모의=03, 실전=01/02)
+    mock: bool = True           # True = 모의투자 서버 (기본값!)
+
+
+@dataclass
 class NaverConfig:
     client_id: str = ""
     client_secret: str = ""
@@ -95,6 +107,8 @@ class NaverConfig:
 
 @dataclass
 class Settings:
+    broker: str = "nh"          # "nh"(나무증권) 또는 "kis"(한국투자증권)
+    nh: NhConfig = field(default_factory=NhConfig)
     kis: KisConfig = field(default_factory=KisConfig)
     naver: NaverConfig = field(default_factory=NaverConfig)
     strategy: StrategyConfig = field(default_factory=StrategyConfig)
@@ -108,6 +122,13 @@ class Settings:
 def load_settings(dotenv_path: str = ".env") -> Settings:
     _load_dotenv(dotenv_path)
     s = Settings()
+    s.broker = _env("BROKER", s.broker).lower()
+    s.nh = NhConfig(
+        app_key=_env("NH_APP_KEY", ""),
+        app_secret=_env("NH_APP_SECRET", ""),
+        account_no=_env("NH_ACCOUNT_NO", ""),
+        mock=_env("NH_MOCK", True),
+    )
     s.kis = KisConfig(
         app_key=_env("KIS_APP_KEY", ""),
         app_secret=_env("KIS_APP_SECRET", ""),
@@ -124,6 +145,8 @@ def load_settings(dotenv_path: str = ".env") -> Settings:
     r.daily_max_loss = _env("DAILY_MAX_LOSS", r.daily_max_loss)
     r.budget_per_trade = _env("BUDGET_PER_TRADE", r.budget_per_trade)
     r.max_positions = _env("MAX_POSITIONS", r.max_positions)
+    r.commission_pct = _env("COMMISSION_PCT", r.commission_pct)
+    r.sell_tax_pct = _env("SELL_TAX_PCT", r.sell_tax_pct)
     st = s.strategy
     st.take_profit_pct = _env("TAKE_PROFIT_PCT", st.take_profit_pct)
     st.stop_loss_pct = _env("STOP_LOSS_PCT", st.stop_loss_pct)

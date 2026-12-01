@@ -1,5 +1,6 @@
 """브로커(증권사) 연결.
 
+- NhBroker    : NH투자증권 나무 PLUG Open API (모의투자/실전)  ← 기본
 - KisBroker   : 한국투자증권 Open API (모의투자/실전)
 - PaperBroker : 내 컴퓨터 안에서만 가짜로 체결 (백테스트·드라이런용)
 """
@@ -14,7 +15,7 @@ from typing import Protocol
 
 import requests
 
-from .config import KisConfig
+from .config import KisConfig, NhConfig
 from .models import Bar
 
 log = logging.getLogger(__name__)
@@ -243,6 +244,10 @@ class PaperBroker:
             return self.price_source.volume_rank()
         return []
 
+    def warning_reason(self, code: str) -> str:
+        fn = getattr(self.price_source, "warning_reason", None)
+        return fn(code) if fn else ""
+
     def buy_market(self, code: str, qty: int) -> float | None:
         price = self.get_price(code) * (1 + self.slippage_pct / 100)
         if price * qty > self.cash:
@@ -261,3 +266,230 @@ class PaperBroker:
 
     def get_cash(self) -> float:
         return self.cash
+
+
+# --------------------------------------------------------------------------
+# NH투자증권 나무 (PLUG Open API) — https://www.nhplug.com/llms.txt (명세 261015 기준)
+# --------------------------------------------------------------------------
+class NhBroker:
+    """나무증권 PLUG REST API.
+
+    - 모든 호출: POST + {"Input_0": {...}} / 응답 Output_0, Output_1 … + rsp_cd, rsp_msg
+    - 토큰은 운영 서버(api)에서만 발급되고, 모의투자(moapi)에서도 같은 토큰을 씀
+    - 토큰 재발급 = 보안 알림 → 24시간 파일 캐시, 401일 때만 재발급
+    - 초당 5건 제한 → 초당 4건으로 스로틀
+    - 분봉 API가 없어서 '당일시간대별체결'을 1분 단위로 묶어서 분봉을 만듦
+    - 거래량 순위 API가 없음 → 종목 후보는 뉴스에서 찾음 (screener 참고)
+    """
+    LIVE_URL = "https://api.nhplug.com:8443"
+    MOCK_URL = "https://moapi.nhplug.com:8443"
+    TOKEN_CACHE = ".nh_token.json"
+
+    def __init__(self, cfg: NhConfig):
+        if not (cfg.app_key and cfg.app_secret):
+            raise ValueError("NH_APP_KEY / NH_APP_SECRET 을 .env 에 넣어주세요 (www.nhplug.com 에서 발급)")
+        self.cfg = cfg
+        self.base = self.MOCK_URL if cfg.mock else self.LIVE_URL
+        self.session = requests.Session()
+        self._token: str | None = None
+        self._token_exp = 0.0
+        self._calls: list[float] = []
+        self._bars: dict[str, dict[str, Bar]] = {}   # 종목별 분봉 캐시 {HHMM: Bar}
+        self.account = cfg.account_no or self._pick_account()
+
+    # ---- 공통 ----
+    def _token_now(self, force: bool = False) -> str:
+        now = _time.time()
+        if not force and self._token and self._token_exp > now + 60:
+            return self._token
+        if not force and os.path.exists(self.TOKEN_CACHE):
+            try:
+                with open(self.TOKEN_CACHE) as f:
+                    c = json.load(f)
+                if c.get("key") == self.cfg.app_key[-6:] and c["exp"] > now + 60:
+                    self._token, self._token_exp = c["token"], c["exp"]
+                    return self._token
+            except Exception:
+                pass
+        r = self.session.post(f"{self.LIVE_URL}/oauth2/token", params={
+            "appkey": self.cfg.app_key,
+            "appsecretkey": self.cfg.app_secret,
+            "grant_type": "client_credentials",
+            "scope": "oob",
+        }, headers={"content-type": "application/x-www-form-urlencoded"}, timeout=10)
+        if r.status_code != 200:
+            raise RuntimeError(f"나무 토큰 발급 실패 HTTP {r.status_code}: {r.text[:200]}")
+        d = r.json()
+        self._token = d["access_token"]
+        self._token_exp = now + int(d.get("expires_in", 86400))
+        with open(self.TOKEN_CACHE, "w") as f:
+            json.dump({"token": self._token, "exp": self._token_exp, "key": self.cfg.app_key[-6:]}, f)
+        os.chmod(self.TOKEN_CACHE, 0o600)
+        log.info("나무 접근토큰 발급 (24시간 유효)")
+        return self._token
+
+    def _throttle(self):
+        while True:
+            now = _time.monotonic()
+            self._calls = [t for t in self._calls if now - t < 1.0]
+            if len(self._calls) < 4:
+                self._calls.append(now)
+                return
+            _time.sleep(1.0 - (now - self._calls[0]) + 0.01)
+
+    def _call(self, path: str, inp: dict, cts: str | None = None, cts_flag: str | None = None):
+        """(본문, 응답헤더) 반환. HTTP 200 이 아니면 예외."""
+        for attempt in range(2):
+            headers = {"authorization": f"Bearer {self._token_now(force=attempt == 1)}",
+                       "content-type": "application/json; charset=UTF-8"}
+            if cts:
+                headers["cts"] = cts
+            if cts_flag:
+                headers["cts_flag"] = cts_flag
+            self._throttle()
+            r = self.session.post(f"{self.base}{path}", headers=headers,
+                                  data=json.dumps({"Input_0": inp}), timeout=10)
+            if r.status_code == 401 or "IGW40043" in r.text:
+                continue  # 토큰 무효 → 1번만 재발급
+            break
+        try:
+            data = r.json()
+        except ValueError:
+            data = {"raw": r.text}
+        if r.status_code != 200:
+            raise RuntimeError(f"나무 API 오류 {path} HTTP {r.status_code}: "
+                               f"{data.get('rsp_msg') or data.get('error_description') or r.text[:200]}")
+        return data, {k.lower(): v for k, v in r.headers.items()}
+
+    @staticmethod
+    def _fail(path: str, data: dict) -> RuntimeError:
+        return RuntimeError(f"나무 {path} 실패 [{data.get('rsp_cd')}] {data.get('rsp_msg')}")
+
+    def _pick_account(self) -> str:
+        data, _ = self._call("/n2/acctinfo", {})
+        want = ("03",) if self.cfg.mock else ("01", "02")
+        for a in data.get("Output_0") or []:
+            if a.get("acct_type") in want:
+                log.info("나무 계좌 자동 선택: %s (%s)", a["acct_no"], "모의투자" if self.cfg.mock else "실전")
+                return a["acct_no"]
+        raise RuntimeError(f"{'모의투자(03)' if self.cfg.mock else '실전(01/02)'} 계좌가 없습니다. "
+                           f"nhplug.com 에서 계좌 연동/모의투자 신청을 확인하세요. 응답: {data.get('rsp_msg')}")
+
+    # ---- 시세 ----
+    def quote(self, code: str) -> dict:
+        path = "/krstock/quote/v1/currentPrice"
+        data, _ = self._call(path, {"market_cd": "KRX", "iem_cd": code})
+        o = data.get("Output_0")
+        if not o or not o.get("stck_prpr"):
+            raise self._fail(path, data)
+        return o
+
+    def get_price(self, code: str) -> float:
+        return float(self.quote(code)["stck_prpr"])
+
+    def warning_reason(self, code: str) -> str:
+        """투자경고·단기과열·VI 등 단타하면 안 되는 상태면 사유 반환."""
+        o = self.quote(code)
+        alarm = {"1": "투자주의", "2": "투자경고", "3": "투자위험예고", "4": "투자위험예고", "5": "투자위험"}
+        if o.get("mrkt_alrm_code") in alarm and o.get("mrkt_alrm_code") != "1":
+            return alarm[o["mrkt_alrm_code"]]
+        if o.get("short_over_code") in ("2", "3"):
+            return "단기과열종목"
+        if o.get("sltr_yn") == "Y":
+            return "정리매매"
+        if o.get("invt_epmd_yn") == "Y":
+            return "투자유의"
+        return ""
+
+    def get_minute_bars(self, code: str, count: int = 60) -> list[Bar]:
+        """당일시간대별체결을 1분 단위로 묶어 분봉 생성. 이미 받은 시간대는 캐시 재사용."""
+        path = "/krstock/quote/v1/currentExecution"
+        cache = self._bars.setdefault(code, {})
+        today = datetime.now().date()
+        known_upto = max(cache) if cache else ""
+        ticks: list[tuple[str, float, int]] = []
+        cts = flag = None
+        for _ in range(8 if not cache else 2):
+            data, hdr = self._call(path, {"market_cd": "KRX", "iem_cd": code,
+                                          "array_cnt": "500", "view_main_yn": "Y"}, cts, flag)
+            rows = data.get("Output_0") or []
+            if not rows:
+                break
+            reached_known = False
+            for row in rows:
+                digits = "".join(ch for ch in str(row.get("bsop_hour", "")) if ch.isdigit())
+                if len(digits) < 4 or not row.get("stck_prpr"):
+                    continue
+                hhmm = digits[:4]
+                ticks.append((digits[:6].ljust(6, "0"), abs(float(row["stck_prpr"])), int(row.get("cntg_vol") or 0)))
+                if known_upto and hhmm < known_upto:
+                    reached_known = True
+            mins = {t[0][:4] for t in ticks}
+            if reached_known or (len(mins) >= count + 1):
+                break
+            new_cts, flag = hdr.get("cts"), hdr.get("cts_flag")
+            if not new_cts or new_cts == cts or (flag or "").upper() == "N":
+                break
+            cts = new_cts
+        # 1분 단위로 묶기 (시간순)
+        ticks.sort(key=lambda t: t[0])
+        fresh: dict[str, Bar] = {}
+        for hhmmss, price, vol in ticks:
+            hhmm = hhmmss[:4]
+            b = fresh.get(hhmm)
+            if b is None:
+                t = datetime.combine(today, datetime.strptime(hhmm, "%H%M").time())
+                fresh[hhmm] = Bar(t, price, price, price, price, vol)
+            else:
+                b.high, b.low, b.close, b.volume = max(b.high, price), min(b.low, price), price, b.volume + vol
+        # 새로 받은 데이터 중 가장 오래된 분은 잘려서 불완전할 수 있으니 캐시에 있으면 캐시 우선
+        oldest_new = min(fresh) if fresh else None
+        for hhmm, b in fresh.items():
+            if hhmm == oldest_new and hhmm in cache:
+                continue
+            cache[hhmm] = b
+        keys = sorted(cache)[-max(count, 120):]
+        self._bars[code] = {k: cache[k] for k in keys}
+        return [cache[k] for k in keys][-count:]
+
+    def volume_rank(self) -> list[dict]:
+        return []  # 나무 API 에는 순위 조회가 없음 → 뉴스에서 후보를 찾음
+
+    # ---- 주문/잔고 ----
+    def _order(self, code: str, qty: int, side: str) -> float | None:
+        path = "/krstock/order/v1/cashBuy" if side == "buy" else "/krstock/order/v1/cashSell"
+        data, _ = self._call(path, {
+            "act_no": self.account,
+            "iem_cd": code,
+            "orr_qty": int(qty),
+            "orr_pr": 0,
+            "nmn_pr_tp_cd": "05",        # 05 = 시장가
+            "orr_cnd_dit_cd": "00",      # 조건 없음
+            "ssl_nmn_pr_dit_cd": "00",   # 공매도 아님
+            "rmt_mkt_cd": "KRX",
+            "sor_mkt_sli_yn": "N",
+        })
+        o = data.get("Output_0") or {}
+        if not (o.get("mkt_orr_no") or o.get("anw_cld_mkt_orr_no1")):
+            log.error("주문 거부: %s", self._fail(path, data))
+            return None
+        log.info("주문 접수 %s %s %s주 (주문번호 %s) %s", side, code, qty,
+                 o.get("mkt_orr_no") or o.get("anw_cld_mkt_orr_no1"), data.get("rsp_msg", ""))
+        # 시장가는 거의 즉시 체결 → 현재가를 체결가 근사치로 사용
+        return self.get_price(code)
+
+    def buy_market(self, code: str, qty: int) -> float | None:
+        return self._order(code, qty, "buy")
+
+    def sell_market(self, code: str, qty: int) -> float | None:
+        return self._order(code, qty, "sell")
+
+    def get_cash(self) -> float:
+        path = "/krstock/inquiry/v1/balance"
+        data, _ = self._call(path, {"act_no": self.account, "bnc_bse_cd": "1", "ltg_aot_dit_cd": "1",
+                                    "aet_bse": "1", "qut_dit_cd": "KRX", "aly_qut_cd": "1"})
+        o = data.get("Output_0")
+        if not o:
+            raise self._fail(path, data)
+        # 100% 주문가능금액(미수 안 쓰는 범위) → 없으면 D+2 예수금
+        return float(o.get("orr_pbl_amt4") or o.get("nxt2_dd_dca") or o.get("dca") or 0)

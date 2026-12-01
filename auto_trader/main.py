@@ -3,9 +3,11 @@
 사용법:
   python main.py backtest              # 가상 데이터로 전략 동작 확인 (키 필요 없음)
   python main.py backtest --csv a.csv  # 실제 1분봉 CSV 로 백테스트
-  python main.py screen                # 오늘 매매할 종목 고르기만 (KIS 키 필요)
-  python main.py run --paper           # KIS 실시간 시세 + 가짜 주문 (추천: 처음 1~2주)
-  python main.py run                   # KIS 주문까지 실제로 (.env 의 KIS_MOCK=true 면 모의투자 계좌)
+  python main.py screen                # 오늘 매매할 종목 고르기만 (증권사 API 키 필요)
+  python main.py run --paper           # 실시간 시세 + 가짜 주문 (추천: 처음 1~2주)
+  python main.py run                   # 증권사로 실제 주문 (.env 의 NH_MOCK=true 면 모의투자 계좌)
+
+증권사는 .env 의 BROKER 로 고름: nh(나무증권, 기본) / kis(한국투자증권)
 """
 from __future__ import annotations
 
@@ -15,7 +17,7 @@ import sys
 import time
 from datetime import datetime
 
-from trader.broker import KisBroker, PaperBroker
+from trader.broker import KisBroker, NhBroker, PaperBroker
 from trader.config import load_settings
 from trader.engine import Engine
 from trader.news import NewsScanner
@@ -71,12 +73,20 @@ def cmd_backtest(s, args):
             print(e.summary())
 
 
+def make_broker(s):
+    if s.broker == "kis":
+        return KisBroker(s.kis), s.kis.mock
+    if s.broker == "nh":
+        return NhBroker(s.nh), s.nh.mock
+    raise SystemExit(f"BROKER 값은 nh 또는 kis 여야 합니다: {s.broker}")
+
+
 def make_screener(s, broker):
     return Screener(broker, NewsScanner(s.naver, s.screener), s.screener)
 
 
 def cmd_screen(s, args):
-    broker = KisBroker(s.kis)
+    broker, _ = make_broker(s)
     picked = make_screener(s, broker).pick(parse_watch(args.watch))
     print("\n오늘의 감시 종목:")
     for c in picked:
@@ -86,12 +96,13 @@ def cmd_screen(s, args):
 
 
 def cmd_run(s, args):
-    kis = KisBroker(s.kis)
-    broker = PaperBroker(cash=args.cash, price_source=kis) if args.paper else kis
-    mode = "페이퍼(가짜 주문)" if args.paper else ("모의투자" if s.kis.mock else "⚠️ 실전")
-    logging.info("모드: %s | 목표 %s원 / 손실한도 %s원", mode,
+    real, mock = make_broker(s)
+    broker = PaperBroker(cash=args.cash, price_source=real) if args.paper else real
+    mode = "페이퍼(가짜 주문)" if args.paper else ("모의투자" if mock else "⚠️ 실전")
+    logging.info("증권사: %s | 모드: %s | 목표 %s원 / 손실한도 %s원",
+                 "나무증권" if s.broker == "nh" else "한국투자증권", mode,
                  f"{s.risk.daily_profit_target:,}", f"{s.risk.daily_max_loss:,}")
-    if not args.paper and not s.kis.mock:
+    if not args.paper and not mock:
         ans = input("실전 계좌로 실제 돈이 주문됩니다. 계속하려면 YES 입력: ")
         if ans.strip() != "YES":
             return
