@@ -3,7 +3,8 @@
 과최적화(과거에만 맞추기)를 막는 규칙
   1. 날짜를 '예전'과 '최근'으로 나눠서, 두 구간 모두에서 이익이어야 후보가 됨
   2. 두 구간 각각 거래 수가 충분해야 함 (운 좋은 몇 번 제외)
-  3. 점수 = 두 구간 중 '나쁜 쪽'의 건당 손익 → 한쪽만 대박인 설정은 안 뽑힘
+  3. 점수 = 두 구간 중 '나쁜 쪽'의 (건당 손익 - 표준오차) → 한쪽만 대박이거나
+     거래가 적어서 운일 수 있는 설정은 점수가 깎임
   4. 지금 설정보다 확실히(건당 margin 원 이상) 좋아야 바꿈
   5. 손실한도·투자금 같은 위험 설정은 절대 자동으로 안 건드림 (전략 파라미터만)
 어떤 설정도 두 구간 모두 이익이 아니면 edge_ok=false → 실전 모드에서는 매수 안 함
@@ -50,13 +51,25 @@ def wide_settings(s: Settings) -> Settings:
     return s
 
 
+def _lcb(pnls: list[float]) -> float:
+    """건당 손익의 보수적 추정치 = 평균 - 표준오차"""
+    n = len(pnls)
+    if n < 2:
+        return -1e9
+    m = sum(pnls) / n
+    sd = (sum((p - m) ** 2 for p in pnls) / (n - 1)) ** 0.5
+    return m - sd / n ** 0.5
+
+
 def evaluate(s: Settings, dataset: dict, split: int) -> dict:
     ws = wide_settings(s)
     days = list(dataset)
     res = [run_day(copy.deepcopy(ws), dataset[d], cash=10**10) for d in days]
     old, new = summarize(res[:split], 1), summarize(res[split:], 1)
+    old_p = [t.pnl for r in res[:split] for t in r.trades]
+    new_p = [t.pnl for r in res[split:] for t in r.trades]
     return {"old_avg": old["avg_trade"], "old_n": old["trades"], "new_avg": new["avg_trade"],
-            "new_n": new["trades"], "score": min(old["avg_trade"], new["avg_trade"])}
+            "new_n": new["trades"], "score": min(_lcb(old_p), _lcb(new_p))}
 
 
 _W: dict = {}
@@ -78,7 +91,7 @@ def apply_params(s: Settings, params: dict) -> Settings:
 
 
 def optimize(s: Settings, data_dir: str = os.path.join("data", "bars"), grid: dict | None = None,
-             min_days: int = 5, min_trades: int = 15, margin: float = 300, write: bool = True) -> dict:
+             min_days: int = 5, min_trades: int = 30, margin: float = 300, write: bool = True) -> dict:
     dataset = load_dataset(data_dir)
     if len(dataset) < min_days:
         return {"ok": False, "msg": f"데이터 {len(dataset)}일 — 최소 {min_days}일 필요 (매일 collect 하세요)"}
@@ -109,13 +122,14 @@ def optimize(s: Settings, data_dir: str = os.path.join("data", "bars"), grid: di
     out.update(ok=True, best={"params": best_params, **best}, edge_ok=edge_ok, changed=change)
     if change:
         out["params"] = best_params
-        out["msg"] = f"설정 변경: 건당 {cur['score']:+.0f} → {best['score']:+.0f}원 (두 구간 중 나쁜 쪽 기준)"
+        out["msg"] = (f"설정 변경: 보수적 건당손익 {cur['score']:+.0f} → {best['score']:+.0f}원 "
+                      f"(두 구간 중 나쁜 쪽, 평균-표준오차 기준)")
     elif edge_ok:
         out["params"] = current
         out["msg"] = "현재 설정 유지 (더 나은 설정이 확실하지 않음)"
     else:
         out["params"] = current
-        out["msg"] = ("⚠️ 어떤 설정도 예전·최근 모두에서 수수료·세금 뒤 이익이 아님 → "
+        out["msg"] = ("⚠️ 어떤 설정도 예전·최근 모두에서 '확실히' 이익이라고 보기 어려움 → "
                       "실전 매수 중지 권장 (모의투자로 데이터만 더 쌓기)")
     if write:
         with open(TUNED_PATH, "w", encoding="utf-8") as f:
