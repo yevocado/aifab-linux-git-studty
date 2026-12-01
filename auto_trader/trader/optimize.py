@@ -91,8 +91,11 @@ def apply_params(s: Settings, params: dict) -> Settings:
 
 
 def optimize(s: Settings, data_dir: str = os.path.join("data", "bars"), grid: dict | None = None,
-             min_days: int = 5, min_trades: int = 30, margin: float = 300, write: bool = True) -> dict:
+             min_days: int = 5, min_trades: int = 30, margin: float = 300, write: bool = True,
+             tuned_path: str = TUNED_PATH, until=None) -> dict:
     dataset = load_dataset(data_dir)
+    if until is not None:   # 이 날짜까지의 데이터만 사용 (미래 정보 차단)
+        dataset = {d: v for d, v in dataset.items() if d <= until}
     if len(dataset) < min_days:
         return {"ok": False, "msg": f"데이터 {len(dataset)}일 — 최소 {min_days}일 필요 (매일 collect 하세요)"}
     split = max(1, int(len(dataset) * 0.6))
@@ -132,7 +135,7 @@ def optimize(s: Settings, data_dir: str = os.path.join("data", "bars"), grid: di
         out["msg"] = ("⚠️ 어떤 설정도 예전·최근 모두에서 '확실히' 이익이라고 보기 어려움 → "
                       "실전 매수 중지 권장 (모의투자로 데이터만 더 쌓기)")
     if write:
-        with open(TUNED_PATH, "w", encoding="utf-8") as f:
+        with open(tuned_path, "w", encoding="utf-8") as f:
             json.dump(out, f, ensure_ascii=False, indent=2)
     return out
 

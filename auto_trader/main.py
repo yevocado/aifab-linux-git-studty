@@ -143,6 +143,12 @@ def cmd_optimize(s, args):
         print(f"  최고 설정: {best['params']}")
 
 
+def cmd_forward(s, args):
+    from trader.forward import run_forward
+    print(run_forward(args.dir, args.start, args.end, args.capital,
+                      do_collect=not args.no_collect, do_optimize=not args.no_optimize))
+
+
 def cmd_report(s, args):
     print(journal.report())
 
@@ -238,16 +244,23 @@ def main():
     op = sub.add_parser("optimize")
     op.add_argument("--dry-run", action="store_true", help="결과만 보고 tuned.json 은 안 바꿈")
     sub.add_parser("report")
+    fw = sub.add_parser("forward", help="장 마감 후: 오늘 실제 데이터로 가상 모의투자 + 설정 점검 + 보고서")
+    fw.add_argument("--dir", default="forward")
+    fw.add_argument("--start", default="2026-12-02")
+    fw.add_argument("--end", default="2027-01-08")
+    fw.add_argument("--capital", type=int, default=300_000)
+    fw.add_argument("--no-collect", action="store_true")
+    fw.add_argument("--no-optimize", action="store_true")
     args = p.parse_args()
 
     s = load_settings()
     s, tuned = load_tuned(s)
     s._tuned = tuned
     setup_logging(s.log_file, args.verbose)
-    if args.cmd in ("backtest", "optimize"):
+    if args.cmd in ("backtest", "optimize", "forward"):
         logging.getLogger().setLevel(logging.ERROR if not args.verbose else logging.DEBUG)
     {"backtest": cmd_backtest, "screen": cmd_screen, "run": cmd_run, "collect": cmd_collect,
-     "optimize": cmd_optimize, "report": cmd_report}[args.cmd](s, args)
+     "optimize": cmd_optimize, "report": cmd_report, "forward": cmd_forward}[args.cmd](s, args)
 
 
 if __name__ == "__main__":

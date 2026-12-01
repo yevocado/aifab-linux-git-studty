@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import csv
+import gzip
 import logging
 import os
 from datetime import datetime, timedelta
@@ -50,15 +51,21 @@ def fetch_minutes(code: str, start: datetime, end: datetime) -> list[Bar]:
     return bars
 
 
-def save_bars(code: str, bars: list[Bar], data_dir: str = DATA_DIR) -> int:
-    """기존 파일과 합쳐 저장. 새로 추가된 봉 개수 반환."""
+def _open(path: str, mode: str):
+    if path.endswith(".gz"):
+        return gzip.open(path, mode + "t", newline="", encoding="utf-8")
+    return open(path, mode, newline="", encoding="utf-8")
+
+
+def save_bars(code: str, bars: list[Bar], data_dir: str = DATA_DIR, compress: bool = False) -> int:
+    """기존 파일과 합쳐 저장. 새로 추가된 봉 개수 반환. compress=True 면 .csv.gz"""
     os.makedirs(data_dir, exist_ok=True)
-    path = os.path.join(data_dir, f"{code}.csv")
+    path = os.path.join(data_dir, f"{code}.csv" + (".gz" if compress else ""))
     old = {b.time: b for b in load_bars(path)} if os.path.exists(path) else {}
     before = len(old)
     for b in bars:
         old[b.time] = b
-    with open(path, "w", newline="", encoding="utf-8") as f:
+    with _open(path, "w") as f:
         w = csv.writer(f)
         w.writerow(["time", "open", "high", "low", "close", "volume"])
         for t in sorted(old):
@@ -68,17 +75,17 @@ def save_bars(code: str, bars: list[Bar], data_dir: str = DATA_DIR) -> int:
 
 
 def load_bars(path: str) -> list[Bar]:
-    with open(path, encoding="utf-8") as f:
+    with _open(path, "r") as f:
         return [Bar(datetime.fromisoformat(r["time"]), float(r["open"]), float(r["high"]), float(r["low"]),
                     float(r["close"]), int(float(r["volume"]))) for r in csv.DictReader(f)]
 
 
-def collect(codes: list[str], days: int = 10, data_dir: str = DATA_DIR) -> None:
+def collect(codes: list[str], days: int = 10, data_dir: str = DATA_DIR, compress: bool = False) -> None:
     end = datetime.now(ZoneInfo("Asia/Seoul")).replace(tzinfo=None)
     start = end - timedelta(days=days)
     for code in codes:
         try:
-            added = save_bars(code, fetch_minutes(code, start, end), data_dir)
+            added = save_bars(code, fetch_minutes(code, start, end), data_dir, compress)
             log.info("%s: 새 1분봉 %d개 저장", code, added)
         except Exception as e:
             log.warning("%s 수집 실패: %s", code, e)
@@ -90,9 +97,9 @@ def load_dataset(data_dir: str = DATA_DIR) -> dict[str, dict]:
     if not os.path.isdir(data_dir):
         return out
     for fn in sorted(os.listdir(data_dir)):
-        if not fn.endswith(".csv"):
+        if not fn.endswith((".csv", ".csv.gz")):
             continue
-        code = fn[:-4]
+        code = fn.split(".")[0]
         by_day: dict = {}
         for b in load_bars(os.path.join(data_dir, fn)):
             by_day.setdefault(b.time.date(), []).append(b)
