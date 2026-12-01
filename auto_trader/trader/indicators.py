@@ -68,3 +68,42 @@ def swing_score(closes: Sequence[float], highs: Sequence[float], lows: Sequence[
     trend_ratio = abs(closes[-1] - first) / (hi - lo)
     score = range_pct * crosses * (1 - trend_ratio)
     return score, range_pct, crosses, trend_ratio
+
+
+def vwap_bands(bars, k: float = 2.0):
+    """당일 VWAP 와 밴드. (vwap, 하단, 상단). 거래량 0이면 종가 평균으로 대체."""
+    if len(bars) < 10:
+        return None
+    pv = vol = 0.0
+    devs = []
+    for b in bars:
+        tp = (b.high + b.low + b.close) / 3
+        v = max(b.volume, 1)
+        pv += tp * v
+        vol += v
+        devs.append((b.close, pv / vol))
+    vwap = pv / vol
+    var = sum((c - w) ** 2 for c, w in devs) / len(devs)
+    sd = math.sqrt(var)
+    return vwap, vwap - k * sd, vwap + k * sd
+
+
+def atr_pct(bars, period: int = 14) -> float | None:
+    """최근 1분봉 평균 진폭(ATR)을 가격 대비 % 로."""
+    if len(bars) < period + 1:
+        return None
+    trs = []
+    for i in range(len(bars) - period, len(bars)):
+        b, p = bars[i], bars[i - 1]
+        trs.append(max(b.high - b.low, abs(b.high - p.close), abs(b.low - p.close)))
+    return sum(trs) / period / bars[-1].close * 100
+
+
+def ema_series(values, period: int) -> list[float]:
+    if not values:
+        return []
+    k = 2 / (period + 1)
+    out = [values[0]]
+    for v in values[1:]:
+        out.append(out[-1] + k * (v - out[-1]))
+    return out

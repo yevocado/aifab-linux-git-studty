@@ -214,20 +214,48 @@ class KisBroker:
 # --------------------------------------------------------------------------
 # 가짜 브로커 (시뮬레이션)
 # --------------------------------------------------------------------------
+def tick_size(price: float) -> float:
+    """KRX 호가단위 (2023년 개편 기준)"""
+    for limit, tick in ((2_000, 1), (5_000, 5), (20_000, 10), (50_000, 50),
+                        (200_000, 100), (500_000, 500)):
+        if price < limit:
+            return tick
+    return 1_000
+
+
 class PaperBroker:
-    """시세는 외부(시뮬레이터나 실제 KIS 시세)에서 받고, 주문만 가짜로 체결."""
+    """시세는 외부(시뮬레이터나 실제 시세)에서 받고, 주문만 가짜로 체결.
+
+    백테스트에서는 '신호가 난 봉의 다음 봉 시가'에 1호가 불리하게 체결시킴
+    (신호 보고 주문 넣는 사이 가격이 움직이는 것 + 시장가 스프레드 반영).
+    """
 
     def __init__(self, cash: float = 3_000_000, price_source: "Broker | None" = None,
-                 slippage_pct: float = 0.05):
+                 slippage_pct: float = 0.05, slippage_ticks: int = 0):
         self.cash = cash
         self.price_source = price_source
         self.slippage_pct = slippage_pct
+        self.slippage_ticks = slippage_ticks
         self.holdings: dict[str, int] = {}
         self._bars: dict[str, list[Bar]] = {}   # 시뮬레이터가 채워 넣는 분봉
+        self._next_open: dict[str, float] = {}
+        self.orders: dict[str, dict] = {}
+        self._oid = 0
 
     # 시뮬레이터용
-    def feed(self, code: str, bars: list[Bar]):
+    def feed(self, code: str, bars: list[Bar], next_open: float | None = None):
         self._bars[code] = bars
+        if next_open is not None:
+            self._next_open[code] = next_open
+
+    def _fill(self, code: str, side: int) -> float:
+        if not self.price_source and code in self._next_open:
+            p = self._next_open[code]
+            if self.slippage_ticks:
+                return p + side * tick_size(p) * self.slippage_ticks
+        else:
+            p = self.get_price(code)
+        return p * (1 + side * self.slippage_pct / 100)
 
     def get_minute_bars(self, code: str, count: int = 60) -> list[Bar]:
         if self.price_source:
@@ -249,7 +277,7 @@ class PaperBroker:
         return fn(code) if fn else ""
 
     def buy_market(self, code: str, qty: int) -> float | None:
-        price = self.get_price(code) * (1 + self.slippage_pct / 100)
+        price = self._fill(code, +1)
         if price * qty > self.cash:
             return None
         self.cash -= price * qty
@@ -259,13 +287,50 @@ class PaperBroker:
     def sell_market(self, code: str, qty: int) -> float | None:
         if self.holdings.get(code, 0) < qty:
             return None
-        price = self.get_price(code) * (1 - self.slippage_pct / 100)
+        price = self._fill(code, -1)
         self.cash += price * qty
         self.holdings[code] -= qty
         return price
 
     def get_cash(self) -> float:
         return self.cash
+
+    # ---- 지정가 주문 흉내: 주문 이후 봉에서 가격이 '뚫고' 지나가야 체결 (보수적) ----
+    def place_limit(self, code: str, side: str, qty: int, price: float) -> str | None:
+        if side == "sell" and self.holdings.get(code, 0) < qty:
+            return None
+        if side == "buy" and price * qty > self.cash:
+            return None
+        last = self.get_minute_bars(code, 1)
+        self._oid += 1
+        oid = str(self._oid)
+        self.orders[oid] = {"code": code, "side": side, "qty": qty, "price": price,
+                            "after": last[-1].time if last else None, "filled": 0, "canceled": False}
+        return oid
+
+    def order_status(self, po) -> tuple[int, float, int]:
+        o = self.orders[po.order_id]
+        if not o["filled"] and not o["canceled"]:
+            for b in self.get_minute_bars(o["code"], 400):
+                if o["after"] is not None and b.time <= o["after"]:
+                    continue
+                if (o["side"] == "buy" and b.low < o["price"]) or (o["side"] == "sell" and b.high > o["price"]):
+                    o["filled"] = o["qty"]
+                    if o["side"] == "buy":
+                        self.cash -= o["price"] * o["qty"]
+                        self.holdings[o["code"]] = self.holdings.get(o["code"], 0) + o["qty"]
+                    else:
+                        self.cash += o["price"] * o["qty"]
+                        self.holdings[o["code"]] -= o["qty"]
+                    break
+        open_qty = 0 if (o["filled"] or o["canceled"]) else o["qty"]
+        return o["filled"], o["price"], open_qty
+
+    def cancel(self, po) -> bool:
+        o = self.orders[po.order_id]
+        if not o["filled"]:
+            o["canceled"] = True
+        return True
 
 
 # --------------------------------------------------------------------------
@@ -295,6 +360,7 @@ class NhBroker:
         self._token_exp = 0.0
         self._calls: list[float] = []
         self._bars: dict[str, dict[str, Bar]] = {}   # 종목별 분봉 캐시 {HHMM: Bar}
+        self._order_info: dict[str, tuple] = {}
         self.account = cfg.account_no or self._pick_account()
 
     # ---- 공통 ----
@@ -456,27 +522,76 @@ class NhBroker:
         return []  # 나무 API 에는 순위 조회가 없음 → 뉴스에서 후보를 찾음
 
     # ---- 주문/잔고 ----
-    def _order(self, code: str, qty: int, side: str) -> float | None:
+    def _send(self, code: str, qty: int, side: str, price: float | None) -> str | None:
+        """price=None 이면 시장가(05), 아니면 지정가(01 보통가). 주문번호 반환."""
         path = "/krstock/order/v1/cashBuy" if side == "buy" else "/krstock/order/v1/cashSell"
         data, _ = self._call(path, {
             "act_no": self.account,
             "iem_cd": code,
             "orr_qty": int(qty),
-            "orr_pr": 0,
-            "nmn_pr_tp_cd": "05",        # 05 = 시장가
+            "orr_pr": 0 if price is None else int(price),
+            "nmn_pr_tp_cd": "05" if price is None else "01",
             "orr_cnd_dit_cd": "00",      # 조건 없음
             "ssl_nmn_pr_dit_cd": "00",   # 공매도 아님
             "rmt_mkt_cd": "KRX",
             "sor_mkt_sli_yn": "N",
         })
         o = data.get("Output_0") or {}
-        if not (o.get("mkt_orr_no") or o.get("anw_cld_mkt_orr_no1")):
+        no = o.get("mkt_orr_no") or o.get("anw_cld_mkt_orr_no1")
+        if not no:
             log.error("주문 거부: %s", self._fail(path, data))
             return None
-        log.info("주문 접수 %s %s %s주 (주문번호 %s) %s", side, code, qty,
-                 o.get("mkt_orr_no") or o.get("anw_cld_mkt_orr_no1"), data.get("rsp_msg", ""))
-        # 시장가는 거의 즉시 체결 → 현재가를 체결가 근사치로 사용
+        log.info("주문 접수 %s %s %s주 %s (주문번호 %s) %s", side, code, qty,
+                 "시장가" if price is None else f"@{price:,.0f}", no, data.get("rsp_msg", ""))
+        self._order_info[str(no)] = (code, side, int(qty), price)
+        return str(no)
+
+    def _order(self, code: str, qty: int, side: str) -> float | None:
+        no = self._send(code, qty, side, None)
+        if not no:
+            return None
+        # 실제 체결 평균가 확인 (최대 3초), 못 받으면 현재가로 근사
+        for _ in range(6):
+            _time.sleep(0.5)
+            try:
+                filled, avg, _ = self._status(no)
+                if filled >= qty and avg:
+                    return avg
+            except Exception as e:
+                log.debug("체결 조회 실패: %s", e)
         return self.get_price(code)
+
+    def _status(self, order_no: str) -> tuple[int, float, int]:
+        path = "/krstock/inquiry/v1/dailyOrderExecution"
+        data, _ = self._call(path, {"orr_dt": datetime.now().strftime("%Y%m%d"), "act_no": self.account,
+                                    "itg_orr_no": int(order_no), "orr_mkt_cd": "00", "ost_cns_dit": "0"})
+        rows = data.get("Output_0") or []
+        row = next((r for r in rows if str(r.get("itg_orr_no")) == order_no), None)
+        if row is None:
+            # 주문번호 체계가 달라 못 찾으면 같은 종목·수량·가격의 가장 최근 주문으로 대체
+            code, side, qty, price = self._order_info.get(order_no, (None, None, None, None))
+            cands = [r for r in rows if r.get("iem_cd", "").endswith(code or "?") and int(r.get("orr_qty") or 0) == qty
+                     and (price is None or int(float(r.get("orr_pr") or 0)) == int(price))]
+            row = cands[0] if cands else None
+        if row is None:
+            raise RuntimeError(f"주문 {order_no} 체결내역을 못 찾음: {data.get('rsp_msg')}")
+        return (int(row.get("tot_cns_qty") or 0), float(row.get("cns_avg_uit_pr") or 0),
+                int(row.get("ny_cns_qty") or 0))
+
+    def place_limit(self, code: str, side: str, qty: int, price: float) -> str | None:
+        return self._send(code, qty, side, price)
+
+    def order_status(self, po) -> tuple[int, float, int]:
+        return self._status(po.order_id)
+
+    def cancel(self, po) -> bool:
+        path = "/krstock/order/v1/cancel"
+        data, _ = self._call(path, {"act_no": self.account, "org_mkt_orr_no": int(po.order_id),
+                                    "all_pat_dit_cd": "1", "iem_cd": po.code})
+        ok = bool((data.get("Output_0") or {}).get("mkt_orr_no"))
+        if not ok:
+            log.warning("취소 응답 확인 필요: [%s] %s", data.get("rsp_cd"), data.get("rsp_msg"))
+        return ok
 
     def buy_market(self, code: str, qty: int) -> float | None:
         return self._order(code, qty, "buy")

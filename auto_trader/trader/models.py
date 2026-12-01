@@ -22,6 +22,9 @@ class Position:
     qty: int
     entry_price: float
     entry_time: datetime
+    peak: float = 0.0       # 보유 중 최고가 (트레일링용)
+    tp_pct: float = 0.0     # 진입 시 정한 익절%
+    sl_pct: float = 0.0     # 진입 시 정한 손절%
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -61,3 +64,19 @@ class Candidate:
     swing_score: float = 0
     excluded_reason: str = ""
     headlines: list = field(default_factory=list)
+
+
+@dataclass
+class PendingOrder:
+    """체결 대기 중인 지정가 주문"""
+    code: str
+    name: str
+    side: str            # "buy" | "sell"
+    order_id: str
+    qty: int
+    price: float
+    placed_at: datetime
+    wait_min: float
+    reason: str = ""
+    tp_pct: float = 0.0
+    sl_pct: float = 0.0

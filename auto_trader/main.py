@@ -1,11 +1,14 @@
 """자동 단타 매매 실행기
 
 사용법:
-  python main.py backtest              # 가상 데이터로 전략 동작 확인 (키 필요 없음)
-  python main.py backtest --csv a.csv  # 실제 1분봉 CSV 로 백테스트
+  python main.py collect               # 실제 1분봉 모으기 (매일 장 끝나고 1번, 키 필요 없음)
+  python main.py backtest --real       # 모은 실제 데이터로 백테스트 (키 필요 없음)
+  python main.py optimize              # 모은 데이터로 설정 다시 찾기 → tuned.json
   python main.py screen                # 오늘 매매할 종목 고르기만 (증권사 API 키 필요)
-  python main.py run --paper           # 실시간 시세 + 가짜 주문 (추천: 처음 1~2주)
+  python main.py run --paper           # 실시간 시세 + 가짜 주문
   python main.py run                   # 증권사로 실제 주문 (.env 의 NH_MOCK=true 면 모의투자 계좌)
+  python main.py report                # 매매 일지 분석
+  python main.py backtest              # 가상 데이터로 동작 확인
 
 증권사는 .env 의 BROKER 로 고름: nh(나무증권, 기본) / kis(한국투자증권)
 """
@@ -17,12 +20,21 @@ import sys
 import time
 from datetime import datetime
 
+import os
+
+from trader import journal
+from trader.backtest import run_day as run_real_day, summarize
 from trader.broker import KisBroker, NhBroker, PaperBroker
 from trader.config import load_settings
+from trader.data import DEFAULT_UNIVERSE, FeedBroker, collect, load_dataset
 from trader.engine import Engine
 from trader.news import NewsScanner
+from trader.optimize import load_tuned, optimize
 from trader.screener import Screener
 from trader.simulator import backtest_synthetic, load_csv, run_day
+
+MARKET_CODES = ["069500", "229200"]
+WATCHED_FILE = os.path.join("data", "watched.txt")
 
 
 def setup_logging(log_file: str, verbose: bool):
@@ -49,6 +61,21 @@ def parse_watch(arg: str | None) -> list[tuple[str, str]]:
 
 def cmd_backtest(s, args):
     s.state_file = "/dev/null"
+    if args.real:
+        ds = load_dataset()
+        if not ds:
+            raise SystemExit("data/bars 에 데이터가 없습니다. 먼저 python main.py collect")
+        res = [run_real_day(s, bars) for bars in ds.values()]
+        for r in res:
+            print(f"{r.day}  거래 {len(r.trades):2d}건  손익 {r.pnl:+10,.0f}원  {r.halted}")
+            if args.detail:
+                for t in r.trades:
+                    print(f"     {t.entry_time:%H:%M}→{t.exit_time:%H:%M} {t.code} {t.entry_price:,.0f}→{t.exit_price:,.0f} "
+                          f"{t.pnl:+,.0f} [{t.reason}]")
+        sm = summarize(res, s.risk.daily_profit_target)
+        print(f"\n{sm['days']}일 | 누적 {sm['pnl']:+,.0f}원 | 하루평균 {sm['per_day']:+,.0f}원 | 거래 {sm['trades']} "
+              f"승률 {sm['win_rate']:.0f}% 건당 {sm['avg_trade']:+,.0f}원 | 목표달성 {sm['hit_days']}일 손실 {sm['loss_days']}일")
+        return
     if args.csv:
         bars = load_csv(args.csv)
         days: dict = {}
@@ -95,18 +122,66 @@ def cmd_screen(s, args):
             print(f"      - {h}")
 
 
+def cmd_collect(s, args):
+    codes = list(dict.fromkeys(DEFAULT_UNIVERSE + MARKET_CODES + read_watched()))
+    if args.codes:
+        codes = args.codes.split(",")
+    print(f"{len(codes)}개 종목 1분봉 수집 (네이버는 최근 약 7거래일만 제공 → 매일 돌리세요)")
+    collect(codes, days=args.days)
+    ds = load_dataset()
+    print(f"저장된 데이터: {len(ds)}일 ({min(ds) if ds else '-'} ~ {max(ds) if ds else '-'})")
+
+
+def cmd_optimize(s, args):
+    print("모은 데이터로 설정을 찾는 중... (몇 분 걸립니다)")
+    out = optimize(s, write=not args.dry_run)
+    print(out.get("msg"))
+    if out.get("ok"):
+        cur, best = out["current"], out["best"]
+        print(f"  현재: 예전 건당 {cur['old_avg']:+,.0f}원({cur['old_n']}건) / 최근 건당 {cur['new_avg']:+,.0f}원({cur['new_n']}건)")
+        print(f"  최고: 예전 건당 {best['old_avg']:+,.0f}원({best['old_n']}건) / 최근 건당 {best['new_avg']:+,.0f}원({best['new_n']}건)")
+        print(f"  최고 설정: {best['params']}")
+
+
+def cmd_report(s, args):
+    print(journal.report())
+
+
+def read_watched() -> list[str]:
+    if not os.path.exists(WATCHED_FILE):
+        return []
+    with open(WATCHED_FILE, encoding="utf-8") as f:
+        return [x.strip() for x in f if x.strip()]
+
+
+def remember_watched(codes):
+    os.makedirs(os.path.dirname(WATCHED_FILE), exist_ok=True)
+    allc = list(dict.fromkeys(read_watched() + list(codes)))[-300:]
+    with open(WATCHED_FILE, "w", encoding="utf-8") as f:
+        f.write("\n".join(allc))
+
+
 def cmd_run(s, args):
     real, mock = make_broker(s)
+    if s.bar_source == "naver":
+        real = FeedBroker(real)
     broker = PaperBroker(cash=args.cash, price_source=real) if args.paper else real
     mode = "페이퍼(가짜 주문)" if args.paper else ("모의투자" if mock else "⚠️ 실전")
     logging.info("증권사: %s | 모드: %s | 목표 %s원 / 손실한도 %s원",
                  "나무증권" if s.broker == "nh" else "한국투자증권", mode,
                  f"{s.risk.daily_profit_target:,}", f"{s.risk.daily_max_loss:,}")
+    tuned = getattr(s, "_tuned", None)
+    if tuned:
+        logging.info("tuned.json 적용 (%s, %s일 데이터): %s", tuned.get("date"), tuned.get("days"), tuned.get("params"))
     if not args.paper and not mock:
+        if tuned and not tuned.get("edge_ok", True) and not args.force:
+            raise SystemExit("최근 최적화 결과 '수수료·세금 뒤 이익인 설정이 없음' → 실전 매매를 막았습니다. "
+                             "모의투자로 데이터를 더 쌓으세요. (그래도 하려면 --force)")
         ans = input("실전 계좌로 실제 돈이 주문됩니다. 계속하려면 YES 입력: ")
         if ans.strip() != "YES":
             return
     engine = Engine(broker, s)
+    engine.market_codes = MARKET_CODES
     screener = make_screener(s, broker)
     extra = parse_watch(args.watch)
     last_screen = None
@@ -120,10 +195,12 @@ def cmd_run(s, args):
             if now.hour > 15 or (now.hour == 15 and now.minute >= 20):
                 engine.close_all("장 마감", now)
                 break
-            # 장초반 09:05 첫 선정, 이후 30분마다 종목 재선정
-            if now.strftime("%H:%M") >= "09:05" and (last_screen is None or (now - last_screen).seconds >= 1800):
+            # 09:25 첫 선정(오늘 분봉 25개 이상 필요), 이후 rescreen_minutes 마다 재선정
+            if now.strftime("%H:%M") >= "09:25" and (
+                    last_screen is None or (now - last_screen).seconds >= s.screener.rescreen_minutes * 60):
                 engine.watch = screener.pick(extra)
                 last_screen = now
+                remember_watched(c.code for c in engine.watch)
                 logging.info("감시 종목: %s", ", ".join(f"{c.name}({c.code})" for c in engine.watch) or "없음")
             engine.step(now)
             if engine.done_for_today:
@@ -133,6 +210,9 @@ def cmd_run(s, args):
         logging.warning("Ctrl+C — 보유 종목 정리 후 종료합니다")
         engine.close_all("사용자 중단")
     print(engine.summary())
+    journal.append(engine.trades, "paper" if args.paper else ("mock" if mock else "real"),
+                   params=str(tuned.get("params") if tuned else ""))
+    print("매매 일지 저장: data/journal.csv  (분석: python main.py report)")
 
 
 def main():
@@ -140,6 +220,7 @@ def main():
     p.add_argument("-v", "--verbose", action="store_true")
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("backtest")
+    b.add_argument("--real", action="store_true", help="collect 로 모은 실제 1분봉 사용")
     b.add_argument("--csv")
     b.add_argument("--days", type=int, default=20)
     b.add_argument("--seed", type=int, default=42)
@@ -150,13 +231,23 @@ def main():
     r.add_argument("--paper", action="store_true", help="시세는 진짜, 주문은 가짜")
     r.add_argument("--cash", type=float, default=3_000_000, help="--paper 시작 자금")
     r.add_argument("--watch", help="추가 관심종목 '코드:이름,코드:이름'")
+    r.add_argument("--force", action="store_true", help="최적화 결과가 나빠도 실전 진행")
+    co = sub.add_parser("collect")
+    co.add_argument("--codes", help="종목코드 쉼표구분 (기본: 기본 종목 + 지금까지 감시한 종목)")
+    co.add_argument("--days", type=int, default=10)
+    op = sub.add_parser("optimize")
+    op.add_argument("--dry-run", action="store_true", help="결과만 보고 tuned.json 은 안 바꿈")
+    sub.add_parser("report")
     args = p.parse_args()
 
     s = load_settings()
+    s, tuned = load_tuned(s)
+    s._tuned = tuned
     setup_logging(s.log_file, args.verbose)
-    if args.cmd == "backtest":
+    if args.cmd in ("backtest", "optimize"):
         logging.getLogger().setLevel(logging.ERROR if not args.verbose else logging.DEBUG)
-    {"backtest": cmd_backtest, "screen": cmd_screen, "run": cmd_run}[args.cmd](s, args)
+    {"backtest": cmd_backtest, "screen": cmd_screen, "run": cmd_run, "collect": cmd_collect,
+     "optimize": cmd_optimize, "report": cmd_report}[args.cmd](s, args)
 
 
 if __name__ == "__main__":

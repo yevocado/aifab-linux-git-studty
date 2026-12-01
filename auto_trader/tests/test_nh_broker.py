@@ -42,6 +42,12 @@ class FakeSession:
                 {"bsop_hour": "09:30:01", "stck_prpr": 9950, "cntg_vol": 4}]}, headers={"cts_flag": "N"})
         if url.endswith("/currentPrice"):
             return Resp({"rsp_cd": "00000", "Output_0": {"stck_prpr": 10100, "mrkt_alrm_code": "2"}})
+        if url.endswith("/dailyOrderExecution"):
+            return Resp({"rsp_cd": "00000", "Output_0": [
+                {"itg_orr_no": 123, "iem_cd": "005930", "orr_qty": 3, "orr_pr": 0,
+                 "tot_cns_qty": 3, "cns_avg_uit_pr": 10080, "ny_cns_qty": 0}]})
+        if url.endswith("/cancel"):
+            return Resp({"rsp_cd": "00000", "Output_0": {"mkt_orr_no": 124}})
         if url.endswith("/cashBuy") or url.endswith("/cashSell"):
             return Resp({"rsp_cd": "00040", "rsp_msg": "주문이 완료되었습니다", "Output_0": {"mkt_orr_no": 123}})
         raise AssertionError(url)
@@ -53,7 +59,7 @@ def make(tmp_path, monkeypatch, mock=True):
     fake = FakeSession()
     b.cfg = NhConfig(app_key="KEY123456", app_secret="SEC", mock=mock)
     b.base = NhBroker.MOCK_URL if mock else NhBroker.LIVE_URL
-    b.session, b._token, b._token_exp, b._calls, b._bars = fake, None, 0.0, [], {}
+    b.session, b._token, b._token_exp, b._calls, b._bars, b._order_info = fake, None, 0.0, [], {}, {}
     b.account = b._pick_account()
     return b, fake
 
@@ -84,7 +90,7 @@ def test_minute_bars_from_ticks(tmp_path, monkeypatch):
 
 def test_market_order_body(tmp_path, monkeypatch):
     b, fake = make(tmp_path, monkeypatch)
-    assert b.buy_market("005930", 3) == 10100
+    assert b.buy_market("005930", 3) == 10080          # 실제 체결 평균가 사용
     url, _, headers, body = [c for c in fake.calls if c[0].endswith("/cashBuy")][0]
     assert headers["authorization"] == "Bearer TKN"
     assert body["act_no"] == "33333333303" and body["iem_cd"] == "005930" and body["orr_qty"] == 3
@@ -102,3 +108,17 @@ def test_name_matcher_prefers_longer_names():
           Stock("069500", "KODEX 200", "1", False, False, False, False)]
     found = {s.name for s in NameMatcher(st).find("LG전자 수주에 강세, KODEX 200 상승")}
     assert found == {"LG전자"}
+
+
+def test_limit_order_status_and_cancel(tmp_path, monkeypatch):
+    b, fake = make(tmp_path, monkeypatch)
+    oid = b.place_limit("005930", "buy", 3, 10050)
+    body = [c for c in fake.calls if c[0].endswith("/cashBuy")][-1][3]
+    assert body["nmn_pr_tp_cd"] == "01" and body["orr_pr"] == 10050      # 01 = 지정가
+    from trader.models import PendingOrder
+    from datetime import datetime
+    po = PendingOrder("005930", "삼성전자", "buy", oid, 3, 10050, datetime.now(), 2)
+    assert b.order_status(po) == (3, 10080.0, 0)
+    assert b.cancel(po)
+    cbody = [c for c in fake.calls if c[0].endswith("/cancel")][-1][3]
+    assert cbody["org_mkt_orr_no"] == 123 and cbody["all_pat_dit_cd"] == "1"

@@ -6,3 +6,5 @@ __pycache__/
 .pytest_cache/
 .nh_token.json
 .m_new_stock.mst
+data/
+tuned.json

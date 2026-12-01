@@ -1,0 +1,88 @@
+"""지정가 주문 흐름 + 실제 데이터 백테스트 재현 검증"""
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from trader.backtest import ReplayBroker, run_day
+from trader.broker import tick_size
+from trader.config import Settings
+from trader.engine import Engine
+from trader.models import Bar, Candidate
+
+D = datetime(2026, 3, 2)
+
+
+def mkbars(closes, start=D.replace(hour=10)):
+    out = []
+    for i, c in enumerate(closes):
+        p = closes[i - 1] if i else c
+        out.append(Bar(start + timedelta(minutes=i), p, max(p, c), min(p, c), c, 1000))
+    return out
+
+
+def test_tick_size():
+    assert tick_size(1_500) == 1 and tick_size(15_000) == 10 and tick_size(150_000) == 100
+    assert tick_size(250_000) == 500 and tick_size(600_000) == 1000
+
+
+def test_limit_buy_fills_only_when_price_trades_through():
+    bars = mkbars([10000, 10000, 9990, 10050])
+    br = ReplayBroker({"A": bars}, cash=10**7)
+    s = Settings()
+    eng = Engine(br, s, persist=False)
+    br.now = bars[1].time
+    assert eng._place("A", "A", "buy", 10, 10000, br.now, 2, "test")
+    eng._process_pending(br.now)
+    assert "A" in eng.pending                       # 아직 체결 X
+    br.now = bars[2].time                           # 저가 9990 < 10000 → 체결
+    eng._process_pending(br.now)
+    assert "A" in eng.positions and eng.positions["A"].entry_price == 10000
+
+
+def test_limit_buy_cancelled_after_wait():
+    bars = mkbars([10000, 10010, 10020, 10030, 10040])
+    br = ReplayBroker({"A": bars}, cash=10**7)
+    eng = Engine(br, Settings(), persist=False)
+    br.now = bars[0].time
+    eng._place("A", "A", "buy", 10, 9990, br.now, 2, "test")
+    for b in bars[1:]:
+        br.now = b.time
+        eng._process_pending(br.now)
+    assert not eng.pending and not eng.positions    # 2분 지나 취소
+
+
+def test_unfilled_limit_sell_falls_back_to_market():
+    bars = mkbars([10000, 10100, 10100, 10090, 10080, 10070])
+    br = ReplayBroker({"A": bars}, cash=10**7)
+    eng = Engine(br, Settings(), persist=False)
+    br.now = bars[0].time
+    eng._place("A", "A", "buy", 10, 10000, br.now, 2, "t")
+    br.holdings["A"] = 10
+    from trader.models import Position
+    eng.pending.clear()
+    eng.positions["A"] = Position("A", "A", 10, 10000, br.now, peak=10000)
+    br.now = bars[1].time
+    eng._place("A", "A", "sell", 10, 10200, br.now, 1, "익절")   # 너무 높게 → 안 팔림
+    for b in bars[2:4]:
+        br.now = b.time
+        eng._process_pending(br.now)
+    assert not eng.positions and len(eng.trades) == 1          # 시장가로 정리됨
+    assert "시장가" in eng.trades[0].reason
+
+
+def test_replay_day_runs_and_flat_at_end():
+    import random
+    rng = random.Random(3)
+    day = {}
+    for code in ("A", "B", "069500"):
+        p, closes = 10000.0, []
+        for _ in range(380):
+            p = max(1000, p + rng.gauss(0, 25) + 0.05 * (10000 - p))
+            closes.append(round(p / 10) * 10)
+        day[code] = mkbars(closes, D.replace(hour=9))
+    s = Settings()
+    s.strategy.bar_minutes = 3
+    r = run_day(s, day)
+    assert all(t.exit_time.time() <= datetime(2026, 1, 1, 15, 21).time() for t in r.trades)

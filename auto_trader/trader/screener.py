@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import logging
 
-from .broker import Broker
+from .broker import Broker, tick_size
 from .config import ScreenerConfig
 from .indicators import swing_score
 from .master import NameMatcher, load_stocks
@@ -93,6 +93,10 @@ class Screener:
                 c.excluded_reason = f"가격 범위 밖 {c.price:,.0f}"
                 results.append(c)
                 continue
+            if tick_size(c.price) / c.price * 100 > self.cfg.max_tick_pct:
+                c.excluded_reason = f"호가단위가 커서 비용 큼 ({tick_size(c.price) / c.price * 100:.2f}%)"
+                results.append(c)
+                continue
             score, range_pct, crosses, trend = swing_score(
                 [b.close for b in bars], [b.high for b in bars], [b.low for b in bars])
             c.range_pct = range_pct
@@ -100,7 +104,7 @@ class Screener:
                 c.excluded_reason = f"움직임 작음 {range_pct:.1f}%"
             elif range_pct > self.cfg.max_range_pct:
                 c.excluded_reason = f"너무 과격 {range_pct:.1f}%"
-            elif trend > 0.7:
+            elif trend > self.cfg.max_trend_ratio:
                 c.excluded_reason = f"한방향 추세 (trend {trend:.2f})"
             if c.excluded_reason:
                 results.append(c)

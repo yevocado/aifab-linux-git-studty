@@ -12,7 +12,14 @@ from trader.models import Bar, Candidate, Position
 from trader.strategy import MeanReversionStrategy
 from trader.simulator import backtest_synthetic
 
-T0 = datetime(2026, 3, 2, 10, 0)
+T0 = datetime(2026, 3, 2, 11, 0)
+
+
+def classic():
+    """테스트용 고정 설정 (기본값이 바뀌어도 테스트 의미 유지)"""
+    st = Settings().strategy
+    st.bar_minutes, st.take_profit_pct, st.stop_loss_pct = 1, 1.2, 1.0
+    return st
 
 
 def bars_from(closes, start=T0):
@@ -33,20 +40,20 @@ def test_indicators():
 
 
 def test_buy_signal_after_drop_and_bounce():
-    s = MeanReversionStrategy(Settings().strategy)
+    s = MeanReversionStrategy(classic())
     closes = [10000, 10010] * 15 + [9950, 9900, 9850, 9800, 9750, 9700, 9720]
     sig = s.entry_signal(bars_from(closes), T0 + timedelta(minutes=len(closes)))
     assert sig.action == "BUY", sig.reason
 
 
 def test_no_buy_while_still_falling():
-    s = MeanReversionStrategy(Settings().strategy)
+    s = MeanReversionStrategy(classic())
     closes = [10000, 10010] * 15 + [9950, 9900, 9850, 9800, 9750, 9700, 9650]
     assert s.entry_signal(bars_from(closes), T0).action == "HOLD"
 
 
 def test_exit_rules():
-    s = MeanReversionStrategy(Settings().strategy)
+    s = MeanReversionStrategy(classic())
     pos = Position("X", "X", 10, 10000, T0)
     assert s.exit_signal(pos, bars_from([10130]), T0, 0.23).action == "SELL"   # 익절 +1.3%
     assert s.exit_signal(pos, bars_from([9890]), T0, 0.23).action == "SELL"    # 손절 -1.1%

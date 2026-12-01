@@ -30,19 +30,50 @@ def _env(key: str, default):
 
 @dataclass
 class StrategyConfig:
+    bar_minutes: int = 3              # 신호 계산용 봉 길이(분). 3·5분봉이면 잡음이 줄고 노리는 폭이 커짐
+    entry_mode: str = "bb"            # "bb"(볼린저 역추세) / "vwap"(VWAP 역추세) / "pullback"(눌림목) / "breakout"(돌파)
+    vwap_k: float = 2.0
     # 볼린저밴드 / RSI (1분봉 기준)
     bb_period: int = 20
     bb_k: float = 2.0
     rsi_period: int = 14
     rsi_buy_below: float = 35.0       # RSI가 이 값보다 낮으면 '충분히 떨어졌다'
+    # 추세형(눌림목/돌파) 공통
+    trend_min_day_change_pct: float = 2.0   # 시가 대비 이만큼 오른 '강한' 종목만
+    trend_max_day_change_pct: float = 15.0  # 너무 많이 오른 종목(상한가 근처)은 제외
+    pb_lookback: int = 15             # 눌림목: 최근 몇 분 안에 고점을 찍었어야 하나
+    pb_min_depth_pct: float = 0.7     # 눌림목: 고점 대비 최소 눌림 %
+    pb_max_depth_pct: float = 3.0     # 눌림목: 이보다 깊으면 추세 깨진 것
+    pb_touch_pct: float = 0.3         # 눌림목: 20분선/VWAP 에 이 % 이내로 다가와야 함
+    bo_lookback: int = 30             # 돌파: 최근 몇 분 고점을 넘어야 하나
+    bo_vol_mult: float = 2.0          # 돌파: 거래량이 평균의 몇 배 이상
+    bo_max_ext_pct: float = 3.0       # 돌파: VWAP 보다 이 % 넘게 위면 추격 안 함
+    vol_confirm: float = 0.0          # 반등 봉 거래량 ≥ 최근평균×이 값 (0=끔)
+    min_day_change_pct: float = -100  # 시가 대비 이 % 아래로 무너진 종목은 안 삼 (-100=끔)
+    max_drop_from_high_pct: float = 0 # 당일 고점 대비 이 % 넘게 빠진 종목은 안 삼 (0=끔)
     # 청산 규칙
-    take_profit_pct: float = 1.2      # +1.2% 면 익절
-    stop_loss_pct: float = 1.0        # -1.0% 면 손절
+    take_profit_pct: float = 2.0      # +2.0% 면 익절
+    stop_loss_pct: float = 2.0        # -2.0% 면 손절
+    use_atr: bool = False             # 종목 변동성(ATR)에 맞춰 익절/손절 자동 조절
+    tp_atr: float = 3.0
+    sl_atr: float = 3.0
+    min_tp_pct: float = 0.6
+    max_tp_pct: float = 2.5
+    min_sl_pct: float = 0.6
+    max_sl_pct: float = 2.0
+    trail_start_pct: float = 0.0      # 고점 수익이 이 % 넘으면 트레일링 시작 (0=끔, 고정 익절 사용)
+    trail_gap_pct: float = 0.5        # 고점 대비 이만큼 밀리면 매도
+    peak_uses_high: bool = False
+    breakeven_after_pct: float = 0.0  # 이만큼 올랐다 비용 수준으로 돌아오면 정리 (0=끔)
+    exit_at_mean: str = "upper"       # ""=안씀, "mean"=중앙(VWAP/MA)에서, "upper"=상단밴드에서 익절
     max_hold_minutes: int = 40        # 너무 오래 안 오르면 정리
     # 거래 시간 (장 초반 10분 / 막판은 피함)
-    entry_start: str = "09:10"
-    entry_end: str = "14:50"
+    entry_start: str = "10:30"       # 장 초반 1시간 반은 너무 거칠어서 손절이 잦음 (실데이터 검증)
+    entry_end: str = "14:00"         # 늦게 사면 반등 전에 장마감 청산됨
     force_exit: str = "15:15"         # 무조건 전량 청산 (오버나잇 금지)
+    skip_lunch: bool = False          # 점심 시간대(거래 적고 지루한 구간) 진입 안 함
+    lunch_start: str = "11:30"
+    lunch_end: str = "13:00"
 
 
 @dataclass
@@ -53,6 +84,15 @@ class RiskConfig:
     max_positions: int = 2              # 동시에 보유할 최대 종목 수
     max_trades_per_day: int = 10
     reentry_cooldown_min: int = 10      # 같은 종목 청산 후 재진입 대기시간
+    max_consecutive_losses: int = 0     # 연속 손절 이 횟수면 그날 중단 (0=끔)
+    market_filter_pct: float = 0.0      # 지수ETF가 최근 15분간 이 % 넘게 빠지면 신규매수 중단 (0=끔)
+    # 주문 방식: 시장가는 매번 호가 1칸씩 손해(스프레드) → 지정가가 유리
+    entry_order: str = "limit"          # "limit"(지정가) / "market"(시장가)
+    entry_offset_ticks: int = 0         # 지정가 매수: 현재가에서 몇 호가 아래에 걸지
+    entry_wait_min: float = 2           # 이 시간 안에 안 사지면 주문 취소
+    exit_order: str = "limit"           # 익절/시간청산은 지정가, 손절·장마감은 항상 시장가
+    exit_offset_ticks: int = 0
+    exit_wait_min: float = 1            # 이 시간 안에 안 팔리면 시장가로 정리
     commission_pct: float = 0.01        # 매수/매도 각각 수수료(%) — 나무 API 기본 0.01%, 증권사마다 다름
     sell_tax_pct: float = 0.20          # 매도 시 증권거래세(%) — 연도/시장별로 확인할 것
 
@@ -69,6 +109,11 @@ class ScreenerConfig:
     min_range_pct: float = 2.0              # 장중 변동폭(고가-저가)/시가 최소
     max_range_pct: float = 15.0             # 너무 미친 듯이 움직이는(상한가 근처) 종목 제외
     max_change_pct: float = 20.0            # 전일대비 등락률 상한 (상한가 추격 금지)
+    mode: str = "swing"                     # "swing"(출렁이는 종목) / "momentum"(오늘 강하게 오르는 종목)
+    momentum_min_change_pct: float = 2.0    # momentum: 시가 대비 최소 상승률
+    max_tick_pct: float = 0.15              # 호가 1칸이 가격의 이 % 넘는 종목 제외 (스프레드 비용 큼)
+    max_trend_ratio: float = 0.7            # 한방향 추세 정도가 이 값 넘으면 제외 (1=완전 일방향)
+    rescreen_minutes: int = 20              # 감시 종목 다시 고르는 주기(분)
     news_lookback_hours: int = 18
     # 이런 단어가 뉴스에 있으면 그 종목은 아예 제외
     blacklist_keywords: tuple = (
@@ -115,6 +160,7 @@ class Settings:
     risk: RiskConfig = field(default_factory=RiskConfig)
     screener: ScreenerConfig = field(default_factory=ScreenerConfig)
     poll_seconds: int = 30
+    bar_source: str = "naver"   # 분봉 출처: "naver"(백테스트와 같은 데이터) / "broker"(증권사 API)
     state_file: str = "state.json"
     log_file: str = "trader.log"
 
@@ -151,4 +197,5 @@ def load_settings(dotenv_path: str = ".env") -> Settings:
     st.take_profit_pct = _env("TAKE_PROFIT_PCT", st.take_profit_pct)
     st.stop_loss_pct = _env("STOP_LOSS_PCT", st.stop_loss_pct)
     s.poll_seconds = _env("POLL_SECONDS", s.poll_seconds)
+    s.bar_source = _env("BAR_SOURCE", s.bar_source).lower()
     return s
