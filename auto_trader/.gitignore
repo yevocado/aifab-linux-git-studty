@@ -1,0 +1,6 @@
+.env
+.kis_token.json
+state.json
+*.log
+__pycache__/
+.pytest_cache/
