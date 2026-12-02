@@ -417,15 +417,16 @@ class NhBroker:
         while True:
             now = _time.monotonic()
             self._calls = [t for t in self._calls if now - t < 1.0]
-            if len(self._calls) < 4:
+            if len(self._calls) < (2 if self.cfg.mock else 4):   # 모의서버는 제한이 더 빡빡함
                 self._calls.append(now)
                 return
             _time.sleep(1.0 - (now - self._calls[0]) + 0.01)
 
     def _call(self, path: str, inp: dict, cts: str | None = None, cts_flag: str | None = None):
         """(본문, 응답헤더) 반환. HTTP 200 이 아니면 예외."""
-        for attempt in range(2):
-            headers = {"authorization": f"Bearer {self._token_now(force=attempt == 1)}",
+        reissued = False
+        for attempt in range(5):
+            headers = {"authorization": f"Bearer {self._token_now(force=reissued)}",
                        "content-type": "application/json; charset=UTF-8"}
             if cts:
                 headers["cts"] = cts
@@ -434,8 +435,13 @@ class NhBroker:
             self._throttle()
             r = self.session.post(f"{self.base}{path}", headers=headers,
                                   data=json.dumps({"Input_0": inp}), timeout=10)
-            if r.status_code == 401 or "IGW40043" in r.text:
+            if (r.status_code == 401 or "IGW40043" in r.text) and not reissued:
+                reissued = True
                 continue  # 토큰 무효 → 1번만 재발급
+            if r.status_code == 429 and attempt < 4:
+                log.info("나무 호출 제한(429) → %d초 쉬고 다시", attempt + 1)
+                _time.sleep(attempt + 1)   # 호출 제한은 토큰 문제가 아님 → 재발급 없이 간격만 늘림
+                continue
             break
         try:
             data = r.json()
