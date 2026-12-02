@@ -112,6 +112,18 @@ def make_screener(s, broker):
     return Screener(broker, NewsScanner(s.naver, s.screener), s.screener)
 
 
+def cmd_check(s, args):
+    """증권사 연결 확인만 (주문 안 냄)"""
+    from trader.broker import mask
+    real, mock = make_broker(s)
+    print(f"증권사: {'나무증권' if s.broker == 'nh' else '한국투자증권'} / {'모의투자' if mock else '⚠️ 실전'}")
+    print(f"계좌: {mask(getattr(real, 'account', None) or getattr(getattr(real, 'cfg', None), 'account_no', ''))}")
+    print(f"삼성전자 현재가: {real.get_price('005930'):,.0f}원")
+    print(f"주문가능금액: {real.get_cash():,.0f}원")
+    print(f"네이버 뉴스 검색: {'사용' if s.naver.client_id else '키 없음 (뉴스 후보 없이 기본 종목으로 진행)'}")
+    print("✅ 연결 정상")
+
+
 def cmd_screen(s, args):
     broker, _ = make_broker(s)
     picked = make_screener(s, broker).pick(parse_watch(args.watch))
@@ -190,6 +202,13 @@ def cmd_run(s, args):
     engine.market_codes = MARKET_CODES
     screener = make_screener(s, broker)
     extra = parse_watch(args.watch)
+    # 백테스트로 검증한 기본 종목들도 항상 후보에 포함 (뉴스 키가 없어도 매매 가능)
+    try:
+        from trader.master import load_stocks
+        names = {x.code: x.name for x in load_stocks()}
+    except Exception:
+        names = {}
+    extra += [(c, names.get(c, c)) for c in DEFAULT_UNIVERSE]
     last_screen = None
     try:
         while True:
@@ -244,6 +263,7 @@ def main():
     op = sub.add_parser("optimize")
     op.add_argument("--dry-run", action="store_true", help="결과만 보고 tuned.json 은 안 바꿈")
     sub.add_parser("report")
+    sub.add_parser("check", help="증권사 연결 확인 (주문 안 냄)")
     fw = sub.add_parser("forward", help="장 마감 후: 오늘 실제 데이터로 가상 모의투자 + 설정 점검 + 보고서")
     fw.add_argument("--dir", default="forward")
     fw.add_argument("--start", default="2026-12-02")
@@ -260,7 +280,7 @@ def main():
     if args.cmd in ("backtest", "optimize", "forward"):
         logging.getLogger().setLevel(logging.ERROR if not args.verbose else logging.DEBUG)
     {"backtest": cmd_backtest, "screen": cmd_screen, "run": cmd_run, "collect": cmd_collect,
-     "optimize": cmd_optimize, "report": cmd_report, "forward": cmd_forward}[args.cmd](s, args)
+     "optimize": cmd_optimize, "report": cmd_report, "forward": cmd_forward, "check": cmd_check}[args.cmd](s, args)
 
 
 if __name__ == "__main__":

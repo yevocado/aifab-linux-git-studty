@@ -1,0 +1,71 @@
+# 나무증권 '모의투자' 자동매매 — 평일 10:07(한국시간)에 시작해서 15:20 에 전부 정리하고 끝남.
+# 키는 저장소 Settings → Secrets and variables → Actions 에 넣어야 함 (파일에 넣지 말 것!)
+#   NH_APP_KEY, NH_APP_SECRET            (필수, nhplug.com)
+#   NAVER_CLIENT_ID, NAVER_CLIENT_SECRET (선택, 뉴스로 종목 찾기)
+name: 모의투자 자동매매
+
+on:
+  schedule:
+    - cron: "7 1 * * 1-5"      # UTC 01:07 = 한국시간 10:07 (GitHub 사정으로 몇~십몇 분 늦을 수 있음)
+  workflow_dispatch:            # Actions 탭에서 'Run workflow' 버튼으로 직접 실행 가능
+
+permissions:
+  contents: write               # 매매 기록(mock/)을 저장소에 올리기 위해
+
+concurrency:
+  group: mock-trading
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults:
+      run:
+        working-directory: auto_trader
+    env:
+      TZ: Asia/Seoul
+      BROKER: nh
+      NH_MOCK: "true"           # ⚠️ 모의투자 고정. 실전으로 바꾸지 마세요.
+      NH_APP_KEY: ${{ secrets.NH_APP_KEY }}
+      NH_APP_SECRET: ${{ secrets.NH_APP_SECRET }}
+      NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+      NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+      # 30만 원 기준
+      BUDGET_PER_TRADE: "300000"
+      MAX_POSITIONS: "1"
+      DAILY_PROFIT_TARGET: "3000"
+      DAILY_MAX_LOSS: "3000"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 키 확인
+        run: |
+          if [ -z "$NH_APP_KEY" ] || [ -z "$NH_APP_SECRET" ]; then
+            echo "::error::NH_APP_KEY / NH_APP_SECRET 이 Secrets 에 없습니다 (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+      - name: 지난 기록·설정 불러오기
+        run: |
+          mkdir -p data mock
+          [ -f mock/journal.csv ] && cp mock/journal.csv data/journal.csv || true
+          [ -f forward/tuned.json ] && cp forward/tuned.json tuned.json || true
+      - name: 연결 확인
+        run: python main.py check
+      - name: 모의투자 매매 (15:20 까지)
+        run: python main.py run
+      - name: 결과 저장
+        if: always()
+        run: |
+          [ -f data/journal.csv ] && cp data/journal.csv mock/journal.csv || true
+          python main.py report > mock/REPORT.md || true
+          [ -f trader.log ] && cp trader.log "mock/log_$(date +%F).log" || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mock
+          git commit -m "Mock trading: $(date +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done

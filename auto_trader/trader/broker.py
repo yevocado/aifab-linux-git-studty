@@ -214,6 +214,12 @@ class KisBroker:
 # --------------------------------------------------------------------------
 # 가짜 브로커 (시뮬레이션)
 # --------------------------------------------------------------------------
+def mask(acct: str) -> str:
+    """계좌번호 가리기 (공개 로그에 남지 않게)"""
+    acct = str(acct)
+    return acct[:3] + "*" * max(len(acct) - 5, 0) + acct[-2:] if len(acct) > 5 else "***"
+
+
 def tick_size(price: float) -> float:
     """KRX 호가단위 (2023년 개편 기준)"""
     for limit, tick in ((2_000, 1), (5_000, 5), (20_000, 10), (50_000, 50),
@@ -436,7 +442,7 @@ class NhBroker:
         want = ("03",) if self.cfg.mock else ("01", "02")
         for a in data.get("Output_0") or []:
             if a.get("acct_type") in want:
-                log.info("나무 계좌 자동 선택: %s (%s)", a["acct_no"], "모의투자" if self.cfg.mock else "실전")
+                log.info("나무 계좌 자동 선택: %s (%s)", mask(a["acct_no"]), "모의투자" if self.cfg.mock else "실전")
                 return a["acct_no"]
         raise RuntimeError(f"{'모의투자(03)' if self.cfg.mock else '실전(01/02)'} 계좌가 없습니다. "
                            f"nhplug.com 에서 계좌 연동/모의투자 신청을 확인하세요. 응답: {data.get('rsp_msg')}")
