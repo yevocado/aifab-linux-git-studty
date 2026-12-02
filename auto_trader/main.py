@@ -151,6 +151,20 @@ def cmd_check(s, args):
         print(f"삼성전자 현재가: {real.get_price('005930'):,.0f}원")
         step = "주문가능금액 조회"
         print(f"주문가능금액: {real.get_cash():,.0f}원")
+        step = "잔고 항목 확인"
+        if hasattr(real, "_call"):   # 나무: 금액 항목 이름 확인용 (계좌번호류는 제외)
+            data, _ = real._call("/krstock/inquiry/v1/balance", {
+                "act_no": real.account, "bnc_bse_cd": "1", "ltg_aot_dit_cd": "1",
+                "aet_bse": "1", "qut_dit_cd": "KRX", "aly_qut_cd": "1"})
+            print(f"잔고 응답: [{data.get('rsp_cd')}] {data.get('rsp_msg')}")
+            for k, v in (data.get("Output_0") or {}).items():
+                if "act" in k.lower() or "acct" in k.lower():
+                    continue
+                try:
+                    if float(v):
+                        print(f"  {k} = {float(v):,.0f}")
+                except (TypeError, ValueError):
+                    pass
     except Exception as e:
         print(f"❌ 실패 단계: {step}")
         print(f"오류: {redact(f'{type(e).__name__}: {e}')[:500]}")
