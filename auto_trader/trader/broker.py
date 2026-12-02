@@ -220,6 +220,19 @@ def mask(acct: str) -> str:
     return acct[:3] + "*" * max(len(acct) - 5, 0) + acct[-2:] if len(acct) > 5 else "***"
 
 
+def naver_last_price(code: str) -> float:
+    """네이버 1분봉의 마지막 체결가 (지연 1분 이내). 장 전/후면 최근 거래일 종가."""
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    from .data import fetch_minutes
+    now = datetime.now(ZoneInfo("Asia/Seoul")).replace(tzinfo=None)
+    for back in (timedelta(minutes=30), timedelta(days=5)):
+        bars = fetch_minutes(code, now - back, now)
+        if bars:
+            return bars[-1].close
+    raise RuntimeError(f"{code} 네이버 시세 없음")
+
+
 def tick_size(price: float) -> float:
     """KRX 호가단위 (2023년 개편 기준)"""
     for limit, tick in ((2_000, 1), (5_000, 5), (20_000, 10), (50_000, 50),
@@ -457,10 +470,14 @@ class NhBroker:
         return o
 
     def get_price(self, code: str) -> float:
+        if self.cfg.mock:   # 모의투자 서버는 현재가 API를 안 줌 → 네이버 1분봉 마지막 가격
+            return naver_last_price(code)
         return float(self.quote(code)["stck_prpr"])
 
     def warning_reason(self, code: str) -> str:
         """투자경고·단기과열·VI 등 단타하면 안 되는 상태면 사유 반환."""
+        if self.cfg.mock:   # 모의투자 서버에서는 조회 불가 → 생략
+            return ""
         o = self.quote(code)
         alarm = {"1": "투자주의", "2": "투자경고", "3": "투자위험예고", "4": "투자위험예고", "5": "투자위험"}
         if o.get("mrkt_alrm_code") in alarm and o.get("mrkt_alrm_code") != "1":
