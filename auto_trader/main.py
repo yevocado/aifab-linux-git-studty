@@ -37,12 +37,35 @@ MARKET_CODES = ["069500", "229200"]
 WATCHED_FILE = os.path.join("data", "watched.txt")
 
 
+def _secrets() -> list[str]:
+    names = ("NH_APP_KEY", "NH_APP_SECRET", "KIS_APP_KEY", "KIS_APP_SECRET",
+             "NAVER_CLIENT_ID", "NAVER_CLIENT_SECRET", "NH_ACCOUNT_NO", "KIS_ACCOUNT_NO")
+    return [v for v in (os.environ.get(n, "") for n in names) if len(v) >= 4]
+
+
+def redact(text: str) -> str:
+    """키·계좌번호가 로그/기록 파일에 남지 않게 가림 (기록은 공개 저장소에 올라감)"""
+    for v in _secrets():
+        text = text.replace(v, "***")
+    return text
+
+
+class _Redact(logging.Filter):
+    def filter(self, record):
+        record.msg = redact(record.getMessage())
+        record.args = None
+        return True
+
+
 def setup_logging(log_file: str, verbose: bool):
+    handlers = [logging.StreamHandler(sys.stdout), logging.FileHandler(log_file, encoding="utf-8")]
+    for h in handlers:
+        h.addFilter(_Redact())
     logging.basicConfig(
         level=logging.DEBUG if verbose else logging.INFO,
         format="%(asctime)s %(levelname)-7s %(message)s",
         datefmt="%H:%M:%S",
-        handlers=[logging.StreamHandler(sys.stdout), logging.FileHandler(log_file, encoding="utf-8")],
+        handlers=handlers,
     )
     logging.getLogger("urllib3").setLevel(logging.WARNING)
 
@@ -113,14 +136,25 @@ def make_screener(s, broker):
 
 
 def cmd_check(s, args):
-    """증권사 연결 확인만 (주문 안 냄)"""
+    """증권사 연결 확인만 (주문 안 냄). 키 값은 절대 출력하지 않음"""
     from trader.broker import mask
-    real, mock = make_broker(s)
-    print(f"증권사: {'나무증권' if s.broker == 'nh' else '한국투자증권'} / {'모의투자' if mock else '⚠️ 실전'}")
-    print(f"계좌: {mask(getattr(real, 'account', None) or getattr(getattr(real, 'cfg', None), 'account_no', ''))}")
-    print(f"삼성전자 현재가: {real.get_price('005930'):,.0f}원")
-    print(f"주문가능금액: {real.get_cash():,.0f}원")
-    print(f"네이버 뉴스 검색: {'사용' if s.naver.client_id else '키 없음 (뉴스 후보 없이 기본 종목으로 진행)'}")
+    print(f"점검 시각: {datetime.now():%Y-%m-%d %H:%M}")
+    print(f"NH 키: {'있음' if s.nh.app_key and s.nh.app_secret else '없음 ❌'} / "
+          f"네이버 뉴스 키: {'있음' if s.naver.client_id else '없음 (기본 종목으로 진행)'}")
+    step = "증권사 접속"
+    try:
+        real, mock = make_broker(s)
+        print(f"증권사: {'나무증권' if s.broker == 'nh' else '한국투자증권'} / {'모의투자' if mock else '⚠️ 실전'}")
+        step = "계좌 조회"
+        print(f"계좌: {mask(getattr(real, 'account', None) or getattr(getattr(real, 'cfg', None), 'account_no', ''))}")
+        step = "현재가 조회"
+        print(f"삼성전자 현재가: {real.get_price('005930'):,.0f}원")
+        step = "주문가능금액 조회"
+        print(f"주문가능금액: {real.get_cash():,.0f}원")
+    except Exception as e:
+        print(f"❌ 실패 단계: {step}")
+        print(f"오류: {redact(f'{type(e).__name__}: {e}')[:500]}")
+        raise SystemExit(1)
     print("✅ 연결 정상")
 
 
