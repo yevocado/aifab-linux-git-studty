@@ -99,6 +99,8 @@ def test_market_order_body(tmp_path, monkeypatch):
 
 def test_warning_reason(tmp_path, monkeypatch):
     b, _ = make(tmp_path, monkeypatch)
+    assert b.warning_reason("005930") == ""            # 모의서버는 시세 API 없음 → 생략
+    b.cfg.mock = False
     assert b.warning_reason("005930") == "투자경고"
 
 
