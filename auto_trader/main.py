@@ -157,14 +157,19 @@ def cmd_check(s, args):
                 "act_no": real.account, "bnc_bse_cd": "1", "ltg_aot_dit_cd": "1",
                 "aet_bse": "1", "qut_dit_cd": "KRX", "aly_qut_cd": "1"})
             print(f"잔고 응답: [{data.get('rsp_cd')}] {data.get('rsp_msg')}")
-            for k, v in (data.get("Output_0") or {}).items():
-                if "act" in k.lower() or "acct" in k.lower():
-                    continue
-                try:
-                    if float(v):
-                        print(f"  {k} = {float(v):,.0f}")
-                except (TypeError, ValueError):
-                    pass
+            for part, val in data.items():
+                rows = val if isinstance(val, list) else [val] if isinstance(val, dict) else []
+                print(f"  {part}: {len(rows)}줄, 항목 {len(rows[0]) if rows else 0}개")
+                for i, row in enumerate(rows[:5]):
+                    for k, v in row.items():
+                        if "act" in k.lower() or "acct" in k.lower():
+                            continue
+                        try:
+                            if float(v):
+                                print(f"    [{i}] {k} = {float(v):,.0f}")
+                        except (TypeError, ValueError):
+                            if k in ("iem_cd", "iem_nm", "hts_iem_nm"):
+                                print(f"    [{i}] {k} = {v}")
     except Exception as e:
         print(f"❌ 실패 단계: {step}")
         print(f"오류: {redact(f'{type(e).__name__}: {e}')[:500]}")
