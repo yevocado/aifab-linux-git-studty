@@ -151,6 +151,9 @@ def cmd_check(s, args):
         print(f"삼성전자 현재가: {real.get_price('005930'):,.0f}원")
         step = "주문가능금액 조회"
         print(f"주문가능금액: {real.get_cash():,.0f}원")
+        if hasattr(real, "buyable_cash"):
+            step = "매수가능금액 조회"
+            print(f"매수가능금액(삼성전자 기준): {real.buyable_cash():,.0f}원")
         step = "잔고 항목 확인"
         if hasattr(real, "_call"):   # 나무: 금액 항목 이름 확인용 (계좌번호류는 제외)
             data, _ = real._call("/krstock/inquiry/v1/balance", {

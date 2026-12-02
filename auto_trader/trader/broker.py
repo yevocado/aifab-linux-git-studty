@@ -630,4 +630,20 @@ class NhBroker:
         if not o:
             raise self._fail(path, data)
         # 100% 주문가능금액(미수 안 쓰는 범위) → 없으면 D+2 예수금
-        return float(o.get("orr_pbl_amt4") or o.get("nxt2_dd_dca") or o.get("dca") or 0)
+        cash = float(o.get("orr_pbl_amt4") or o.get("nxt2_dd_dca") or o.get("dca") or 0)
+        if not cash:   # 잔고조회가 0이면 매수가능조회로 한 번 더 확인
+            try:
+                cash = self.buyable_cash()
+            except Exception as e:
+                log.debug("매수가능금액 조회 실패: %s", e)
+        return cash
+
+    def buyable_cash(self, code: str = "005930") -> float:
+        """매수가능수량조회의 '미수 없는 현금 주문가능금액'"""
+        path = "/krstock/inquiry/v1/buyableQuantity"
+        data, _ = self._call(path, {"ost_dit_cd": "1", "act_no": self.account, "iem_cd": code,
+                                    "nmn_pr_tp_cd": "05"})
+        o = data.get("Output_0")
+        if not o:
+            raise self._fail(path, data)
+        return float(o.get("csh_orr_pbl_amt") or o.get("orr_pbl_amt3") or o.get("dca") or 0)
