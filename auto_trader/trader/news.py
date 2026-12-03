@@ -39,6 +39,12 @@ class NewsScanner:
         r = requests.get(self.URL, params={"query": query, "display": display, "sort": "date"},
                          headers={"X-Naver-Client-Id": self.naver.client_id,
                                   "X-Naver-Client-Secret": self.naver.client_secret}, timeout=10)
+        if r.status_code in (401, 403):
+            # 키가 틀렸거나 '검색' API 사용 설정이 안 된 경우 → 오늘은 뉴스 없이 (같은 경고 반복 안 함)
+            self.enabled = False
+            log.warning("네이버 뉴스 API 인증 실패(HTTP %s) — 키 확인 필요. 오늘은 뉴스 없이 기본 종목으로 진행",
+                        r.status_code)
+            return []
         r.raise_for_status()
         cutoff = datetime.now(timezone.utc) - timedelta(hours=self.cfg.news_lookback_hours)
         items = []
