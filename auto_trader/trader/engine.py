@@ -240,7 +240,20 @@ class Engine:
 
     def _buy(self, c: Candidate, price: float, reason: str, now: datetime,
              tp: float = 0.0, sl: float = 0.0) -> bool:
-        budget = min(self.s.risk.budget_per_trade, self.broker.get_cash())
+        r = self.s.risk
+        budget = min(r.budget_per_trade, self.broker.get_cash())
+        if r.cap_by_daily_loss:
+            # 이번에 손절(+비용+미끄러짐)되어도 오늘 손실이 한도를 넘지 않는 금액까지만
+            loss_pct = (sl or self.s.strategy.stop_loss_pct) + self.round_trip_cost_pct + r.slippage_buffer_pct
+            open_risk = sum(p.qty * p.entry_price * ((p.sl_pct or self.s.strategy.stop_loss_pct)
+                            + self.round_trip_cost_pct + r.slippage_buffer_pct) / 100
+                            for p in self.positions.values())
+            room = r.daily_max_loss + min(self.realized_pnl, 0) - open_risk
+            cap = room / (loss_pct / 100) if room > 0 else 0
+            if cap < budget:
+                log.info(f"{c.name}: 손절돼도 오늘 손실 {r.daily_max_loss:,}원 안에 들도록 "
+                         f"매수금액 {budget:,.0f} → {cap:,.0f}원")
+                budget = cap
         qty = int(budget // price)
         if qty <= 0:
             log.info("%s 살 돈 부족", c.name)

@@ -85,6 +85,8 @@ class RiskConfig:
     max_trades_per_day: int = 10
     reentry_cooldown_min: int = 10      # 같은 종목 청산 후 재진입 대기시간
     max_consecutive_losses: int = 0     # 연속 손절 이 횟수면 그날 중단 (0=끔)
+    cap_by_daily_loss: bool = True      # 손절돼도 하루 손실한도를 못 넘게 매수 금액을 줄임
+    slippage_buffer_pct: float = 0.3    # 손절 때 -손절%보다 더 밀려 팔릴 수 있는 여유분
     market_filter_pct: float = 0.0      # 지수ETF가 최근 15분간 이 % 넘게 빠지면 신규매수 중단 (0=끔)
     # 주문 방식: 시장가는 매번 호가 1칸씩 손해(스프레드) → 지정가가 유리
     entry_order: str = "limit"          # "limit"(지정가) / "market"(시장가)

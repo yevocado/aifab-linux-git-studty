@@ -86,3 +86,21 @@ def test_replay_day_runs_and_flat_at_end():
     s.strategy.bar_minutes = 3
     r = run_day(s, day)
     assert all(t.exit_time.time() <= datetime(2026, 1, 1, 15, 21).time() for t in r.trades)
+
+
+def test_buy_size_capped_by_daily_loss():
+    """손절(-2%)+비용+미끄러짐까지 맞아도 하루 손실한도(3,000원)를 못 넘는 수량만 산다"""
+    bars = mkbars([10000, 10000, 9990])
+    br = ReplayBroker({"A": bars}, cash=10**7)
+    s = Settings()
+    s.risk.budget_per_trade, s.risk.daily_max_loss = 300_000, 3_000
+    eng = Engine(br, s, persist=False)
+    br.now = bars[1].time
+    assert eng._buy(Candidate(code="A", name="A"), 10000, "test", br.now, sl=2.0)
+    qty = eng.pending["A"].qty
+    worst = qty * 10000 * (2.0 + eng.round_trip_cost_pct + s.risk.slippage_buffer_pct) / 100
+    assert qty == 11 and worst <= 3_000
+    eng.realized_pnl = -2_000                       # 이미 2,000원 잃었으면 남은 1,000원 안에서만
+    eng.pending.clear()
+    assert eng._buy(Candidate(code="A", name="A"), 10000, "test", br.now, sl=2.0)
+    assert eng.pending["A"].qty == 3
