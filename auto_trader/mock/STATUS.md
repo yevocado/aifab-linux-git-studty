@@ -1,4 +1,4 @@
-# 지금 상황 (2026-12-03 11:11 기준, 15분마다 갱신)
+# 지금 상황 (2026-12-03 11:26 기준, 15분마다 갱신)
 ```
 10:47:46 WARNING 펩트론 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8E%A9%ED%8A%B8%EB%A1%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
 10:47:48 WARNING NAVER 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=NAVER+%EC%A3%BC%EA%B0%80&display=30&sort=date
