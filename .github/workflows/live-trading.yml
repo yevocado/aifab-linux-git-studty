@@ -74,7 +74,20 @@ jobs:
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
       - name: 실전 매매 (15:20 까지)
         if: steps.gate.outputs.on == 'true'
-        run: python main.py run --yes --force
+        run: |
+          # 15분마다 지금 상황(감시 종목·매수·매도·손익)을 live/STATUS.md 로 올림
+          python main.py run --yes --force &
+          pid=$!
+          while kill -0 $pid 2>/dev/null; do
+            for i in $(seq 90); do kill -0 $pid 2>/dev/null || break; sleep 10; done
+            { echo "# 지금 상황 ($(date '+%F %H:%M') 기준, 15분마다 갱신)"; echo '```';
+              grep -E "감시 종목|매수|매도|익절|손절|청산|손익|한도|목표|오류|실패" trader.log | tail -40; echo '```'; } > live/STATUS.md || true
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add live/STATUS.md && git commit -qm "live status: $(date '+%H:%M')" && \
+              { git pull -q --rebase origin main && git push -q origin HEAD:main || true; } || true
+          done
+          wait $pid
       - name: 결과 저장
         if: always() && steps.gate.outputs.on == 'true'
         run: |

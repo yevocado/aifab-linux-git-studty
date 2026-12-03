@@ -9,3 +9,5 @@ __pycache__/
 forward/.m_new_stock.mst
 /data/
 /tuned.json
+!live/*.log
+!mock/*.log
