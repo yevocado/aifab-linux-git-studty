@@ -31,6 +31,8 @@ class Engine:
         self.day = datetime.now().date().isoformat()
         self.halted_reason = ""
         self.loss_streak = 0
+        self.journal_mode: str | None = None    # 정하면 매도할 때마다 바로 매매일지에 기록 (강제종료 대비)
+        self.journal_params = ""
         # 장 전체 흐름 확인용 지수 ETF (KODEX 200, KODEX 코스닥150)
         self.market_codes: list[str] = ["069500", "229200"]
         if persist:
@@ -287,8 +289,14 @@ class Engine:
         pnl = self._net_pnl(qty, pos.entry_price, fill)
         self.realized_pnl += pnl
         self.loss_streak = self.loss_streak + 1 if pnl < 0 else 0
-        self.trades.append(Trade(pos.code, pos.name, qty, pos.entry_price, fill,
-                                 pos.entry_time, now, reason, pnl))
+        trade = Trade(pos.code, pos.name, qty, pos.entry_price, fill, pos.entry_time, now, reason, pnl)
+        self.trades.append(trade)
+        if self.journal_mode:
+            try:
+                from . import journal
+                journal.append([trade], self.journal_mode, params=self.journal_params)
+            except Exception as e:
+                log.error("매매일지 기록 실패: %s", e)
         pos.qty -= qty
         if pos.qty <= 0:
             del self.positions[pos.code]

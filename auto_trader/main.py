@@ -249,6 +249,8 @@ def cmd_run(s, args):
             return
     engine = Engine(broker, s)
     engine.market_codes = MARKET_CODES
+    engine.journal_mode = "paper" if args.paper else ("mock" if mock else "real")
+    engine.journal_params = str(tuned.get("params") if tuned else "")
     screener = make_screener(s, broker)
     extra = parse_watch(args.watch)
     # 백테스트로 검증한 기본 종목들도 항상 후보에 포함 (뉴스 키가 없어도 매매 가능)
@@ -284,9 +286,21 @@ def cmd_run(s, args):
         logging.warning("Ctrl+C — 보유 종목 정리 후 종료합니다")
         engine.close_all("사용자 중단")
     print(engine.summary())
-    journal.append(engine.trades, "paper" if args.paper else ("mock" if mock else "real"),
-                   params=str(tuned.get("params") if tuned else ""))
     print("매매 일지 저장: data/journal.csv  (분석: python main.py report)")
+
+
+def cmd_flatten(s, args):
+    """비상 정리: 저장된 상태(state.json)에 남은 봇 보유종목·미체결 주문을 전부 정리.
+    작업이 중간에 끊겨도 봇이 산 주식이 다음 날로 넘어가지 않게 마지막에 항상 실행."""
+    real, mock = make_broker(s)
+    engine = Engine(real, s)
+    engine.journal_mode = "mock" if mock else "real"
+    if not engine.positions and not engine.pending:
+        print("정리할 봇 보유종목 없음")
+        return
+    logging.warning("남은 봇 보유종목 정리: %s", list(engine.positions) + list(engine.pending))
+    engine.close_all("비상 정리 (작업 종료 전)")
+    print(engine.summary())
 
 
 def main():
@@ -314,6 +328,7 @@ def main():
     op.add_argument("--dry-run", action="store_true", help="결과만 보고 tuned.json 은 안 바꿈")
     sub.add_parser("report")
     sub.add_parser("check", help="증권사 연결 확인 (주문 안 냄)")
+    sub.add_parser("flatten", help="봇이 산 종목 중 남은 것 전부 정리 (비상용)")
     fw = sub.add_parser("forward", help="장 마감 후: 오늘 실제 데이터로 가상 모의투자 + 설정 점검 + 보고서")
     fw.add_argument("--dir", default="forward")
     fw.add_argument("--start", default="2026-12-02")
@@ -330,7 +345,7 @@ def main():
     if args.cmd in ("backtest", "optimize", "forward"):
         logging.getLogger().setLevel(logging.ERROR if not args.verbose else logging.DEBUG)
     {"backtest": cmd_backtest, "screen": cmd_screen, "run": cmd_run, "collect": cmd_collect,
-     "optimize": cmd_optimize, "report": cmd_report, "forward": cmd_forward, "check": cmd_check}[args.cmd](s, args)
+     "optimize": cmd_optimize, "report": cmd_report, "forward": cmd_forward, "check": cmd_check, "flatten": cmd_flatten}[args.cmd](s, args)
 
 
 if __name__ == "__main__":

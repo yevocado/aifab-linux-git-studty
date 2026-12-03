@@ -104,3 +104,20 @@ def test_buy_size_capped_by_daily_loss():
     eng.pending.clear()
     assert eng._buy(Candidate(code="A", name="A"), 10000, "test", br.now, sl=2.0)
     assert eng.pending["A"].qty == 3
+
+
+def test_sell_written_to_journal_immediately(tmp_path, monkeypatch):
+    """작업이 중간에 끊겨도 매도 기록이 남도록, 팔 때마다 바로 매매일지에 기록"""
+    from trader.models import Position
+    monkeypatch.chdir(tmp_path)
+    bars = mkbars([10000, 10000, 10100])
+    br = ReplayBroker({"A": bars}, cash=10**7)
+    eng = Engine(br, Settings(), persist=False)
+    eng.journal_mode = "real"
+    br.now = bars[1].time
+    fill = br.buy_market("A", 5)
+    eng.positions["A"] = Position("A", "A", 5, fill, bars[1].time, peak=fill)
+    br.now = bars[2].time
+    eng._sell_market(eng.positions["A"], 5, "test", br.now)
+    text = (tmp_path / "data" / "journal.csv").read_text(encoding="utf-8")
+    assert "real" in text and "A" in text

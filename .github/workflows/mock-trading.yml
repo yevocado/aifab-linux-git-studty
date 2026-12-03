@@ -23,7 +23,7 @@ concurrency:
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     defaults:
       run:
         working-directory: auto_trader
@@ -45,6 +45,10 @@ jobs:
       TAKE_PROFIT_PCT: "2.0"
       PYTHONUNBUFFERED: "1"
     steps:
+      - name: 시작 시간 확인 (09:40~15:00 에만, 6시간 제한 때문)
+        run: |
+          now=$(TZ=Asia/Seoul date +%H%M)
+          if [ "$now" -lt 0940 ] || [ "$now" -ge 1500 ]; then echo "지금(${now})은 시작 시간이 아님"; exit 1; fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:

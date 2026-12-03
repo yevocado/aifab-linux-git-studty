@@ -10,7 +10,7 @@ on:
     - cron: "7 1 * * 1-5"
   push:
     branches: [main]
-    paths: ["auto_trader/live/ENABLED"]
+    paths: ["auto_trader/live/ENABLED", "auto_trader/live/START"]
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ concurrency:
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355             # GitHub 최대 360분. 09:50 이후 시작해야 15:20 마감까지 버팀
     defaults:
       run:
         working-directory: auto_trader
@@ -49,8 +49,12 @@ jobs:
       - name: 켜져 있는지 확인
         id: gate
         run: |
-          if [ -f live/ENABLED ]; then echo "on=true" >> "$GITHUB_OUTPUT"; echo "실전 켜짐";
-          else echo "on=false" >> "$GITHUB_OUTPUT"; echo "실전 꺼짐 (live/ENABLED 없음) → 아무것도 안 함"; fi
+          now=$(date +%H%M)
+          if [ ! -f live/ENABLED ]; then echo "on=false" >> "$GITHUB_OUTPUT"; echo "실전 꺼짐 (live/ENABLED 없음) → 아무것도 안 함"
+          elif [ "$now" -lt 0940 ] || [ "$now" -ge 1500 ]; then
+            # 작업은 최대 6시간 → 09:40 전에 시작하면 15:20 마감 전에 강제로 끊김. 15시 이후 시작은 의미 없음
+            echo "on=false" >> "$GITHUB_OUTPUT"; echo "지금(${now})은 시작 시간이 아님 (09:40~15:00) → 건너뜀"
+          else echo "on=true" >> "$GITHUB_OUTPUT"; echo "실전 켜짐"; fi
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.on == 'true'
         with:
@@ -62,6 +66,8 @@ jobs:
         run: |
           mkdir -p data
           [ -f live/journal.csv ] && cp live/journal.csv data/journal.csv || true
+          # 전날 못 판 봇 보유종목이 있으면 이어받아서 오늘 정리
+          [ -f live/state.json ] && cp live/state.json state.json || true
       - name: 연결 확인 (실패하면 매매 안 함)
         if: steps.gate.outputs.on == 'true'
         run: |
@@ -91,10 +97,14 @@ jobs:
               { git pull -q --rebase origin main && git push -q origin HEAD:main || true; } || true
           done
           wait $pid
+      - name: 비상 정리 (봇이 산 종목이 남아 있으면 전부 매도)
+        if: always() && steps.gate.outputs.on == 'true'
+        run: python main.py flatten || true
       - name: 결과 저장
         if: always() && steps.gate.outputs.on == 'true'
         run: |
           [ -f data/journal.csv ] && cp data/journal.csv live/journal.csv || true
+          [ -f state.json ] && cp state.json live/state.json || true
           python main.py report > live/REPORT.md || true
           [ -f trader.log ] && cp trader.log "live/log_$(date +%F).log" || true
           git config user.name "github-actions[bot]"
