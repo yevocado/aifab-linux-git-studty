@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-03T11:10",
+  "days": 8,
+  "current": {
+    "params": {
+      "entry_mode": "bb",
+      "bar_minutes": 3,
+      "take_profit_pct": 2.0,
+      "stop_loss_pct": 2.0,
+      "entry_start": "10:30",
+      "entry_end": "14:00"
+    },
+    "old_avg": 2661.2633939393936,
+    "old_n": 33,
+    "new_avg": -2923.3765789473687,
+    "new_n": 38,
+    "score": -4164.532918754553
+  },
+  "ok": true,
+  "best": {
+    "params": {
+      "entry_mode": "bb",
+      "bar_minutes": 3,
+      "take_profit_pct": 2.0,
+      "stop_loss_pct": 2.5,
+      "entry_start": "10:00",
+      "entry_end": "14:00"
+    },
+    "old_avg": 2252.2480499999992,
+    "old_n": 40,
+    "new_avg": -2943.0965,
+    "new_n": 40,
+    "score": -4161.376170164647
+  },
+  "edge_ok": false,
+  "changed": false,
+  "params": {
+    "entry_mode": "bb",
+    "bar_minutes": 3,
+    "take_profit_pct": 2.0,
+    "stop_loss_pct": 2.0,
+    "entry_start": "10:30",
+    "entry_end": "14:00"
+  },
+  "msg": "⚠️ 어떤 설정도 예전·최근 모두에서 '확실히' 이익이라고 보기 어려움 → 실전 매수 중지 권장 (모의투자로 데이터만 더 쌓기)"
+}
