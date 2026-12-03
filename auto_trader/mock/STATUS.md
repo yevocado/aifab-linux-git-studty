@@ -1,4 +1,4 @@
-# 지금 상황 (2026-12-03 14:12 기준, 15분마다 갱신)
+# 지금 상황 (2026-12-03 14:27 기준, 15분마다 갱신)
 ```
 13:09:03 INFO    감시 종목: 원익IPS(240810), 주성엔지니어링(036930), HPSP(403870), LS ELECTRIC(010120), 한미반도체(042700)
 13:28:35 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
