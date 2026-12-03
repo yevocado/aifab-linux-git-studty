@@ -158,6 +158,18 @@ def cmd_check(s, args):
         print(f"❌ 실패 단계: {step}")
         print(f"오류: {redact(f'{type(e).__name__}: {e}')[:500]}")
         raise SystemExit(1)
+    if s.naver.client_id:   # 네이버 검색 API 키 확인 (키 값은 출력 안 함)
+        import requests
+        cid, sec = s.naver.client_id, s.naver.client_secret
+        print(f"네이버 키 모양: ID {len(cid)}자 / Secret {len(sec)}자"
+              f"{' (앞뒤 공백 있음!)' if cid != cid.strip() or sec != sec.strip() else ''}")
+        try:
+            r = requests.get("https://openapi.naver.com/v1/search/news.json", params={"query": "삼성전자", "display": 1},
+                             headers={"X-Naver-Client-Id": cid.strip(), "X-Naver-Client-Secret": sec.strip()}, timeout=10)
+            msg = "정상" if r.status_code == 200 else redact(r.text[:200])
+            print(f"네이버 뉴스 검색 API: HTTP {r.status_code} {msg}")
+        except Exception as e:
+            print(f"네이버 뉴스 검색 API: 접속 실패 {type(e).__name__}")
     print("✅ 연결 정상")
 
 
