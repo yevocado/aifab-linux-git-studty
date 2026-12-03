@@ -61,7 +61,17 @@ jobs:
           [ -f live/journal.csv ] && cp live/journal.csv data/journal.csv || true
       - name: 연결 확인 (실패하면 매매 안 함)
         if: steps.gate.outputs.on == 'true'
-        run: python main.py check
+        run: |
+          set -o pipefail
+          python main.py check 2>&1 | tee live/CHECK.md
+      - name: 연결 확인 결과 올리기
+        if: always() && steps.gate.outputs.on == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live/CHECK.md
+          git commit -m "Live check: $(date '+%F %H:%M')" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
       - name: 실전 매매 (15:20 까지)
         if: steps.gate.outputs.on == 'true'
         run: python main.py run --yes --force
