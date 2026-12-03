@@ -1,4 +1,4 @@
-# 지금 상황 (2026-12-03 12:12 기준, 15분마다 갱신)
+# 지금 상황 (2026-12-03 12:27 기준, 15분마다 갱신)
 ```
 11:28:19 WARNING LS ELECTRIC 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=LS+ELECTRIC+%EC%A3%BC%EA%B0%80&display=30&sort=date
 11:28:21 WARNING 삼성중공업 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A4%91%EA%B3%B5%EC%97%85+%EC%A3%BC%EA%B0%80&display=30&sort=date
