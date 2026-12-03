@@ -154,25 +154,6 @@ def cmd_check(s, args):
         if hasattr(real, "buyable_cash"):
             step = "매수가능금액 조회"
             print(f"매수가능금액(삼성전자 기준): {real.buyable_cash():,.0f}원")
-        step = "잔고 항목 확인"
-        if hasattr(real, "_call"):   # 나무: 금액 항목 이름 확인용 (계좌번호류는 제외)
-            data, _ = real._call("/krstock/inquiry/v1/balance", {
-                "act_no": real.account, "bnc_bse_cd": "1", "ltg_aot_dit_cd": "1",
-                "aet_bse": "1", "qut_dit_cd": "KRX", "aly_qut_cd": "1"})
-            print(f"잔고 응답: [{data.get('rsp_cd')}] {data.get('rsp_msg')}")
-            for part, val in data.items():
-                rows = val if isinstance(val, list) else [val] if isinstance(val, dict) else []
-                print(f"  {part}: {len(rows)}줄, 항목 {len(rows[0]) if rows else 0}개")
-                for i, row in enumerate(rows[:5]):
-                    for k, v in row.items():
-                        if "act" in k.lower() or "acct" in k.lower():
-                            continue
-                        try:
-                            if float(v):
-                                print(f"    [{i}] {k} = {float(v):,.0f}")
-                        except (TypeError, ValueError):
-                            if k in ("iem_cd", "iem_nm", "hts_iem_nm"):
-                                print(f"    [{i}] {k} = {v}")
     except Exception as e:
         print(f"❌ 실패 단계: {step}")
         print(f"오류: {redact(f'{type(e).__name__}: {e}')[:500]}")
@@ -251,7 +232,7 @@ def cmd_run(s, args):
         if tuned and not tuned.get("edge_ok", True) and not args.force:
             raise SystemExit("최근 최적화 결과 '수수료·세금 뒤 이익인 설정이 없음' → 실전 매매를 막았습니다. "
                              "모의투자로 데이터를 더 쌓으세요. (그래도 하려면 --force)")
-        ans = input("실전 계좌로 실제 돈이 주문됩니다. 계속하려면 YES 입력: ")
+        ans = "YES" if args.yes else input("실전 계좌로 실제 돈이 주문됩니다. 계속하려면 YES 입력: ")
         if ans.strip() != "YES":
             return
     engine = Engine(broker, s)
@@ -313,6 +294,7 @@ def main():
     r.add_argument("--cash", type=float, default=3_000_000, help="--paper 시작 자금")
     r.add_argument("--watch", help="추가 관심종목 '코드:이름,코드:이름'")
     r.add_argument("--force", action="store_true", help="최적화 결과가 나빠도 실전 진행")
+    r.add_argument("--yes", action="store_true", help="실전 확인 질문 건너뛰기 (자동 실행용)")
     co = sub.add_parser("collect")
     co.add_argument("--codes", help="종목코드 쉼표구분 (기본: 기본 종목 + 지금까지 감시한 종목)")
     co.add_argument("--days", type=int, default=10)
