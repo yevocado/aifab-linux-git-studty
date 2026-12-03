@@ -110,7 +110,7 @@ class Screener:
                 results.append(c)
                 continue
             try:
-                items = self.news.fetch(c.name)
+                items = self.news.fetch(c.name, c.code)
                 c.news_count = len(items)
                 c.headlines = [i["title"] for i in items[:3]]
                 c.news_score, reason = self.news.score(items)
