@@ -40,8 +40,8 @@ jobs:
       MAX_POSITIONS: "1"
       DAILY_PROFIT_TARGET: "3000"
       DAILY_MAX_LOSS: "3000"
-      # 실험: 손절 1% (실전은 2%). 12/3 시험에서 8일 +5,600원이었지만 데이터가 적어 가짜 돈으로 먼저 검증
-      STOP_LOSS_PCT: "1.0"
+      # 비교용: 예전 설정(손절 2%). 실전은 12/4부터 손절 1% → 둘을 나란히 비교
+      STOP_LOSS_PCT: "2.0"
       TAKE_PROFIT_PCT: "2.0"
       PYTHONUNBUFFERED: "1"
     steps:

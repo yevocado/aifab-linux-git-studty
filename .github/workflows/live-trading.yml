@@ -40,6 +40,9 @@ jobs:
       MAX_POSITIONS: "1"
       DAILY_PROFIT_TARGET: "3000"
       DAILY_MAX_LOSS: "3000"
+      # 12/3 사용자 요청으로 손절 1% 적용 (8일 시험: 손절 2% +1,149원 → 1% +6,405원, 데이터 적음)
+      STOP_LOSS_PCT: "1.0"
+      TAKE_PROFIT_PCT: "2.0"
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
