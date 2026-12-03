@@ -1,4 +1,4 @@
-# 지금 상황 (2026-12-03 15:12 기준, 15분마다 갱신)
+# 지금 상황 (2026-12-03 15:20 기준, 15분마다 갱신)
 ```
 14:29:06 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
 14:29:06 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
