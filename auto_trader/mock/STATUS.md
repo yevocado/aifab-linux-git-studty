@@ -1,4 +1,4 @@
-# 지금 상황 (2026-12-03 13:12 기준, 15분마다 갱신)
+# 지금 상황 (2026-12-03 13:27 기준, 15분마다 갱신)
 ```
 12:08:24 WARNING 삼천당제약 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%B2%9C%EB%8B%B9%EC%A0%9C%EC%95%BD+%EC%A3%BC%EA%B0%80&display=30&sort=date
 12:08:29 WARNING 에스피지 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%8A%A4%ED%94%BC%EC%A7%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
