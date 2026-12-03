@@ -1,0 +1,414 @@
+10:26:47 INFO    나무 접근토큰 발급 (24시간 유효)
+10:26:47 INFO    나무 계좌 자동 선택: 500******36 (모의투자)
+10:26:49 INFO    나무 호출 제한(429) → 1초 쉬고 다시
+10:26:52 INFO    나무 계좌 자동 선택: 500******36 (모의투자)
+10:26:52 INFO    증권사: 나무증권 | 모드: 페이퍼(가짜 주문) | 목표 3,000원 / 손실한도 3,000원
+10:26:56 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+10:26:56 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+10:26:57 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+10:26:57 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+10:26:58 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+10:26:58 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+10:27:05 WARNING 에코프로비엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%BD%94%ED%94%84%EB%A1%9C%EB%B9%84%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:05 INFO    후보 에코프로비엠(247540) 변동 2.8% 교차 7회 추세 0.46 뉴스 0건 → 점수 10.5
+10:27:05 WARNING 에코프로 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%BD%94%ED%94%84%EB%A1%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:05 INFO    후보 에코프로(086520) 변동 2.7% 교차 11회 추세 0.10 뉴스 0건 → 점수 26.6
+10:27:06 WARNING 포스코퓨처엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8F%AC%EC%8A%A4%EC%BD%94%ED%93%A8%EC%B2%98%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:06 INFO    후보 포스코퓨처엠(003670) 변동 2.8% 교차 15회 추세 0.04 뉴스 0건 → 점수 40.3
+10:27:09 WARNING 한국항공우주 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%EA%B5%AD%ED%95%AD%EA%B3%B5%EC%9A%B0%EC%A3%BC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:09 INFO    후보 한국항공우주(047810) 변동 3.5% 교차 13회 추세 0.50 뉴스 0건 → 점수 22.5
+10:27:12 WARNING 알테오젠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%95%8C%ED%85%8C%EC%98%A4%EC%A0%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:12 INFO    후보 알테오젠(196170) 변동 2.4% 교차 11회 추세 0.19 뉴스 0건 → 점수 21.6
+10:27:14 WARNING 리가켐바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A6%AC%EA%B0%80%EC%BC%90%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:14 INFO    후보 리가켐바이오(141080) 변동 3.8% 교차 9회 추세 0.30 뉴스 0건 → 점수 24.4
+10:27:15 WARNING 에이비엘바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%9D%B4%EB%B9%84%EC%97%98%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:15 INFO    후보 에이비엘바이오(298380) 변동 4.5% 교차 11회 추세 0.09 뉴스 0건 → 점수 44.8
+10:27:15 WARNING 펩트론 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8E%A9%ED%8A%B8%EB%A1%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:15 INFO    후보 펩트론(087010) 변동 2.5% 교차 11회 추세 0.12 뉴스 0건 → 점수 24.5
+10:27:16 WARNING 삼천당제약 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%B2%9C%EB%8B%B9%EC%A0%9C%EC%95%BD+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:16 INFO    후보 삼천당제약(000250) 변동 2.8% 교차 9회 추세 0.05 뉴스 0건 → 점수 23.7
+10:27:18 WARNING NAVER 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=NAVER+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:18 INFO    후보 NAVER(035420) 변동 2.4% 교차 8회 추세 0.57 뉴스 0건 → 점수 8.2
+10:27:19 WARNING 크래프톤 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:19 INFO    후보 크래프톤(259960) 변동 3.3% 교차 13회 추세 0.41 뉴스 0건 → 점수 25.1
+10:27:20 WARNING 에스엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%8A%A4%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:20 INFO    후보 에스엠(041510) 변동 2.9% 교차 11회 추세 0.07 뉴스 0건 → 점수 29.6
+10:27:21 WARNING 하이브 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%98%EC%9D%B4%EB%B8%8C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:21 INFO    후보 하이브(352820) 변동 4.1% 교차 19회 추세 0.41 뉴스 0건 → 점수 45.5
+10:27:24 WARNING 에스피지 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%8A%A4%ED%94%BC%EC%A7%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:24 INFO    후보 에스피지(058610) 변동 2.7% 교차 8회 추세 0.26 뉴스 0건 → 점수 16.2
+10:27:25 WARNING 뉴로메카 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%89%B4%EB%A1%9C%EB%A9%94%EC%B9%B4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:25 INFO    후보 뉴로메카(348340) 변동 7.2% 교차 8회 추세 0.63 뉴스 0건 → 점수 21.3
+10:27:29 WARNING 삼성중공업 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A4%91%EA%B3%B5%EC%97%85+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:29 INFO    후보 삼성중공업(010140) 변동 3.3% 교차 9회 추세 0.35 뉴스 0건 → 점수 19.5
+10:27:30 WARNING 기아 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%B0%EC%95%84+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:30 INFO    후보 기아(000270) 변동 4.5% 교차 14회 추세 0.56 뉴스 0건 → 점수 27.7
+10:27:31 WARNING KB금융 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=KB%EA%B8%88%EC%9C%B5+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:31 INFO    후보 KB금융(105560) 변동 3.1% 교차 7회 추세 0.46 뉴스 0건 → 점수 11.6
+10:27:32 WARNING 신한지주 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%8B%A0%ED%95%9C%EC%A7%80%EC%A3%BC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:32 INFO    후보 신한지주(055550) 변동 3.2% 교차 10회 추세 0.61 뉴스 0건 → 점수 12.4
+10:27:33 WARNING 삼성증권 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A6%9D%EA%B6%8C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:27:33 INFO    후보 삼성증권(016360) 변동 3.5% 교차 5회 추세 0.39 뉴스 0건 → 점수 10.5
+10:27:33 INFO    감시 종목: 하이브(352820), 에이비엘바이오(298380), 포스코퓨처엠(003670), 에스엠(041510), 기아(000270)
+10:47:27 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+10:47:28 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+10:47:28 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+10:47:29 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+10:47:29 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+10:47:30 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+10:47:36 WARNING 에코프로비엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%BD%94%ED%94%84%EB%A1%9C%EB%B9%84%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:36 INFO    후보 에코프로비엠(247540) 변동 3.2% 교차 8회 추세 0.47 뉴스 0건 → 점수 13.7
+10:47:37 WARNING 에코프로 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%BD%94%ED%94%84%EB%A1%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:37 INFO    후보 에코프로(086520) 변동 2.7% 교차 12회 추세 0.00 뉴스 0건 → 점수 32.2
+10:47:38 WARNING 포스코퓨처엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8F%AC%EC%8A%A4%EC%BD%94%ED%93%A8%EC%B2%98%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:38 INFO    후보 포스코퓨처엠(003670) 변동 2.8% 교차 16회 추세 0.06 뉴스 0건 → 점수 42.1
+10:47:43 WARNING 알테오젠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%95%8C%ED%85%8C%EC%98%A4%EC%A0%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:43 INFO    후보 알테오젠(196170) 변동 2.4% 교차 15회 추세 0.13 뉴스 0건 → 점수 31.8
+10:47:44 WARNING 리가켐바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A6%AC%EA%B0%80%EC%BC%90%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:44 INFO    후보 리가켐바이오(141080) 변동 4.1% 교차 10회 추세 0.34 뉴스 0건 → 점수 27.1
+10:47:45 WARNING 에이비엘바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%9D%B4%EB%B9%84%EC%97%98%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:45 INFO    후보 에이비엘바이오(298380) 변동 4.5% 교차 14회 추세 0.05 뉴스 0건 → 점수 59.8
+10:47:46 WARNING 펩트론 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8E%A9%ED%8A%B8%EB%A1%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:46 INFO    후보 펩트론(087010) 변동 2.5% 교차 14회 추세 0.12 뉴스 0건 → 점수 31.2
+10:47:48 WARNING NAVER 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=NAVER+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:48 INFO    후보 NAVER(035420) 변동 2.5% 교차 14회 추세 0.59 뉴스 0건 → 점수 14.4
+10:47:49 WARNING 크래프톤 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:49 INFO    후보 크래프톤(259960) 변동 3.3% 교차 14회 추세 0.44 뉴스 0건 → 점수 25.6
+10:47:51 WARNING 에스엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%8A%A4%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:51 INFO    후보 에스엠(041510) 변동 2.9% 교차 13회 추세 0.21 뉴스 0건 → 점수 29.6
+10:47:52 WARNING 하이브 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%98%EC%9D%B4%EB%B8%8C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:52 INFO    후보 하이브(352820) 변동 4.1% 교차 20회 추세 0.49 뉴스 0건 → 점수 41.3
+10:47:54 WARNING 에스피지 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%8A%A4%ED%94%BC%EC%A7%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:54 INFO    후보 에스피지(058610) 변동 2.7% 교차 9회 추세 0.11 뉴스 0건 → 점수 21.9
+10:47:55 WARNING 로보스타 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A1%9C%EB%B3%B4%EC%8A%A4%ED%83%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:55 INFO    후보 로보스타(090360) 변동 3.1% 교차 13회 추세 0.48 뉴스 0건 → 점수 21.2
+10:47:56 WARNING 뉴로메카 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%89%B4%EB%A1%9C%EB%A9%94%EC%B9%B4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:47:56 INFO    후보 뉴로메카(348340) 변동 7.2% 교차 12회 추세 0.58 뉴스 0건 → 점수 36.0
+10:48:00 WARNING 삼성중공업 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A4%91%EA%B3%B5%EC%97%85+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:48:00 INFO    후보 삼성중공업(010140) 변동 3.3% 교차 9회 추세 0.56 뉴스 0건 → 점수 13.3
+10:48:01 WARNING 기아 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%B0%EC%95%84+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:48:01 INFO    후보 기아(000270) 변동 5.0% 교차 15회 추세 0.52 뉴스 0건 → 점수 35.9
+10:48:03 WARNING KB금융 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=KB%EA%B8%88%EC%9C%B5+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:48:03 INFO    후보 KB금융(105560) 변동 3.1% 교차 7회 추세 0.30 뉴스 0건 → 점수 14.9
+10:48:04 WARNING 신한지주 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%8B%A0%ED%95%9C%EC%A7%80%EC%A3%BC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:48:04 INFO    후보 신한지주(055550) 변동 3.2% 교차 11회 추세 0.43 뉴스 0건 → 점수 19.8
+10:48:05 WARNING 삼성증권 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A6%9D%EA%B6%8C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+10:48:05 INFO    후보 삼성증권(016360) 변동 3.5% 교차 9회 추세 0.46 뉴스 0건 → 점수 16.7
+10:48:05 INFO    감시 종목: 에이비엘바이오(298380), 포스코퓨처엠(003670), 하이브(352820), 뉴로메카(348340), 기아(000270)
+11:07:38 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+11:07:39 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+11:07:40 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+11:07:40 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+11:07:41 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+11:07:41 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+11:07:44 WARNING HPSP 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=HPSP+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:07:44 INFO    후보 HPSP(403870) 변동 3.5% 교차 20회 추세 0.58 뉴스 0건 → 점수 29.7
+11:07:48 WARNING 에코프로비엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%BD%94%ED%94%84%EB%A1%9C%EB%B9%84%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:07:48 INFO    후보 에코프로비엠(247540) 변동 2.6% 교차 13회 추세 0.54 뉴스 0건 → 점수 15.3
+11:07:49 WARNING 포스코퓨처엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8F%AC%EC%8A%A4%EC%BD%94%ED%93%A8%EC%B2%98%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:07:49 INFO    후보 포스코퓨처엠(003670) 변동 2.4% 교차 23회 추세 0.20 뉴스 0건 → 점수 44.4
+11:07:50 WARNING 엘앤에프 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%98%EC%95%A4%EC%97%90%ED%94%84+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:07:50 INFO    후보 엘앤에프(066970) 변동 4.0% 교차 17회 추세 0.64 뉴스 0건 → 점수 24.3
+11:07:51 WARNING 코스모신소재 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%BD%94%EC%8A%A4%EB%AA%A8%EC%8B%A0%EC%86%8C%EC%9E%AC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:07:51 INFO    후보 코스모신소재(005070) 변동 2.7% 교차 19회 추세 0.37 뉴스 0건 → 점수 32.2
+11:07:53 WARNING 한국항공우주 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%EA%B5%AD%ED%95%AD%EA%B3%B5%EC%9A%B0%EC%A3%BC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:07:53 INFO    후보 한국항공우주(047810) 변동 2.8% 교차 17회 추세 0.58 뉴스 0건 → 점수 19.8
+11:07:54 WARNING 현대로템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%98%84%EB%8C%80%EB%A1%9C%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:07:54 INFO    후보 현대로템(064350) 변동 4.6% 교차 18회 추세 0.67 뉴스 0건 → 점수 27.4
+11:07:55 WARNING 한화시스템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%ED%99%94%EC%8B%9C%EC%8A%A4%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:07:55 INFO    후보 한화시스템(272210) 변동 4.5% 교차 11회 추세 0.37 뉴스 0건 → 점수 31.1
+11:07:58 WARNING 리가켐바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A6%AC%EA%B0%80%EC%BC%90%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:07:58 INFO    후보 리가켐바이오(141080) 변동 4.1% 교차 15회 추세 0.41 뉴스 0건 → 점수 36.5
+11:07:59 WARNING 펩트론 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8E%A9%ED%8A%B8%EB%A1%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:07:59 INFO    후보 펩트론(087010) 변동 2.5% 교차 18회 추세 0.28 뉴스 0건 → 점수 32.9
+11:08:03 WARNING 에스엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%8A%A4%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:08:03 INFO    후보 에스엠(041510) 변동 3.0% 교차 18회 추세 0.64 뉴스 0건 → 점수 19.1
+11:08:03 WARNING 하이브 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%98%EC%9D%B4%EB%B8%8C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:08:03 INFO    후보 하이브(352820) 변동 2.2% 교차 23회 추세 0.46 뉴스 0건 → 점수 27.0
+11:08:06 WARNING 에스피지 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%8A%A4%ED%94%BC%EC%A7%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:08:06 INFO    후보 에스피지(058610) 변동 2.8% 교차 19회 추세 0.04 뉴스 0건 → 점수 50.4
+11:08:07 WARNING 로보스타 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A1%9C%EB%B3%B4%EC%8A%A4%ED%83%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:08:07 INFO    후보 로보스타(090360) 변동 2.8% 교차 14회 추세 0.47 뉴스 0건 → 점수 20.6
+11:08:08 WARNING 뉴로메카 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%89%B4%EB%A1%9C%EB%A9%94%EC%B9%B4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:08:08 INFO    후보 뉴로메카(348340) 변동 3.7% 교차 13회 추세 0.46 뉴스 0건 → 점수 26.1
+11:08:10 WARNING LS ELECTRIC 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=LS+ELECTRIC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:08:10 INFO    후보 LS ELECTRIC(010120) 변동 6.1% 교차 12회 추세 0.69 뉴스 0건 → 점수 22.3
+11:08:12 WARNING 삼성중공업 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A4%91%EA%B3%B5%EC%97%85+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:08:12 INFO    후보 삼성중공업(010140) 변동 3.0% 교차 7회 추세 0.20 뉴스 0건 → 점수 16.6
+11:08:13 WARNING 기아 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%B0%EC%95%84+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:08:13 INFO    후보 기아(000270) 변동 2.4% 교차 20회 추세 0.43 뉴스 0건 → 점수 26.6
+11:08:16 WARNING 삼성증권 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A6%9D%EA%B6%8C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:08:16 INFO    후보 삼성증권(016360) 변동 3.5% 교차 13회 추세 0.57 뉴스 0건 → 점수 19.4
+11:08:16 INFO    감시 종목: 에스피지(058610), 포스코퓨처엠(003670), 리가켐바이오(141080), 펩트론(087010), 코스모신소재(005070)
+11:27:48 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+11:27:49 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+11:27:50 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+11:27:50 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+11:27:51 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+11:27:51 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+11:27:52 WARNING 삼성전자 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:27:52 INFO    후보 삼성전자(005930) 변동 2.5% 교차 10회 추세 0.29 뉴스 0건 → 점수 17.7
+11:27:54 WARNING 한미반도체 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%EB%AF%B8%EB%B0%98%EB%8F%84%EC%B2%B4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:27:54 INFO    후보 한미반도체(042700) 변동 2.3% 교차 11회 추세 0.37 뉴스 0건 → 점수 16.0
+11:27:55 WARNING HPSP 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=HPSP+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:27:55 INFO    후보 HPSP(403870) 변동 2.6% 교차 15회 추세 0.48 뉴스 0건 → 점수 20.5
+11:27:57 WARNING 원익IPS 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%9B%90%EC%9D%B5IPS+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:27:57 INFO    후보 원익IPS(240810) 변동 3.2% 교차 9회 추세 0.46 뉴스 0건 → 점수 15.4
+11:27:58 WARNING 주성엔지니어링 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%A3%BC%EC%84%B1%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:27:58 INFO    후보 주성엔지니어링(036930) 변동 2.1% 교차 13회 추세 0.44 뉴스 0건 → 점수 15.5
+11:28:00 WARNING 에코프로비엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%BD%94%ED%94%84%EB%A1%9C%EB%B9%84%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:28:00 INFO    후보 에코프로비엠(247540) 변동 2.5% 교차 13회 추세 0.70 뉴스 0건 → 점수 9.8
+11:28:04 WARNING 한국항공우주 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%EA%B5%AD%ED%95%AD%EA%B3%B5%EC%9A%B0%EC%A3%BC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:28:04 INFO    후보 한국항공우주(047810) 변동 2.2% 교차 14회 추세 0.50 뉴스 0건 → 점수 15.1
+11:28:05 WARNING 한화시스템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%ED%99%94%EC%8B%9C%EC%8A%A4%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:28:05 INFO    후보 한화시스템(272210) 변동 3.9% 교차 10회 추세 0.19 뉴스 0건 → 점수 31.1
+11:28:08 WARNING 리가켐바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A6%AC%EA%B0%80%EC%BC%90%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:28:08 INFO    후보 리가켐바이오(141080) 변동 3.6% 교차 13회 추세 0.28 뉴스 0건 → 점수 33.6
+11:28:09 WARNING 에이비엘바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%9D%B4%EB%B9%84%EC%97%98%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:28:09 INFO    후보 에이비엘바이오(298380) 변동 4.2% 교차 15회 추세 0.57 뉴스 0건 → 점수 26.6
+11:28:15 WARNING 에스피지 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%8A%A4%ED%94%BC%EC%A7%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:28:15 INFO    후보 에스피지(058610) 변동 2.8% 교차 20회 추세 0.17 뉴스 0건 → 점수 46.1
+11:28:16 WARNING 로보스타 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A1%9C%EB%B3%B4%EC%8A%A4%ED%83%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:28:16 INFO    후보 로보스타(090360) 변동 2.1% 교차 10회 추세 0.57 뉴스 0건 → 점수 8.8
+11:28:17 WARNING 뉴로메카 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%89%B4%EB%A1%9C%EB%A9%94%EC%B9%B4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:28:17 INFO    후보 뉴로메카(348340) 변동 3.3% 교차 15회 추세 0.07 뉴스 0건 → 점수 46.0
+11:28:19 WARNING LS ELECTRIC 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=LS+ELECTRIC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:28:19 INFO    후보 LS ELECTRIC(010120) 변동 5.7% 교차 12회 추세 0.54 뉴스 0건 → 점수 31.8
+11:28:21 WARNING 삼성중공업 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A4%91%EA%B3%B5%EC%97%85+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:28:21 INFO    후보 삼성중공업(010140) 변동 3.0% 교차 10회 추세 0.16 뉴스 0건 → 점수 24.9
+11:28:25 WARNING 삼성증권 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A6%9D%EA%B6%8C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:28:25 INFO    후보 삼성증권(016360) 변동 2.5% 교차 11회 추세 0.55 뉴스 0건 → 점수 12.2
+11:28:25 INFO    감시 종목: 에스피지(058610), 뉴로메카(348340), 리가켐바이오(141080), LS ELECTRIC(010120), 한화시스템(272210)
+11:47:56 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+11:47:56 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+11:47:57 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+11:47:57 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+11:47:58 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+11:47:58 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+11:47:59 WARNING 삼성전자 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:47:59 INFO    후보 삼성전자(005930) 변동 2.4% 교차 10회 추세 0.64 뉴스 0건 → 점수 8.6
+11:48:01 WARNING 한미반도체 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%EB%AF%B8%EB%B0%98%EB%8F%84%EC%B2%B4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:48:01 INFO    후보 한미반도체(042700) 변동 2.2% 교차 10회 추세 0.54 뉴스 0건 → 점수 10.1
+11:48:03 WARNING 원익IPS 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%9B%90%EC%9D%B5IPS+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:48:03 INFO    후보 원익IPS(240810) 변동 2.6% 교차 10회 추세 0.65 뉴스 0건 → 점수 9.2
+11:48:06 WARNING 엘앤에프 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%98%EC%95%A4%EC%97%90%ED%94%84+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:48:06 INFO    후보 엘앤에프(066970) 변동 2.4% 교차 25회 추세 0.47 뉴스 0건 → 점수 31.8
+11:48:10 WARNING 한화시스템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%ED%99%94%EC%8B%9C%EC%8A%A4%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:48:10 INFO    후보 한화시스템(272210) 변동 3.9% 교차 7회 추세 0.35 뉴스 0건 → 점수 17.7
+11:48:13 WARNING 리가켐바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A6%AC%EA%B0%80%EC%BC%90%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:48:13 INFO    후보 리가켐바이오(141080) 변동 2.7% 교차 14회 추세 0.21 뉴스 0건 → 점수 30.1
+11:48:14 WARNING 에이비엘바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%9D%B4%EB%B9%84%EC%97%98%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:48:14 INFO    후보 에이비엘바이오(298380) 변동 3.5% 교차 15회 추세 0.38 뉴스 0건 → 점수 32.8
+11:48:15 WARNING 펩트론 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8E%A9%ED%8A%B8%EB%A1%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:48:15 INFO    후보 펩트론(087010) 변동 2.1% 교차 16회 추세 0.05 뉴스 0건 → 점수 32.6
+11:48:22 WARNING 에스피지 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%8A%A4%ED%94%BC%EC%A7%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:48:22 INFO    후보 에스피지(058610) 변동 2.4% 교차 21회 추세 0.33 뉴스 0건 → 점수 34.1
+11:48:23 WARNING 로보스타 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A1%9C%EB%B3%B4%EC%8A%A4%ED%83%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:48:23 INFO    후보 로보스타(090360) 변동 2.0% 교차 11회 추세 0.14 뉴스 0건 → 점수 19.3
+11:48:24 WARNING 뉴로메카 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%89%B4%EB%A1%9C%EB%A9%94%EC%B9%B4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:48:24 INFO    후보 뉴로메카(348340) 변동 2.3% 교차 16회 추세 0.14 뉴스 0건 → 점수 31.8
+11:48:28 WARNING 삼성중공업 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%84%B1%EC%A4%91%EA%B3%B5%EC%97%85+%EC%A3%BC%EA%B0%80&display=30&sort=date
+11:48:28 INFO    후보 삼성중공업(010140) 변동 3.0% 교차 12회 추세 0.69 뉴스 0건 → 점수 11.1
+11:48:31 INFO    감시 종목: 에스피지(058610), 에이비엘바이오(298380), 펩트론(087010), 뉴로메카(348340), 엘앤에프(066970)
+12:08:03 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+12:08:04 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+12:08:04 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+12:08:05 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+12:08:05 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+12:08:06 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+12:08:10 WARNING 원익IPS 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%9B%90%EC%9D%B5IPS+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:08:10 INFO    후보 원익IPS(240810) 변동 2.6% 교차 8회 추세 0.65 뉴스 0건 → 점수 7.3
+12:08:11 WARNING 주성엔지니어링 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%A3%BC%EC%84%B1%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:08:11 INFO    후보 주성엔지니어링(036930) 변동 2.1% 교차 10회 추세 0.63 뉴스 0건 → 점수 7.7
+12:08:14 WARNING 엘앤에프 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%98%EC%95%A4%EC%97%90%ED%94%84+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:08:14 INFO    후보 엘앤에프(066970) 변동 2.1% 교차 19회 추세 0.27 뉴스 0건 → 점수 29.6
+12:08:17 WARNING 한국항공우주 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%EA%B5%AD%ED%95%AD%EA%B3%B5%EC%9A%B0%EC%A3%BC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:08:17 INFO    후보 한국항공우주(047810) 변동 2.2% 교차 10회 추세 0.67 뉴스 0건 → 점수 7.2
+12:08:19 WARNING 한화시스템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%ED%99%94%EC%8B%9C%EC%8A%A4%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:08:19 INFO    후보 한화시스템(272210) 변동 3.4% 교차 8회 추세 0.52 뉴스 0건 → 점수 13.1
+12:08:21 WARNING 리가켐바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A6%AC%EA%B0%80%EC%BC%90%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:08:21 INFO    후보 리가켐바이오(141080) 변동 2.7% 교차 14회 추세 0.34 뉴스 0건 → 점수 24.8
+12:08:22 WARNING 에이비엘바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%9D%B4%EB%B9%84%EC%97%98%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:08:22 INFO    후보 에이비엘바이오(298380) 변동 2.7% 교차 15회 추세 0.23 뉴스 0건 → 점수 30.8
+12:08:23 WARNING 펩트론 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8E%A9%ED%8A%B8%EB%A1%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:08:23 INFO    후보 펩트론(087010) 변동 2.3% 교차 18회 추세 0.30 뉴스 0건 → 점수 29.1
+12:08:24 WARNING 삼천당제약 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%82%BC%EC%B2%9C%EB%8B%B9%EC%A0%9C%EC%95%BD+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:08:24 INFO    후보 삼천당제약(000250) 변동 2.8% 교차 10회 추세 0.69 뉴스 0건 → 점수 8.7
+12:08:29 WARNING 에스피지 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%8A%A4%ED%94%BC%EC%A7%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:08:29 INFO    후보 에스피지(058610) 변동 2.4% 교차 26회 추세 0.33 뉴스 0건 → 점수 42.0
+12:08:36 INFO    감시 종목: 에스피지(058610), 에이비엘바이오(298380), 엘앤에프(066970), 펩트론(087010), 리가켐바이오(141080)
+12:28:09 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+12:28:09 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+12:28:10 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+12:28:10 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+12:28:11 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+12:28:11 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+12:28:21 WARNING 한화시스템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%ED%99%94%EC%8B%9C%EC%8A%A4%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:28:21 INFO    후보 한화시스템(272210) 변동 2.5% 교차 9회 추세 0.06 뉴스 0건 → 점수 21.1
+12:28:24 WARNING 리가켐바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A6%AC%EA%B0%80%EC%BC%90%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:28:24 INFO    후보 리가켐바이오(141080) 변동 2.7% 교차 16회 추세 0.63 뉴스 0건 → 점수 15.7
+12:28:25 WARNING 에이비엘바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%9D%B4%EB%B9%84%EC%97%98%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:28:25 INFO    후보 에이비엘바이오(298380) 변동 2.8% 교차 15회 추세 0.57 뉴스 0건 → 점수 18.3
+12:28:26 WARNING 펩트론 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8E%A9%ED%8A%B8%EB%A1%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:28:26 INFO    후보 펩트론(087010) 변동 2.3% 교차 18회 추세 0.48 뉴스 0건 → 점수 21.8
+12:28:39 INFO    감시 종목: 펩트론(087010), 한화시스템(272210), 에이비엘바이오(298380), 리가켐바이오(141080)
+12:48:27 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+12:48:27 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+12:48:28 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+12:48:28 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+12:48:29 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+12:48:29 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+12:48:32 WARNING HPSP 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=HPSP+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:48:32 INFO    후보 HPSP(403870) 변동 2.2% 교차 6회 추세 0.60 뉴스 0건 → 점수 5.4
+12:48:34 WARNING 원익IPS 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%9B%90%EC%9D%B5IPS+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:48:34 INFO    후보 원익IPS(240810) 변동 2.3% 교차 8회 추세 0.44 뉴스 0건 → 점수 10.3
+12:48:35 WARNING 주성엔지니어링 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%A3%BC%EC%84%B1%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:48:35 INFO    후보 주성엔지니어링(036930) 변동 2.4% 교차 6회 추세 0.70 뉴스 0건 → 점수 4.2
+12:48:44 WARNING 리가켐바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A6%AC%EA%B0%80%EC%BC%90%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:48:44 INFO    후보 리가켐바이오(141080) 변동 2.5% 교차 15회 추세 0.39 뉴스 0건 → 점수 23.2
+12:48:45 WARNING 에이비엘바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%9D%B4%EB%B9%84%EC%97%98%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:48:45 INFO    후보 에이비엘바이오(298380) 변동 3.0% 교차 15회 추세 0.59 뉴스 0건 → 점수 18.3
+12:48:46 WARNING 펩트론 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8E%A9%ED%8A%B8%EB%A1%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:48:46 INFO    후보 펩트론(087010) 변동 2.0% 교차 18회 추세 0.40 뉴스 0건 → 점수 21.8
+12:48:53 WARNING 한전기술 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%EC%A0%84%EA%B8%B0%EC%88%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+12:48:53 INFO    후보 한전기술(052690) 변동 4.2% 교차 16회 추세 0.59 뉴스 0건 → 점수 27.2
+12:48:58 INFO    감시 종목: 한전기술(052690), 리가켐바이오(141080), 펩트론(087010), 에이비엘바이오(298380), 원익IPS(240810)
+13:08:31 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+13:08:32 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+13:08:32 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+13:08:33 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+13:08:33 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+13:08:34 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+13:08:36 WARNING 한미반도체 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%EB%AF%B8%EB%B0%98%EB%8F%84%EC%B2%B4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:08:36 INFO    후보 한미반도체(042700) 변동 2.4% 교차 7회 추세 0.57 뉴스 0건 → 점수 7.3
+13:08:37 WARNING HPSP 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=HPSP+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:08:37 INFO    후보 HPSP(403870) 변동 2.3% 교차 6회 추세 0.10 뉴스 0건 → 점수 12.7
+13:08:38 WARNING 원익IPS 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%9B%90%EC%9D%B5IPS+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:08:38 INFO    후보 원익IPS(240810) 변동 2.6% 교차 12회 추세 0.20 뉴스 0건 → 점수 24.6
+13:08:39 WARNING 주성엔지니어링 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%A3%BC%EC%84%B1%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:08:39 INFO    후보 주성엔지니어링(036930) 변동 2.4% 교차 8회 추세 0.17 뉴스 0건 → 점수 16.0
+13:08:58 WARNING LS ELECTRIC 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=LS+ELECTRIC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:08:58 INFO    후보 LS ELECTRIC(010120) 변동 4.3% 교차 5회 추세 0.56 뉴스 0건 → 점수 9.5
+13:09:03 INFO    감시 종목: 원익IPS(240810), 주성엔지니어링(036930), HPSP(403870), LS ELECTRIC(010120), 한미반도체(042700)
+13:28:35 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+13:28:35 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+13:28:36 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+13:28:36 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+13:28:37 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+13:28:37 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+13:28:40 WARNING HPSP 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=HPSP+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:28:40 INFO    후보 HPSP(403870) 변동 2.4% 교차 6회 추세 0.48 뉴스 0건 → 점수 7.4
+13:28:42 WARNING 원익IPS 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%9B%90%EC%9D%B5IPS+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:28:42 INFO    후보 원익IPS(240810) 변동 2.6% 교차 13회 추세 0.55 뉴스 0건 → 점수 15.2
+13:28:43 WARNING 주성엔지니어링 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%A3%BC%EC%84%B1%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:28:43 INFO    후보 주성엔지니어링(036930) 변동 2.4% 교차 8회 추세 0.48 뉴스 0건 → 점수 10.2
+13:28:49 WARNING 현대로템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%98%84%EB%8C%80%EB%A1%9C%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:28:49 INFO    후보 현대로템(064350) 변동 2.1% 교차 19회 추세 0.56 뉴스 0건 → 점수 17.8
+13:29:01 WARNING LS ELECTRIC 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=LS+ELECTRIC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:29:01 INFO    후보 LS ELECTRIC(010120) 변동 3.8% 교차 8회 추세 0.65 뉴스 0건 → 점수 10.5
+13:29:06 INFO    감시 종목: 현대로템(064350), 원익IPS(240810), LS ELECTRIC(010120), 주성엔지니어링(036930), HPSP(403870)
+13:48:38 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+13:48:39 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+13:48:39 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+13:48:40 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+13:48:40 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+13:48:41 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+13:48:45 WARNING 원익IPS 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%9B%90%EC%9D%B5IPS+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:48:45 INFO    후보 원익IPS(240810) 변동 2.1% 교차 16회 추세 0.69 뉴스 0건 → 점수 10.3
+13:48:48 WARNING 엘앤에프 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%98%EC%95%A4%EC%97%90%ED%94%84+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:48:48 INFO    후보 엘앤에프(066970) 변동 2.5% 교차 14회 추세 0.44 뉴스 0건 → 점수 19.6
+13:48:49 WARNING 코스모신소재 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%BD%94%EC%8A%A4%EB%AA%A8%EC%8B%A0%EC%86%8C%EC%9E%AC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:48:49 INFO    후보 코스모신소재(005070) 변동 2.1% 교차 10회 추세 0.67 뉴스 0건 → 점수 7.1
+13:48:52 WARNING 현대로템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%98%84%EB%8C%80%EB%A1%9C%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:48:52 INFO    후보 현대로템(064350) 변동 3.3% 교차 16회 추세 0.60 뉴스 0건 → 점수 21.4
+13:49:00 WARNING 와이지엔터테인먼트 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%99%80%EC%9D%B4%EC%A7%80%EC%97%94%ED%84%B0%ED%85%8C%EC%9D%B8%EB%A8%BC%ED%8A%B8+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:49:00 INFO    후보 와이지엔터테인먼트(122870) 변동 2.1% 교차 13회 추세 0.07 뉴스 0건 → 점수 25.4
+13:49:03 WARNING 로보스타 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A1%9C%EB%B3%B4%EC%8A%A4%ED%83%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+13:49:03 INFO    후보 로보스타(090360) 변동 2.3% 교차 12회 추세 0.31 뉴스 0건 → 점수 19.2
+13:49:10 INFO    감시 종목: 와이지엔터테인먼트(122870), 현대로템(064350), 엘앤에프(066970), 로보스타(090360), 원익IPS(240810)
+14:09:01 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+14:09:02 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+14:09:02 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+14:09:03 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+14:09:03 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+14:09:04 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+14:09:12 WARNING 엘앤에프 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%98%EC%95%A4%EC%97%90%ED%94%84+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:09:12 INFO    후보 엘앤에프(066970) 변동 2.5% 교차 11회 추세 0.44 뉴스 0건 → 점수 15.4
+14:09:13 WARNING 코스모신소재 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%BD%94%EC%8A%A4%EB%AA%A8%EC%8B%A0%EC%86%8C%EC%9E%AC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:09:13 INFO    후보 코스모신소재(005070) 변동 2.1% 교차 11회 추세 0.47 뉴스 0건 → 점수 12.4
+14:09:15 WARNING 현대로템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%98%84%EB%8C%80%EB%A1%9C%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:09:15 INFO    후보 현대로템(064350) 변동 3.3% 교차 15회 추세 0.40 뉴스 0건 → 점수 30.0
+14:09:16 WARNING 한화시스템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%ED%99%94%EC%8B%9C%EC%8A%A4%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:09:16 INFO    후보 한화시스템(272210) 변동 2.4% 교차 10회 추세 0.06 뉴스 0건 → 점수 22.6
+14:09:19 WARNING 에이비엘바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%9D%B4%EB%B9%84%EC%97%98%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:09:19 INFO    후보 에이비엘바이오(298380) 변동 2.6% 교차 12회 추세 0.24 뉴스 0건 → 점수 23.6
+14:09:26 WARNING 로보스타 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A1%9C%EB%B3%B4%EC%8A%A4%ED%83%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:09:26 INFO    후보 로보스타(090360) 변동 2.3% 교차 11회 추세 0.38 뉴스 0건 → 점수 16.0
+14:09:29 WARNING LS ELECTRIC 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=LS+ELECTRIC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:09:29 INFO    후보 LS ELECTRIC(010120) 변동 2.5% 교차 9회 추세 0.52 뉴스 0건 → 점수 10.5
+14:09:33 INFO    감시 종목: 현대로템(064350), 에이비엘바이오(298380), 한화시스템(272210), 로보스타(090360), 엘앤에프(066970)
+14:29:04 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+14:29:04 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+14:29:05 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+14:29:06 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+14:29:06 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+14:29:07 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+14:29:14 WARNING 엘앤에프 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%98%EC%95%A4%EC%97%90%ED%94%84+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:29:14 INFO    후보 엘앤에프(066970) 변동 2.5% 교차 10회 추세 0.39 뉴스 0건 → 점수 15.4
+14:29:18 WARNING 현대로템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%98%84%EB%8C%80%EB%A1%9C%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:29:18 INFO    후보 현대로템(064350) 변동 3.3% 교차 10회 추세 0.12 뉴스 0건 → 점수 29.3
+14:29:18 WARNING 한화시스템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%ED%99%94%EC%8B%9C%EC%8A%A4%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:29:18 INFO    후보 한화시스템(272210) 변동 2.4% 교차 8회 추세 0.00 뉴스 0건 → 점수 19.3
+14:29:21 WARNING 에이비엘바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%9D%B4%EB%B9%84%EC%97%98%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:29:21 INFO    후보 에이비엘바이오(298380) 변동 2.6% 교차 12회 추세 0.44 뉴스 0건 → 점수 17.4
+14:29:28 WARNING 로보스타 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A1%9C%EB%B3%B4%EC%8A%A4%ED%83%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:29:28 INFO    후보 로보스타(090360) 변동 2.3% 교차 11회 추세 0.50 뉴스 0건 → 점수 12.8
+14:29:31 WARNING LS ELECTRIC 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=LS+ELECTRIC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:29:31 INFO    후보 LS ELECTRIC(010120) 변동 2.3% 교차 8회 추세 0.15 뉴스 0건 → 점수 15.3
+14:29:35 INFO    감시 종목: 현대로템(064350), 한화시스템(272210), 에이비엘바이오(298380), 엘앤에프(066970), LS ELECTRIC(010120)
+14:49:06 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+14:49:07 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+14:49:07 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+14:49:08 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+14:49:08 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+14:49:09 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+14:49:16 WARNING 에코프로비엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%BD%94%ED%94%84%EB%A1%9C%EB%B9%84%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:49:16 INFO    후보 에코프로비엠(247540) 변동 2.2% 교차 11회 추세 0.62 뉴스 0건 → 점수 9.4
+14:49:20 WARNING 현대로템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%98%84%EB%8C%80%EB%A1%9C%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:49:20 INFO    후보 현대로템(064350) 변동 3.3% 교차 15회 추세 0.28 뉴스 0건 → 점수 36.1
+14:49:21 WARNING 한화시스템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%ED%99%94%EC%8B%9C%EC%8A%A4%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:49:21 INFO    후보 한화시스템(272210) 변동 2.4% 교차 8회 추세 0.18 뉴스 0건 → 점수 15.9
+14:49:24 WARNING 에이비엘바이오 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%9D%B4%EB%B9%84%EC%97%98%EB%B0%94%EC%9D%B4%EC%98%A4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:49:24 INFO    후보 에이비엘바이오(298380) 변동 3.1% 교차 11회 추세 0.47 뉴스 0건 → 점수 18.3
+14:49:33 WARNING LS ELECTRIC 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=LS+ELECTRIC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+14:49:33 INFO    후보 LS ELECTRIC(010120) 변동 2.2% 교차 13회 추세 0.18 뉴스 0건 → 점수 24.0
+14:49:37 INFO    감시 종목: 현대로템(064350), LS ELECTRIC(010120), 에이비엘바이오(298380), 한화시스템(272210), 에코프로비엠(247540)
+15:09:08 WARNING 뉴스 검색 실패 '특징주': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%8A%B9%EC%A7%95%EC%A3%BC&display=100&sort=date
+15:09:09 WARNING 뉴스 검색 실패 '급등': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B8%89%EB%93%B1&display=100&sort=date
+15:09:09 WARNING 뉴스 검색 실패 '강세 종목': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B0%95%EC%84%B8+%EC%A2%85%EB%AA%A9&display=100&sort=date
+15:09:10 WARNING 뉴스 검색 실패 '상한가': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%83%81%ED%95%9C%EA%B0%80&display=100&sort=date
+15:09:10 WARNING 뉴스 검색 실패 '수주 공시': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%88%98%EC%A3%BC+%EA%B3%B5%EC%8B%9C&display=100&sort=date
+15:09:10 WARNING 뉴스 검색 실패 '거래량 급증': 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EA%B1%B0%EB%9E%98%EB%9F%89+%EA%B8%89%EC%A6%9D&display=100&sort=date
+15:09:13 WARNING 한미반도체 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%EB%AF%B8%EB%B0%98%EB%8F%84%EC%B2%B4+%EC%A3%BC%EA%B0%80&display=30&sort=date
+15:09:13 INFO    후보 한미반도체(042700) 변동 2.0% 교차 7회 추세 0.59 뉴스 0건 → 점수 5.7
+15:09:14 WARNING HPSP 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=HPSP+%EC%A3%BC%EA%B0%80&display=30&sort=date
+15:09:14 INFO    후보 HPSP(403870) 변동 2.1% 교차 13회 추세 0.21 뉴스 0건 → 점수 21.7
+15:09:16 WARNING 원익IPS 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%9B%90%EC%9D%B5IPS+%EC%A3%BC%EA%B0%80&display=30&sort=date
+15:09:16 INFO    후보 원익IPS(240810) 변동 2.0% 교차 13회 추세 0.62 뉴스 0건 → 점수 9.9
+15:09:17 WARNING 주성엔지니어링 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%A3%BC%EC%84%B1%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81+%EC%A3%BC%EA%B0%80&display=30&sort=date
+15:09:17 INFO    후보 주성엔지니어링(036930) 변동 2.2% 교차 11회 추세 0.47 뉴스 0건 → 점수 12.9
+15:09:19 WARNING 에코프로비엠 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%90%EC%BD%94%ED%94%84%EB%A1%9C%EB%B9%84%EC%97%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+15:09:19 INFO    후보 에코프로비엠(247540) 변동 2.1% 교차 9회 추세 0.25 뉴스 0건 → 점수 14.4
+15:09:21 WARNING 엘앤에프 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EC%97%98%EC%95%A4%EC%97%90%ED%94%84+%EC%A3%BC%EA%B0%80&display=30&sort=date
+15:09:21 INFO    후보 엘앤에프(066970) 변동 2.5% 교차 11회 추세 0.28 뉴스 0건 → 점수 20.1
+15:09:24 WARNING 현대로템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%98%84%EB%8C%80%EB%A1%9C%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+15:09:24 INFO    후보 현대로템(064350) 변동 3.3% 교차 11회 추세 0.08 뉴스 0건 → 점수 33.8
+15:09:25 WARNING 한화시스템 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%ED%99%94%EC%8B%9C%EC%8A%A4%ED%85%9C+%EC%A3%BC%EA%B0%80&display=30&sort=date
+15:09:25 INFO    후보 한화시스템(272210) 변동 2.1% 교차 11회 추세 0.21 뉴스 0건 → 점수 18.5
+15:09:35 WARNING 로보스타 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%EB%A1%9C%EB%B3%B4%EC%8A%A4%ED%83%80+%EC%A3%BC%EA%B0%80&display=30&sort=date
+15:09:35 INFO    후보 로보스타(090360) 변동 4.2% 교차 9회 추세 0.50 뉴스 0건 → 점수 19.1
+15:09:36 WARNING 한전기술 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=%ED%95%9C%EC%A0%84%EA%B8%B0%EC%88%A0+%EC%A3%BC%EA%B0%80&display=30&sort=date
+15:09:36 INFO    후보 한전기술(052690) 변동 5.3% 교차 5회 추세 0.55 뉴스 0건 → 점수 12.1
+15:09:38 WARNING LS ELECTRIC 뉴스 조회 실패: 401 Client Error: Unauthorized for url: https://openapi.naver.com/v1/search/news.json?query=LS+ELECTRIC+%EC%A3%BC%EA%B0%80&display=30&sort=date
+15:09:38 INFO    후보 LS ELECTRIC(010120) 변동 3.0% 교차 9회 추세 0.16 뉴스 0건 → 점수 22.8
+15:09:42 INFO    감시 종목: 현대로템(064350), LS ELECTRIC(010120), HPSP(403870), 엘앤에프(066970), 로보스타(090360)
