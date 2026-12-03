@@ -47,7 +47,9 @@ def run_forward(folder: str = "forward", start: str = "2026-12-02", end: str = "
     ds = load_dataset(bars_dir)
     done = json.load(open(done_path)) if os.path.exists(done_path) else {}
     d0, d1 = date.fromisoformat(start), date.fromisoformat(end)
-    new_days = [d for d in ds if d0 <= d <= d1 and d.isoformat() not in done]
+    now = datetime.now()
+    new_days = [d for d in ds if d0 <= d <= d1 and d.isoformat() not in done
+                and not (d == now.date() and now.strftime("%H:%M") < "15:35")]   # 장중엔 오늘 제외
 
     for d in new_days:
         s, tuned = load_tuned(Settings(), tuned_path)       # 전날까지 데이터로 정한 설정
