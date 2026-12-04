@@ -5,5 +5,33 @@
     "halted": "",
     "params": "기본값",
     "edge_ok": null
+  },
+  "2026-12-03": {
+    "pnl": 0,
+    "trades": 0,
+    "halted": "",
+    "params": {
+      "entry_mode": "bb",
+      "bar_minutes": 3,
+      "take_profit_pct": 2.0,
+      "stop_loss_pct": 2.0,
+      "entry_start": "10:30",
+      "entry_end": "14:00"
+    },
+    "edge_ok": false
+  },
+  "2026-12-04": {
+    "pnl": -2194,
+    "trades": 2,
+    "halted": "",
+    "params": {
+      "entry_mode": "bb",
+      "bar_minutes": 3,
+      "take_profit_pct": 2.0,
+      "stop_loss_pct": 2.0,
+      "entry_start": "10:30",
+      "entry_end": "14:00"
+    },
+    "edge_ok": false
   }
 }
