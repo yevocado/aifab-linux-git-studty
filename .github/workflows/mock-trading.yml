@@ -46,6 +46,7 @@ jobs:
       PYTHONUNBUFFERED: "1"
     steps:
       - name: 시작 시간 확인 (09:40~15:00 에만, 6시간 제한 때문)
+        working-directory: .           # 저장소를 받기 전이라 auto_trader 폴더가 아직 없음
         run: |
           now=$(TZ=Asia/Seoul date +%H%M)
           if [ "$now" -lt 0940 ] || [ "$now" -ge 1500 ]; then echo "지금(${now})은 시작 시간이 아님"; exit 1; fi
@@ -84,7 +85,7 @@ jobs:
           done
           wait $pid
       - name: 결과 저장
-        if: always()
+        if: always() && hashFiles('auto_trader/main.py') != ''
         run: |
           [ -f data/journal.csv ] && cp data/journal.csv mock/journal.csv || true
           python main.py report > mock/REPORT.md || true
