@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-04T16:08",
-  "days": 10,
+  "date": "2026-12-08T06:14",
+  "days": 11,
   "current": {
     "params": {
       "entry_mode": "bb",
@@ -12,25 +12,25 @@
     },
     "old_avg": 1978.5196749999996,
     "old_n": 40,
-    "new_avg": -6527.350133333333,
-    "new_n": 75,
-    "score": -7477.04452061993
+    "new_avg": -6117.163417721519,
+    "new_n": 79,
+    "score": -7053.603935151356
   },
   "ok": true,
   "best": {
     "params": {
       "entry_mode": "bb",
       "bar_minutes": 3,
-      "take_profit_pct": 1.5,
+      "take_profit_pct": 2.5,
       "stop_loss_pct": 1.5,
       "entry_start": "10:00",
       "entry_end": "14:00"
     },
-    "old_avg": 895.5692978723405,
+    "old_avg": 867.9678085106378,
     "old_n": 47,
-    "new_avg": -6205.206858974359,
-    "new_n": 78,
-    "score": -7075.978194361503
+    "new_avg": -3688.173426966292,
+    "new_n": 89,
+    "score": -4812.924023294025
   },
   "edge_ok": false,
   "changed": false,

@@ -1,3 +1,4 @@
 date,mode,code,name,qty,entry_time,exit_time,hold_min,entry_price,exit_price,pnl,pnl_pct,reason,params
 2026-12-04,forward,272210,272210,1,11:35,11:54,19,66800.0,65400.0,-1544,-2.096,손절 -2.10%,"{""entry_mode"": ""bb"", ""bar_minutes"": 3, ""take_profit_pct"": 2.0, ""stop_loss_pct"": 2.0, ""entry_start"": ""10:30"", ""entry_end"": ""14:00""}"
 2026-12-04,forward,298380,298380,1,13:06,13:47,41,45800.0,45250.0,-650,-1.201,보유시간 초과(40분) -0.98% (지정가 미체결분 시장가),"{""entry_mode"": ""bb"", ""bar_minutes"": 3, ""take_profit_pct"": 2.0, ""stop_loss_pct"": 2.0, ""entry_start"": ""10:30"", ""entry_end"": ""14:00""}"
+2026-12-07,forward,010140,010140,7,13:35,14:16,41,15430.0,15370.0,-657,-0.389,보유시간 초과(40분) -0.39%,"{""entry_mode"": ""bb"", ""bar_minutes"": 3, ""take_profit_pct"": 2.0, ""stop_loss_pct"": 2.0, ""entry_start"": ""10:30"", ""entry_end"": ""14:00""}"
