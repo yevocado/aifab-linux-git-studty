@@ -198,6 +198,7 @@ def load_settings(dotenv_path: str = ".env") -> Settings:
     st = s.strategy
     st.take_profit_pct = _env("TAKE_PROFIT_PCT", st.take_profit_pct)
     st.stop_loss_pct = _env("STOP_LOSS_PCT", st.stop_loss_pct)
+    st.min_day_change_pct = _env("MIN_DAY_CHANGE_PCT", float(st.min_day_change_pct))
     s.poll_seconds = _env("POLL_SECONDS", s.poll_seconds)
     s.bar_source = _env("BAR_SOURCE", s.bar_source).lower()
     return s
