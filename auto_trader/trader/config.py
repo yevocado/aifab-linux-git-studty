@@ -50,6 +50,7 @@ class StrategyConfig:
     bo_max_ext_pct: float = 3.0       # 돌파: VWAP 보다 이 % 넘게 위면 추격 안 함
     vol_confirm: float = 0.0          # 반등 봉 거래량 ≥ 최근평균×이 값 (0=끔)
     min_day_change_pct: float = -100  # 시가 대비 이 % 아래로 무너진 종목은 안 삼 (-100=끔)
+    min_day_change_from: str = ""     # 이 시각부터만 위 필터 적용 (""=하루 종일). 장 초반 급락 반등은 허용할 때
     max_drop_from_high_pct: float = 0 # 당일 고점 대비 이 % 넘게 빠진 종목은 안 삼 (0=끔)
     # 청산 규칙
     take_profit_pct: float = 2.0      # +2.0% 면 익절
@@ -199,6 +200,9 @@ def load_settings(dotenv_path: str = ".env") -> Settings:
     st.take_profit_pct = _env("TAKE_PROFIT_PCT", st.take_profit_pct)
     st.stop_loss_pct = _env("STOP_LOSS_PCT", st.stop_loss_pct)
     st.min_day_change_pct = _env("MIN_DAY_CHANGE_PCT", float(st.min_day_change_pct))
+    st.min_day_change_from = _env("MIN_DAY_CHANGE_FROM", st.min_day_change_from)
+    st.entry_start = _env("ENTRY_START", st.entry_start)
+    st.force_exit = _env("FORCE_EXIT", st.force_exit)
     s.poll_seconds = _env("POLL_SECONDS", s.poll_seconds)
     s.bar_source = _env("BAR_SOURCE", s.bar_source).lower()
     return s

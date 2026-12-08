@@ -261,6 +261,8 @@ def cmd_run(s, args):
         names = {}
     extra += [(c, names.get(c, c)) for c in DEFAULT_UNIVERSE]
     last_screen = None
+    fh, fm = map(int, s.strategy.force_exit.split(":"))
+    stop_at = f"{fh + (fm + 5) // 60:02d}:{(fm + 5) % 60:02d}"
     try:
         while True:
             now = datetime.now()
@@ -268,7 +270,7 @@ def cmd_run(s, args):
                 logging.info("주말입니다"); break
             if now.hour < 9:
                 time.sleep(30); continue
-            if now.hour > 15 or (now.hour == 15 and now.minute >= 20):
+            if now.strftime("%H:%M") >= stop_at:   # 기본 15:20 (FORCE_EXIT 15:15 + 5분)
                 engine.close_all("장 마감", now)
                 break
             # 09:25 첫 선정(오늘 분봉 25개 이상 필요), 이후 rescreen_minutes 마다 재선정

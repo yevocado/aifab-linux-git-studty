@@ -81,3 +81,17 @@ def test_backtest_runs_and_never_holds_overnight():
         assert not e.positions
         for t in e.trades:
             assert t.exit_time.time() <= datetime(2026, 1, 1, 15, 30).time()
+
+
+def test_day_drop_filter_only_from_given_time():
+    # 장 초반 급락 반등은 사고, 10:30 이후엔 '오늘 1% 넘게 빠진 종목 제외' 필터 적용 (가짜돈 시험 설정)
+    st = classic()
+    st.entry_start, st.min_day_change_pct, st.min_day_change_from = "09:25", -1.0, "10:30"
+    s = MeanReversionStrategy(st)
+    closes = [10000, 10010] * 15 + [9950, 9900, 9850, 9800, 9750, 9700, 9720]
+    early = datetime(2026, 3, 2, 9, 0)
+    assert s.entry_signal(bars_from(closes, early), early + timedelta(minutes=len(closes))).action == "BUY"
+    late = datetime(2026, 3, 2, 10, 0)
+    assert s.entry_signal(bars_from(closes, late), late + timedelta(minutes=len(closes))).action == "HOLD"
+    st.min_day_change_from = ""
+    assert s.entry_signal(bars_from(closes, early), early + timedelta(minutes=len(closes))).action == "HOLD"

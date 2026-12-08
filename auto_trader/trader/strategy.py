@@ -182,7 +182,8 @@ class MeanReversionStrategy:
             avg = sum(vols) / len(vols) if vols else 0
             if avg <= 0 or last.volume < avg * c.vol_confirm:
                 return Signal("HOLD")
-        if c.min_day_change_pct > -100 and today:
+        if c.min_day_change_pct > -100 and today and (
+                not c.min_day_change_from or now.time() >= _t(c.min_day_change_from)):
             day_open = today[0].open
             if (last.close - day_open) / day_open * 100 < c.min_day_change_pct:
                 return Signal("HOLD")
