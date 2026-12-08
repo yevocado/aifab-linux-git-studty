@@ -124,3 +124,22 @@ def test_limit_order_status_and_cancel(tmp_path, monkeypatch):
     assert b.cancel(po)
     cbody = [c for c in fake.calls if c[0].endswith("/cancel")][-1][3]
     assert cbody["org_mkt_orr_no"] == 123 and cbody["all_pat_dit_cd"] == "1"
+
+
+def test_token_retries_when_call_limit_exceeded(tmp_path, monkeypatch):
+    # 실전·가짜돈이 동시에 토큰을 받다가 '호출 건수 초과'가 나도 쉬었다가 다시 받아야 함 (12/8 실전 미시작 원인)
+    import trader.broker as br
+    monkeypatch.setattr(br._time, "sleep", lambda s: None)
+    busy = {"n": 2}
+    orig = FakeSession.post
+
+    def post(self, url, **kw):
+        if url.endswith("/oauth2/token") and busy["n"] > 0:
+            busy["n"] -= 1
+            self.calls.append((url, None, None, None))
+            return Resp({"error_description": "API 호출 거래건수를 초과하였습니다.", "error_code": "IGW42903"}, 403)
+        return orig(self, url, **kw)
+    monkeypatch.setattr(FakeSession, "post", post)
+    b, fake = make(tmp_path, monkeypatch, mock=False)
+    assert b._token == "TKN"
+    assert sum(c[0].endswith("/oauth2/token") for c in fake.calls) == 3

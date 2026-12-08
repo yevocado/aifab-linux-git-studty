@@ -396,12 +396,19 @@ class NhBroker:
                     return self._token
             except Exception:
                 pass
-        r = self.session.post(f"{self.LIVE_URL}/oauth2/token", params={
-            "appkey": self.cfg.app_key,
-            "appsecretkey": self.cfg.app_secret,
-            "grant_type": "client_credentials",
-            "scope": "oob",
-        }, headers={"content-type": "application/x-www-form-urlencoded"}, timeout=10)
+        for attempt in range(6):
+            r = self.session.post(f"{self.LIVE_URL}/oauth2/token", params={
+                "appkey": self.cfg.app_key,
+                "appsecretkey": self.cfg.app_secret,
+                "grant_type": "client_credentials",
+                "scope": "oob",
+            }, headers={"content-type": "application/x-www-form-urlencoded"}, timeout=10)
+            # 실전·가짜돈 작업이 같은 순간에 토큰을 받으면 '호출 건수 초과'(IGW42903/429)가 남 → 쉬고 다시
+            busy = r.status_code == 429 or "IGW42903" in r.text
+            if not busy or attempt == 5:
+                break
+            log.info("나무 토큰 발급 호출 제한 → %d초 쉬고 다시", 3 * (attempt + 1))
+            _time.sleep(3 * (attempt + 1))
         if r.status_code != 200:
             raise RuntimeError(f"나무 토큰 발급 실패 HTTP {r.status_code}: {r.text[:200]}")
         d = r.json()
