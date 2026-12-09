@@ -93,11 +93,12 @@ def run_day(s: Settings, day_bars: dict[str, list[Bar]], market_codes=("069500",
     eng.market_codes = [c for c in market_codes if c in day_bars]
     tradable = [c for c in day_bars if c not in market_codes]
     any_bars = next(iter(day_bars.values()))
-    d = any_bars[0].time.date()
+    d = any_bars[-1].time.date()   # 전날 봉이 앞에 붙어 있을 수 있음
     eng.day = d.isoformat()
     t = datetime.combine(d, time(9, 0))
     end = datetime.combine(d, time(15, 20))
-    next_screen = datetime.combine(d, time(9, 25))
+    fh, fm = map(int, s.screener.first_screen.split(":"))
+    next_screen = datetime.combine(d, time(fh, fm))
     while t <= end:
         broker.now = t
         if t >= next_screen:
@@ -110,6 +111,15 @@ def run_day(s: Settings, day_bars: dict[str, list[Bar]], market_codes=("069500",
     if eng.positions:
         eng.close_all("데이터 종료", t)
     return DayResult(eng.day, eng.realized_pnl, eng.trades, eng.halted_reason)
+
+
+def with_warmup(dataset: dict, n: int = 150) -> dict:
+    """각 날짜의 종목 봉 앞에 전날 마지막 n개 봉을 붙임 (실시간에서 warmup_prev_day 와 같은 효과)"""
+    out, prev = {}, None
+    for d in sorted(dataset):
+        out[d] = {c: (prev[c][-n:] if prev and c in prev else []) + bars for c, bars in dataset[d].items()}
+        prev = dataset[d]
+    return out
 
 
 def run_all(s: Settings, dataset: dict) -> list[DayResult]:

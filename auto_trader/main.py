@@ -26,7 +26,7 @@ from trader import journal
 from trader.backtest import run_day as run_real_day, summarize
 from trader.broker import KisBroker, NhBroker, PaperBroker
 from trader.config import load_settings
-from trader.data import DEFAULT_UNIVERSE, FeedBroker, collect, load_dataset
+from trader.data import DEFAULT_UNIVERSE, FeedBroker, NaverBarFeed, collect, load_dataset
 from trader.engine import Engine
 from trader.news import NewsScanner
 from trader.optimize import load_tuned, optimize
@@ -231,7 +231,7 @@ def remember_watched(codes):
 def cmd_run(s, args):
     real, mock = make_broker(s)
     if s.bar_source == "naver":
-        real = FeedBroker(real)
+        real = FeedBroker(real, NaverBarFeed(s.screener.warmup_prev_day))
     broker = PaperBroker(cash=args.cash, price_source=real) if args.paper else real
     mode = "페이퍼(가짜 주문)" if args.paper else ("모의투자" if mock else "⚠️ 실전")
     logging.info("증권사: %s | 모드: %s | 목표 %s원 / 손실한도 %s원",
@@ -273,8 +273,8 @@ def cmd_run(s, args):
             if now.strftime("%H:%M") >= stop_at:   # 기본 15:20 (FORCE_EXIT 15:15 + 5분)
                 engine.close_all("장 마감", now)
                 break
-            # 09:25 첫 선정(오늘 분봉 25개 이상 필요), 이후 rescreen_minutes 마다 재선정
-            if now.strftime("%H:%M") >= "09:25" and (
+            # 첫 선정(기본 09:25 — 오늘 분봉 25개 이상 필요, 전날 봉을 붙이면 더 일찍 가능), 이후 rescreen_minutes 마다
+            if now.strftime("%H:%M") >= s.screener.first_screen and (
                     last_screen is None or (now - last_screen).seconds >= s.screener.rescreen_minutes * 60):
                 engine.watch = screener.pick(extra)
                 last_screen = now

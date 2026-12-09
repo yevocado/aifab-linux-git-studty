@@ -115,16 +115,27 @@ class NaverBarFeed:
     종목마다 오늘 받은 봉을 기억해 두고, 마지막 몇 분만 다시 받아서 이어 붙임.
     """
 
-    def __init__(self):
+    def __init__(self, warmup_prev_day: bool = False, warmup_bars: int = 150):
         self.cache: dict[str, dict[datetime, Bar]] = {}
         self.day = None
+        self.warmup_prev_day, self.warmup_bars = warmup_prev_day, warmup_bars
 
     def get_minute_bars(self, code: str, count: int = 60) -> list[Bar]:
         now = datetime.now(ZoneInfo("Asia/Seoul")).replace(tzinfo=None)
         if self.day != now.date():
             self.cache, self.day = {}, now.date()
         c = self.cache.setdefault(code, {})
-        start = (max(c) - timedelta(minutes=2)) if c else now.replace(hour=9, minute=0, second=0, microsecond=0)
+        today0 = now.replace(hour=9, minute=0, second=0, microsecond=0)
+        if not c and self.warmup_prev_day:
+            # 전날(가장 최근 거래일) 마지막 봉들을 앞에 붙임 → 장 시작 직후부터 RSI·볼린저 계산 가능
+            bars = fetch_minutes(code, today0 - timedelta(days=5), now)
+            prev = [b for b in bars if b.time < today0]
+            if prev:
+                last_day = prev[-1].time.date()
+                prev = [b for b in prev if b.time.date() == last_day][-self.warmup_bars:]
+            for b in prev + [b for b in bars if b.time >= today0]:
+                c[b.time] = b
+        start = (max(c) - timedelta(minutes=2)) if c else today0
         for b in fetch_minutes(code, start, now):
             c[b.time] = b
         keys = sorted(c)[-count:]

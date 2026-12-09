@@ -121,3 +121,19 @@ def test_sell_written_to_journal_immediately(tmp_path, monkeypatch):
     eng._sell_market(eng.positions["A"], 5, "test", br.now)
     text = (tmp_path / "data" / "journal.csv").read_text(encoding="utf-8")
     assert "real" in text and "A" in text
+
+
+def test_naver_feed_warmup_adds_previous_day(monkeypatch):
+    # 전날 봉을 앞에 붙여야 장 시작 직후(09:05)부터 RSI·볼린저 계산 가능
+    from datetime import datetime as DT, timedelta as TD
+    import trader.data as data
+    from trader.models import Bar
+    today = DT.now(data.ZoneInfo("Asia/Seoul")).replace(tzinfo=None, hour=9, minute=10, second=0, microsecond=0)
+    prev = [Bar(today - TD(days=1, minutes=10 - i), 100, 100, 100, 100, 1) for i in range(200)]
+    older = [Bar(today - TD(days=2, minutes=5 - i), 100, 100, 100, 100, 1) for i in range(5)]
+    now_bars = [Bar(today.replace(minute=i), 100, 100, 100, 100, 1) for i in range(10)]
+    monkeypatch.setattr(data, "fetch_minutes", lambda code, s, e: [b for b in older + prev + now_bars if s <= b.time])
+    feed = data.NaverBarFeed(warmup_prev_day=True, warmup_bars=150)
+    bars = feed.get_minute_bars("005930", 400)
+    assert len(bars) == 160 and bars[0].time.date() == prev[-1].time.date()
+    assert len(data.NaverBarFeed().get_minute_bars("005930", 400)) == 10

@@ -117,6 +117,8 @@ class ScreenerConfig:
     max_tick_pct: float = 0.15              # 호가 1칸이 가격의 이 % 넘는 종목 제외 (스프레드 비용 큼)
     max_trend_ratio: float = 0.7            # 한방향 추세 정도가 이 값 넘으면 제외 (1=완전 일방향)
     rescreen_minutes: int = 20              # 감시 종목 다시 고르는 주기(분)
+    first_screen: str = "09:25"              # 첫 감시 종목 선정 시각
+    warmup_prev_day: bool = False           # 전날 분봉을 앞에 붙여 장 시작 직후부터 지표 계산 (급락 잡기)
     news_lookback_hours: int = 18
     # 이런 단어가 뉴스에 있으면 그 종목은 아예 제외
     blacklist_keywords: tuple = (
@@ -203,6 +205,10 @@ def load_settings(dotenv_path: str = ".env") -> Settings:
     st.min_day_change_from = _env("MIN_DAY_CHANGE_FROM", st.min_day_change_from)
     st.entry_start = _env("ENTRY_START", st.entry_start)
     st.force_exit = _env("FORCE_EXIT", st.force_exit)
+    sc = s.screener
+    sc.first_screen = _env("FIRST_SCREEN", sc.first_screen)
+    sc.warmup_prev_day = _env("WARMUP_PREV_DAY", sc.warmup_prev_day)
+    sc.watch_count = _env("WATCH_COUNT", sc.watch_count)
     s.poll_seconds = _env("POLL_SECONDS", s.poll_seconds)
     s.bar_source = _env("BAR_SOURCE", s.bar_source).lower()
     return s
