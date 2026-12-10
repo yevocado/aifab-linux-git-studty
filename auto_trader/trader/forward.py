@@ -35,6 +35,22 @@ def small_account(s: Settings, capital: int) -> Settings:
     return s
 
 
+def watched_codes(dirs=("live", "mock"), limit: int = 300) -> list[str]:
+    """실전·가짜돈 봇이 실제로 감시했던 종목들 (로그의 '감시 종목' 줄) → 시험 데이터에 포함.
+    기본 60종목 밖에서 뉴스로 고른 종목도 나중에 시험할 수 있게 매일 모아 둠."""
+    import glob
+    import re
+    seen: dict[str, None] = {}
+    for d in dirs:
+        for fn in sorted(glob.glob(os.path.join(d, "log_*.log"))):
+            with open(fn, encoding="utf-8", errors="ignore") as f:
+                for line in f:
+                    if "감시 종목" in line:
+                        for c in re.findall(r"\((\d{6})\)", line):
+                            seen[c] = None
+    return list(seen)[-limit:]
+
+
 def run_forward(folder: str = "forward", start: str = "2026-12-02", end: str = "2027-01-08",
                 capital: int = 300_000, do_collect: bool = True, do_optimize: bool = True) -> str:
     bars_dir = os.path.join(folder, "bars")
@@ -43,7 +59,8 @@ def run_forward(folder: str = "forward", start: str = "2026-12-02", end: str = "
     done_path = os.path.join(folder, "done_days.json")
     os.makedirs(bars_dir, exist_ok=True)
     if do_collect:
-        collect(DEFAULT_UNIVERSE + MARKET_CODES, days=10, data_dir=bars_dir, compress=True)
+        collect(list(dict.fromkeys(DEFAULT_UNIVERSE + watched_codes() + MARKET_CODES)), days=10,
+                data_dir=bars_dir, compress=True)
     ds = load_dataset(bars_dir)
     done = json.load(open(done_path)) if os.path.exists(done_path) else {}
     d0, d1 = date.fromisoformat(start), date.fromisoformat(end)
