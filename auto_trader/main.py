@@ -39,7 +39,8 @@ WATCHED_FILE = os.path.join("data", "watched.txt")
 
 def _secrets() -> list[str]:
     names = ("NH_APP_KEY", "NH_APP_SECRET", "KIS_APP_KEY", "KIS_APP_SECRET",
-             "NAVER_CLIENT_ID", "NAVER_CLIENT_SECRET", "NH_ACCOUNT_NO", "KIS_ACCOUNT_NO")
+             "NAVER_CLIENT_ID", "NAVER_CLIENT_SECRET", "NH_ACCOUNT_NO", "KIS_ACCOUNT_NO",
+             "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
     return [v for v in (os.environ.get(n, "") for n in names) if len(v) >= 4]
 
 
@@ -234,6 +235,13 @@ def cmd_run(s, args):
         real = FeedBroker(real, NaverBarFeed(s.screener.warmup_prev_day))
     broker = PaperBroker(cash=args.cash, price_source=real) if args.paper else real
     mode = "페이퍼(가짜 주문)" if args.paper else ("모의투자" if mock else "⚠️ 실전")
+    from trader.notify import send, telegram_handler
+    tag = "[가짜돈] " if args.paper else ("[모의] " if mock else "[실전] ")
+    th = telegram_handler(tag)
+    if th:
+        th.addFilter(_Redact())
+        th.setFormatter(logging.Formatter("%(asctime)s %(message)s", "%H:%M"))
+        logging.getLogger().addHandler(th)
     logging.info("증권사: %s | 모드: %s | 목표 %s원 / 손실한도 %s원",
                  "나무증권" if s.broker == "nh" else "한국투자증권", mode,
                  f"{s.risk.daily_profit_target:,}", f"{s.risk.daily_max_loss:,}")
@@ -288,6 +296,8 @@ def cmd_run(s, args):
         logging.warning("Ctrl+C — 보유 종목 정리 후 종료합니다")
         engine.close_all("사용자 중단")
     print(engine.summary())
+    if th:
+        send(tag + "오늘 끝\n" + redact(engine.summary()))
     print("매매 일지 저장: data/journal.csv  (분석: python main.py report)")
 
 
