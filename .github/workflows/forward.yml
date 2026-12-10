@@ -37,6 +37,8 @@ jobs:
         run: |
           if [[ "$(date +%F)" > "2027-01-08" ]]; then echo "기간 끝"; exit 0; fi
           python main.py forward 2>&1 | tail -40
+      - name: 기준 점검 (실전·가짜돈 기준 vs 바꿔볼 후보들 → forward/REVIEW.md)
+        run: python main.py review 2>&1 | grep -v "🛑\|🎉" | tail -40
       - name: 결과 저장
         if: always()
         run: |

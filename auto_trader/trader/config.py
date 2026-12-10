@@ -205,6 +205,14 @@ def load_settings(dotenv_path: str = ".env") -> Settings:
     st.min_day_change_from = _env("MIN_DAY_CHANGE_FROM", st.min_day_change_from)
     st.entry_start = _env("ENTRY_START", st.entry_start)
     st.force_exit = _env("FORCE_EXIT", st.force_exit)
+    st.entry_end = _env("ENTRY_END", st.entry_end)
+    st.rsi_buy_below = _env("RSI_BUY_BELOW", float(st.rsi_buy_below))
+    st.max_hold_minutes = _env("MAX_HOLD_MINUTES", st.max_hold_minutes)
+    st.trail_start_pct = _env("TRAIL_START_PCT", float(st.trail_start_pct))
+    st.trail_gap_pct = _env("TRAIL_GAP_PCT", float(st.trail_gap_pct))
+    st.breakeven_after_pct = _env("BREAKEVEN_AFTER_PCT", float(st.breakeven_after_pct))
+    em = _env("EXIT_AT_MEAN", st.exit_at_mean)
+    st.exit_at_mean = "" if em == "none" else em      # 환경변수로 '안 씀'은 none
     sc = s.screener
     sc.first_screen = _env("FIRST_SCREEN", sc.first_screen)
     sc.warmup_prev_day = _env("WARMUP_PREV_DAY", sc.warmup_prev_day)

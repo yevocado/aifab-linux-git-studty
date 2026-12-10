@@ -291,6 +291,14 @@ def cmd_run(s, args):
     print("매매 일지 저장: data/journal.csv  (분석: python main.py report)")
 
 
+def cmd_review(s, args):
+    from trader.review import run_review
+    rec = run_review()
+    print(open("forward/REVIEW.md", encoding="utf-8").read())
+    print("가짜돈 변경:", rec["paper_change"])
+    print("실전 변경:", rec["live_change"])
+
+
 def cmd_flatten(s, args):
     """비상 정리: 저장된 상태(state.json)에 남은 봇 보유종목·미체결 주문을 전부 정리.
     작업이 중간에 끊겨도 봇이 산 주식이 다음 날로 넘어가지 않게 마지막에 항상 실행."""
@@ -331,6 +339,7 @@ def main():
     sub.add_parser("report")
     sub.add_parser("check", help="증권사 연결 확인 (주문 안 냄)")
     sub.add_parser("flatten", help="봇이 산 종목 중 남은 것 전부 정리 (비상용)")
+    sub.add_parser("review", help="장 마감 후: 실전·가짜돈 기준과 후보들을 쌓인 데이터로 비교 → forward/REVIEW.md")
     fw = sub.add_parser("forward", help="장 마감 후: 오늘 실제 데이터로 가상 모의투자 + 설정 점검 + 보고서")
     fw.add_argument("--dir", default="forward")
     fw.add_argument("--start", default="2026-12-02")
@@ -344,10 +353,11 @@ def main():
     s, tuned = load_tuned(s)
     s._tuned = tuned
     setup_logging(s.log_file, args.verbose)
-    if args.cmd in ("backtest", "optimize", "forward"):
+    if args.cmd in ("backtest", "optimize", "forward", "review"):
         logging.getLogger().setLevel(logging.ERROR if not args.verbose else logging.DEBUG)
     {"backtest": cmd_backtest, "screen": cmd_screen, "run": cmd_run, "collect": cmd_collect,
-     "optimize": cmd_optimize, "report": cmd_report, "forward": cmd_forward, "check": cmd_check, "flatten": cmd_flatten}[args.cmd](s, args)
+     "optimize": cmd_optimize, "report": cmd_report, "forward": cmd_forward, "check": cmd_check, "flatten": cmd_flatten,
+     "review": cmd_review}[args.cmd](s, args)
 
 
 if __name__ == "__main__":

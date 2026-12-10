@@ -95,3 +95,13 @@ def test_day_drop_filter_only_from_given_time():
     assert s.entry_signal(bars_from(closes, late), late + timedelta(minutes=len(closes))).action == "HOLD"
     st.min_day_change_from = ""
     assert s.entry_signal(bars_from(closes, early), early + timedelta(minutes=len(closes))).action == "HOLD"
+
+
+def test_review_reads_only_strategy_settings_from_workflows():
+    # 기준 점검은 전략 설정만 읽고 바꿈 — 손실 한도·금액·키는 절대 안 건드림
+    from trader.review import TUNABLE, workflow_env
+    root = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+    live = workflow_env(str(root / "live-trading.yml"))
+    assert live.get("STOP_LOSS_PCT") == "1.0"
+    for bad in ("DAILY_MAX_LOSS", "BUDGET_PER_TRADE", "MAX_POSITIONS", "NH_APP_KEY", "NH_MOCK"):
+        assert bad not in live and bad not in TUNABLE
