@@ -6,16 +6,16 @@
    "MIN_DAY_CHANGE_PCT": "-1.0",
    "TAKE_PROFIT_PCT": "2.0"
   },
-  "days": 13,
-  "wide_n": 48,
-  "wide_avg": -0.09300406883127099,
-  "wide_se": 0.13593574042866716,
-  "wide_first": 0.2695392254409554,
-  "wide_second": -0.45554736310349736,
-  "small_total": -889.2600000000004,
-  "small_n": 8,
+  "days": 14,
+  "wide_n": 57,
+  "wide_avg": -0.10812363569204005,
+  "wide_se": 0.12460106867384663,
+  "wide_first": 0.09392300098702222,
+  "wide_second": -0.303203146968376,
+  "small_total": -32.030000000000484,
+  "small_n": 9,
   "small_worst": -2317.0,
-  "small_win_days": 2
+  "small_win_days": 3
  },
  "paper": {
   "name": "가짜돈 (지금)",
@@ -29,16 +29,16 @@
    "WARMUP_PREV_DAY": "true",
    "WATCH_COUNT": "10"
   },
-  "days": 13,
-  "wide_n": 177,
-  "wide_avg": 0.09936237155545621,
-  "wide_se": 0.0963035514238941,
-  "wide_first": 0.06167180187637044,
-  "wide_second": 0.1201913705886352,
-  "small_total": -3094.010000000001,
-  "small_n": 17,
+  "days": 14,
+  "wide_n": 226,
+  "wide_avg": 0.1666652665779777,
+  "wide_se": 0.08560398087382134,
+  "wide_first": -0.031010777812889974,
+  "wide_second": 0.2648487323350312,
+  "small_total": -2030.7050000000006,
+  "small_n": 20,
   "small_worst": -3402.9,
-  "small_win_days": 5
+  "small_win_days": 6
  },
  "all": [
   {
@@ -48,16 +48,16 @@
     "MIN_DAY_CHANGE_PCT": "-1.0",
     "TAKE_PROFIT_PCT": "2.0"
    },
-   "days": 13,
-   "wide_n": 48,
-   "wide_avg": -0.09300406883127099,
-   "wide_se": 0.13593574042866716,
-   "wide_first": 0.2695392254409554,
-   "wide_second": -0.45554736310349736,
-   "small_total": -889.2600000000004,
-   "small_n": 8,
+   "days": 14,
+   "wide_n": 57,
+   "wide_avg": -0.10812363569204005,
+   "wide_se": 0.12460106867384663,
+   "wide_first": 0.09392300098702222,
+   "wide_second": -0.303203146968376,
+   "small_total": -32.030000000000484,
+   "small_n": 9,
    "small_worst": -2317.0,
-   "small_win_days": 2
+   "small_win_days": 3
   },
   {
    "name": "가짜돈 (지금)",
@@ -71,16 +71,16 @@
     "WARMUP_PREV_DAY": "true",
     "WATCH_COUNT": "10"
    },
-   "days": 13,
-   "wide_n": 177,
-   "wide_avg": 0.09936237155545621,
-   "wide_se": 0.0963035514238941,
-   "wide_first": 0.06167180187637044,
-   "wide_second": 0.1201913705886352,
-   "small_total": -3094.010000000001,
-   "small_n": 17,
+   "days": 14,
+   "wide_n": 226,
+   "wide_avg": 0.1666652665779777,
+   "wide_se": 0.08560398087382134,
+   "wide_first": -0.031010777812889974,
+   "wide_second": 0.2648487323350312,
+   "small_total": -2030.7050000000006,
+   "small_n": 20,
    "small_worst": -3402.9,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "가짜돈 + 익절 1.5%",
@@ -94,16 +94,16 @@
     "WARMUP_PREV_DAY": "true",
     "WATCH_COUNT": "10"
    },
-   "days": 13,
-   "wide_n": 177,
-   "wide_avg": 0.05734007143411641,
-   "wide_se": 0.09056955956193766,
-   "wide_first": 0.017645161653711553,
-   "wide_second": 0.07927673210223488,
-   "small_total": -6187.500000000001,
-   "small_n": 17,
+   "days": 14,
+   "wide_n": 226,
+   "wide_avg": 0.09981336861377955,
+   "wide_se": 0.07953824376702794,
+   "wide_first": -0.06799315559992344,
+   "wide_second": 0.18316097997820158,
+   "small_total": -5124.195000000001,
+   "small_n": 20,
    "small_worst": -3402.9,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "실전 + 익절 1.5%",
@@ -112,16 +112,16 @@
     "MIN_DAY_CHANGE_PCT": "-1.0",
     "TAKE_PROFIT_PCT": "1.5"
    },
-   "days": 13,
-   "wide_n": 48,
-   "wide_avg": -0.11233896794619892,
-   "wide_se": 0.12895939489026884,
-   "wide_first": 0.24712794246764536,
-   "wide_second": -0.47180587836004323,
-   "small_total": -1188.6300000000003,
-   "small_n": 8,
+   "days": 14,
+   "wide_n": 57,
+   "wide_avg": -0.13977061718910586,
+   "wide_se": 0.11538025041745946,
+   "wide_first": 0.0747133298670422,
+   "wide_second": -0.34685856607090393,
+   "small_total": -331.4000000000004,
+   "small_n": 9,
    "small_worst": -2317.0,
-   "small_win_days": 2
+   "small_win_days": 3
   },
   {
    "name": "가짜돈 + 익절 3%",
@@ -135,16 +135,16 @@
     "WARMUP_PREV_DAY": "true",
     "WATCH_COUNT": "10"
    },
-   "days": 13,
-   "wide_n": 177,
-   "wide_avg": 0.08537732800518659,
-   "wide_se": 0.09685684373653265,
-   "wide_first": 0.004188710872370389,
-   "wide_second": 0.13024472168384818,
-   "small_total": -4120.56,
-   "small_n": 18,
+   "days": 14,
+   "wide_n": 226,
+   "wide_avg": 0.19152798874421206,
+   "wide_se": 0.0899525719421702,
+   "wide_first": -0.07929657425625002,
+   "wide_second": 0.32604350016828265,
+   "small_total": 190.4649999999994,
+   "small_n": 19,
    "small_worst": -3402.9,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "실전 + 익절 3%",
@@ -153,16 +153,16 @@
     "MIN_DAY_CHANGE_PCT": "-1.0",
     "TAKE_PROFIT_PCT": "3.0"
    },
-   "days": 13,
-   "wide_n": 48,
-   "wide_avg": -0.1223023659539956,
-   "wide_se": 0.1298664107376266,
-   "wide_first": 0.2109426311955062,
-   "wide_second": -0.45554736310349736,
-   "small_total": -889.2600000000004,
-   "small_n": 8,
+   "days": 14,
+   "wide_n": 57,
+   "wide_avg": -0.1400264558723011,
+   "wide_se": 0.11785585295452697,
+   "wide_first": 0.04369734877663718,
+   "wide_second": -0.3174149569126553,
+   "small_total": -32.030000000000484,
+   "small_n": 9,
    "small_worst": -2317.0,
-   "small_win_days": 2
+   "small_win_days": 3
   },
   {
    "name": "가짜돈 + 보유 30분",
@@ -177,16 +177,16 @@
     "WATCH_COUNT": "10",
     "MAX_HOLD_MINUTES": "30"
    },
-   "days": 13,
-   "wide_n": 179,
-   "wide_avg": 0.010196156016497319,
-   "wide_se": 0.09154333802756152,
-   "wide_first": -0.07351217243338642,
-   "wide_second": 0.055658437847037626,
-   "small_total": -7534.31,
-   "small_n": 17,
+   "days": 14,
+   "wide_n": 228,
+   "wide_avg": 0.06695867512733501,
+   "wide_se": 0.08076592858793677,
+   "wide_first": -0.10230838843811847,
+   "wide_second": 0.15159220691006176,
+   "small_total": -7169.535,
+   "small_n": 20,
    "small_worst": -3402.9,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "실전 + 보유 30분",
@@ -196,16 +196,16 @@
     "TAKE_PROFIT_PCT": "2.0",
     "MAX_HOLD_MINUTES": "30"
    },
-   "days": 13,
-   "wide_n": 49,
-   "wide_avg": -0.05012612982626475,
-   "wide_se": 0.13028475348330043,
-   "wide_first": 0.16695672415046606,
-   "wide_second": -0.2585256696439263,
-   "small_total": -1659.2500000000005,
-   "small_n": 9,
+   "days": 14,
+   "wide_n": 58,
+   "wide_avg": -0.0821750793959083,
+   "wide_se": 0.11443210199745411,
+   "wide_first": 0.1147434640678328,
+   "wide_second": -0.2790936228596494,
+   "small_total": -1500.5500000000004,
+   "small_n": 10,
    "small_worst": -2317.0,
-   "small_win_days": 3
+   "small_win_days": 4
   },
   {
    "name": "가짜돈 + 보유 60분",
@@ -220,16 +220,16 @@
     "WATCH_COUNT": "10",
     "MAX_HOLD_MINUTES": "60"
    },
-   "days": 13,
-   "wide_n": 176,
-   "wide_avg": 0.06815749068653003,
-   "wide_se": 0.1018823829683618,
-   "wide_first": 0.03467270488653196,
-   "wide_second": 0.08682599958387409,
-   "small_total": -2819.140000000001,
-   "small_n": 16,
+   "days": 14,
+   "wide_n": 222,
+   "wide_avg": 0.14839446269894624,
+   "wide_se": 0.09148372904222346,
+   "wide_first": -0.027840148578033092,
+   "wide_second": 0.23831008069740506,
+   "small_total": -2354.5750000000007,
+   "small_n": 19,
    "small_worst": -3402.9,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "실전 + 보유 60분",
@@ -239,16 +239,16 @@
     "TAKE_PROFIT_PCT": "2.0",
     "MAX_HOLD_MINUTES": "60"
    },
-   "days": 13,
-   "wide_n": 47,
-   "wide_avg": -0.09245453829840253,
-   "wide_se": 0.1456141304044382,
-   "wide_first": 0.24112202175824735,
-   "wide_second": -0.4405344270531676,
-   "small_total": 68.72399999999993,
-   "small_n": 8,
+   "days": 14,
+   "wide_n": 56,
+   "wide_avg": -0.1461358024998998,
+   "wide_se": 0.13408868401080848,
+   "wide_first": 0.12226762824630603,
+   "wide_second": -0.41453923324610564,
+   "small_total": 327.2139999999999,
+   "small_n": 9,
    "small_worst": -2317.0,
-   "small_win_days": 3
+   "small_win_days": 4
   },
   {
    "name": "가짜돈 + 트레일링(+1%부터 0.5% 밀리면)",
@@ -264,16 +264,16 @@
     "TRAIL_START_PCT": "1.0",
     "TRAIL_GAP_PCT": "0.5"
    },
-   "days": 13,
-   "wide_n": 177,
-   "wide_avg": -0.08229854067658807,
-   "wide_se": 0.08144594154709406,
-   "wide_first": -0.1199522622215753,
-   "wide_second": -0.06148990508593722,
-   "small_total": -8782.04,
-   "small_n": 17,
+   "days": 14,
+   "wide_n": 226,
+   "wide_avg": -0.028426001695399317,
+   "wide_se": 0.07251294812622307,
+   "wide_first": -0.1835749916551644,
+   "wide_second": 0.048634754907133,
+   "small_total": -5468.915000000001,
+   "small_n": 18,
    "small_worst": -3402.9,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "실전 + 트레일링(+1%부터 0.5% 밀리면)",
@@ -284,16 +284,16 @@
     "TRAIL_START_PCT": "1.0",
     "TRAIL_GAP_PCT": "0.5"
    },
-   "days": 13,
-   "wide_n": 48,
-   "wide_avg": -0.13588543608906678,
-   "wide_se": 0.12703132635317602,
-   "wide_first": 0.19326945135154341,
-   "wide_second": -0.465040323529677,
-   "small_total": -2386.1100000000006,
-   "small_n": 8,
+   "days": 14,
+   "wide_n": 57,
+   "wide_avg": -0.15146483072288736,
+   "wide_se": 0.115621980414835,
+   "wide_first": 0.02854890891038338,
+   "wide_second": -0.32527120002397636,
+   "small_total": -1528.8800000000003,
+   "small_n": 9,
    "small_worst": -2317.0,
-   "small_win_days": 2
+   "small_win_days": 3
   },
   {
    "name": "가짜돈 + 트레일링(+0.8%부터 0.4% 밀리면)",
@@ -309,16 +309,16 @@
     "TRAIL_START_PCT": "0.8",
     "TRAIL_GAP_PCT": "0.4"
    },
-   "days": 13,
-   "wide_n": 177,
-   "wide_avg": -0.09746508220948373,
-   "wide_se": 0.07946688433131294,
-   "wide_first": -0.15557211406964866,
-   "wide_second": -0.06535330144465573,
-   "small_total": -8183.3,
-   "small_n": 17,
+   "days": 14,
+   "wide_n": 226,
+   "wide_avg": -0.07571487023408481,
+   "wide_se": 0.06929376279084144,
+   "wide_first": -0.21484714850092676,
+   "wide_second": -0.006609434008832193,
+   "small_total": -4870.175,
+   "small_n": 18,
    "small_worst": -3402.9,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "실전 + 트레일링(+0.8%부터 0.4% 밀리면)",
@@ -329,16 +329,16 @@
     "TRAIL_START_PCT": "0.8",
     "TRAIL_GAP_PCT": "0.4"
    },
-   "days": 13,
-   "wide_n": 48,
-   "wide_avg": -0.1521556583269102,
-   "wide_se": 0.12496174363703869,
-   "wide_first": 0.1607290068758566,
-   "wide_second": -0.465040323529677,
-   "small_total": -2086.7400000000007,
-   "small_n": 8,
+   "days": 14,
+   "wide_n": 57,
+   "wide_avg": -0.18866542290998922,
+   "wide_se": 0.11009557936818831,
+   "wide_first": 0.0006570993597946631,
+   "wide_second": -0.371459582342884,
+   "small_total": -1229.5100000000004,
+   "small_n": 9,
    "small_worst": -2317.0,
-   "small_win_days": 2
+   "small_win_days": 3
   },
   {
    "name": "가짜돈 + 본전 지키기(+1% 갔다 오면)",
@@ -353,16 +353,16 @@
     "WATCH_COUNT": "10",
     "BREAKEVEN_AFTER_PCT": "1.0"
    },
-   "days": 13,
-   "wide_n": 177,
-   "wide_avg": 0.020366262789016702,
-   "wide_se": 0.09243326306028331,
-   "wide_first": 0.018686395923519963,
-   "wide_second": 0.02129461026731753,
-   "small_total": -3094.010000000001,
-   "small_n": 17,
+   "days": 14,
+   "wide_n": 226,
+   "wide_avg": 0.09052750933865145,
+   "wide_se": 0.08275627822817744,
+   "wide_first": -0.06711851881328437,
+   "wide_second": 0.16882851669888446,
+   "small_total": -2030.7050000000006,
+   "small_n": 20,
    "small_worst": -3402.9,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "실전 + 본전 지키기(+1% 갔다 오면)",
@@ -372,16 +372,16 @@
     "TAKE_PROFIT_PCT": "2.0",
     "BREAKEVEN_AFTER_PCT": "1.0"
    },
-   "days": 13,
-   "wide_n": 48,
-   "wide_avg": -0.09300406883127099,
-   "wide_se": 0.13593574042866716,
-   "wide_first": 0.2695392254409554,
-   "wide_second": -0.45554736310349736,
-   "small_total": -889.2600000000004,
-   "small_n": 8,
+   "days": 14,
+   "wide_n": 57,
+   "wide_avg": -0.10812363569204005,
+   "wide_se": 0.12460106867384663,
+   "wide_first": 0.09392300098702222,
+   "wide_second": -0.303203146968376,
+   "small_total": -32.030000000000484,
+   "small_n": 9,
    "small_worst": -2317.0,
-   "small_win_days": 2
+   "small_win_days": 3
   },
   {
    "name": "가짜돈 + 볼린저 중간선에서 익절",
@@ -396,16 +396,16 @@
     "WATCH_COUNT": "10",
     "EXIT_AT_MEAN": "mean"
    },
-   "days": 13,
-   "wide_n": 177,
-   "wide_avg": -0.01125943926222803,
-   "wide_se": 0.08564888951217339,
-   "wide_first": -0.08690818250399884,
-   "wide_second": 0.03054644516085584,
-   "small_total": -9524.7,
-   "small_n": 17,
+   "days": 14,
+   "wide_n": 226,
+   "wide_avg": 0.06971844385738372,
+   "wide_se": 0.07758825499227064,
+   "wide_first": -0.1500349471352195,
+   "wide_second": 0.1788674791186105,
+   "small_total": -8760.765000000001,
+   "small_n": 20,
    "small_worst": -3402.9,
-   "small_win_days": 4
+   "small_win_days": 5
   },
   {
    "name": "실전 + 볼린저 중간선에서 익절",
@@ -415,16 +415,16 @@
     "TAKE_PROFIT_PCT": "2.0",
     "EXIT_AT_MEAN": "mean"
    },
-   "days": 13,
-   "wide_n": 48,
-   "wide_avg": -0.12885051592799077,
-   "wide_se": 0.11614240262595658,
-   "wide_first": 0.18202696166438753,
-   "wide_second": -0.4397279935203691,
-   "small_total": -2785.2700000000004,
-   "small_n": 8,
+   "days": 14,
+   "wide_n": 57,
+   "wide_avg": -0.13621022010800635,
+   "wide_se": 0.10472416752049152,
+   "wide_first": 0.06190894647459064,
+   "wide_second": -0.3274976912912035,
+   "small_total": -2227.4100000000003,
+   "small_n": 9,
    "small_worst": -2317.0,
-   "small_win_days": 3
+   "small_win_days": 4
   },
   {
    "name": "가짜돈 + RSI 33 미만",
@@ -439,16 +439,16 @@
     "WATCH_COUNT": "10",
     "RSI_BUY_BELOW": "33"
    },
-   "days": 13,
-   "wide_n": 128,
-   "wide_avg": 0.12343764396905746,
-   "wide_se": 0.120205604793038,
-   "wide_first": -0.07309626683954364,
-   "wide_second": 0.2228606812016439,
-   "small_total": 2647.495,
-   "small_n": 16,
+   "days": 14,
+   "wide_n": 172,
+   "wide_avg": 0.22576868423492313,
+   "wide_se": 0.10325460568053044,
+   "wide_first": -0.10209620004343878,
+   "wide_second": 0.3639596685175385,
+   "small_total": 6318.900000000001,
+   "small_n": 18,
    "small_worst": -3402.9,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "실전 + RSI 33 미만",
@@ -458,16 +458,16 @@
     "TAKE_PROFIT_PCT": "2.0",
     "RSI_BUY_BELOW": "33"
    },
-   "days": 13,
-   "wide_n": 22,
-   "wide_avg": -0.11105181074381204,
-   "wide_se": 0.23367088308504685,
-   "wide_first": 0.02609428500366398,
-   "wide_second": -0.18942100831379835,
-   "small_total": 2432.17,
-   "small_n": 2,
+   "days": 14,
+   "wide_n": 28,
+   "wide_avg": -0.09997329251455574,
+   "wide_se": 0.2075868825626218,
+   "wide_first": -0.06190648420220223,
+   "wide_second": -0.12460475671666683,
+   "small_total": 3289.3999999999996,
+   "small_n": 3,
    "small_worst": 0.0,
-   "small_win_days": 2
+   "small_win_days": 3
   },
   {
    "name": "가짜돈 + RSI 37 미만",
@@ -482,16 +482,16 @@
     "WATCH_COUNT": "10",
     "RSI_BUY_BELOW": "37"
    },
-   "days": 13,
-   "wide_n": 237,
-   "wide_avg": 0.04463283464304199,
-   "wide_se": 0.07790667810343292,
-   "wide_first": 0.029680479673662323,
-   "wide_second": 0.05225186902234373,
-   "small_total": -4379.3730000000005,
-   "small_n": 22,
+   "days": 14,
+   "wide_n": 295,
+   "wide_avg": 0.0943426276788639,
+   "wide_se": 0.07061183454763374,
+   "wide_first": -0.04572902687920482,
+   "wide_second": 0.16191488314406285,
+   "small_total": -3739.8100000000004,
+   "small_n": 26,
    "small_worst": -3402.9,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "실전 + RSI 37 미만",
@@ -501,16 +501,16 @@
     "TAKE_PROFIT_PCT": "2.0",
     "RSI_BUY_BELOW": "37"
    },
-   "days": 13,
-   "wide_n": 89,
-   "wide_avg": -0.1462612882759004,
-   "wide_se": 0.08927464692669275,
-   "wide_first": 0.06774279535727057,
-   "wide_second": -0.3057153113751258,
-   "small_total": -688.9440000000006,
-   "small_n": 16,
+   "days": 14,
+   "wide_n": 101,
+   "wide_avg": -0.15071956338450004,
+   "wide_se": 0.0839869528387641,
+   "wide_first": -0.09002345128569858,
+   "wide_second": -0.20148358441258857,
+   "small_total": 168.28599999999932,
+   "small_n": 17,
    "small_worst": -2619.98,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "가짜돈 + 감시 10종목",
@@ -524,16 +524,16 @@
     "WARMUP_PREV_DAY": "true",
     "WATCH_COUNT": "10"
    },
-   "days": 13,
-   "wide_n": 177,
-   "wide_avg": 0.09936237155545621,
-   "wide_se": 0.0963035514238941,
-   "wide_first": 0.06167180187637044,
-   "wide_second": 0.1201913705886352,
-   "small_total": -3094.010000000001,
-   "small_n": 17,
+   "days": 14,
+   "wide_n": 226,
+   "wide_avg": 0.1666652665779777,
+   "wide_se": 0.08560398087382134,
+   "wide_first": -0.031010777812889974,
+   "wide_second": 0.2648487323350312,
+   "small_total": -2030.7050000000006,
+   "small_n": 20,
    "small_worst": -3402.9,
-   "small_win_days": 5
+   "small_win_days": 6
   },
   {
    "name": "실전 + 감시 10종목",
@@ -543,29 +543,42 @@
     "TAKE_PROFIT_PCT": "2.0",
     "WATCH_COUNT": "10"
    },
-   "days": 13,
-   "wide_n": 48,
-   "wide_avg": -0.09300406883127099,
-   "wide_se": 0.13593574042866716,
-   "wide_first": 0.2695392254409554,
-   "wide_second": -0.45554736310349736,
-   "small_total": -1801.4750000000006,
-   "small_n": 11,
+   "days": 14,
+   "wide_n": 57,
+   "wide_avg": -0.10812363569204005,
+   "wide_se": 0.12460106867384663,
+   "wide_first": 0.09392300098702222,
+   "wide_second": -0.303203146968376,
+   "small_total": -944.2450000000006,
+   "small_n": 12,
    "small_worst": -2643.475,
-   "small_win_days": 4
+   "small_win_days": 5
   }
  ],
- "paper_change": null,
+ "paper_change": {
+  "name": "가짜돈 + RSI 33 미만",
+  "env": {
+   "STOP_LOSS_PCT": "1.0",
+   "TAKE_PROFIT_PCT": "2.0",
+   "MIN_DAY_CHANGE_PCT": "-1.0",
+   "MIN_DAY_CHANGE_FROM": "10:30",
+   "ENTRY_START": "09:05",
+   "FIRST_SCREEN": "09:05",
+   "WARMUP_PREV_DAY": "true",
+   "WATCH_COUNT": "10",
+   "RSI_BUY_BELOW": "33"
+  }
+ },
  "live_change": null,
  "journal": {
-  "live_5d": 236.0,
-  "paper_5d": -3017.0,
+  "live_5d": 5751.0,
+  "paper_5d": 292.0,
   "paper_days": [
-   "2026-12-04",
    "2026-12-07",
    "2026-12-08",
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ]
  }
 }
