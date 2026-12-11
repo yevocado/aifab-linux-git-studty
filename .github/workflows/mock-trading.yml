@@ -56,6 +56,8 @@ jobs:
       FIRST_SCREEN: "09:05"
       WARMUP_PREV_DAY: "true"
       WATCH_COUNT: "10"
+      # 12/11 기준 점검(14일): RSI 35→33 전 종목 건당 +0.17%→+0.23%(172건), 30만원 합계 -2,031→+6,319원 → 자동 교체
+      RSI_BUY_BELOW: "33"
       PYTHONUNBUFFERED: "1"
     steps:
       - name: 시작 시간 확인 (08:30~14:00 에만) · 정리 시각 계산
