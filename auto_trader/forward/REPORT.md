@@ -36,4 +36,4 @@
 - 설정: `{'entry_mode': 'bb', 'bar_minutes': 3, 'take_profit_pct': 2.0, 'stop_loss_pct': 2.0, 'entry_start': '10:30', 'entry_end': '14:00'}`
 - 사용한 데이터: 16거래일
 
-_갱신: 2026-12-14 17:49_
+_갱신: 2026-12-15 13:02_
