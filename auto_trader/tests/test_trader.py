@@ -105,3 +105,24 @@ def test_review_reads_only_strategy_settings_from_workflows():
     assert live.get("STOP_LOSS_PCT") == "1.0"
     for bad in ("DAILY_MAX_LOSS", "BUDGET_PER_TRADE", "MAX_POSITIONS", "NH_APP_KEY", "NH_MOCK"):
         assert bad not in live and bad not in TUNABLE
+
+
+def test_paper_limit_fills_on_touch():
+    """12/17: 실전은 주문가에 닿기만 해도 체결됐는데 가짜돈은 '뚫어야' 체결이라 미체결이 많았음."""
+    from datetime import datetime as _dt
+    from types import SimpleNamespace
+    from trader.models import Bar
+    b = PaperBroker(cash=1_000_000)
+    t = lambda m: _dt(2026, 12, 17, 9, m)
+    b.feed("047810", [Bar(t(13), 96600, 96800, 96600, 96800, 1)])
+    oid = b.place_limit("047810", "buy", 2, 96600)
+    po = SimpleNamespace(order_id=oid)
+    b.feed("047810", [Bar(t(13), 96600, 96800, 96600, 96800, 1), Bar(t(14), 96700, 96900, 96700, 96900, 1)])
+    assert b.order_status(po)[2] == 2          # 아직 안 닿음 (지금가 96,900)
+    b.feed("047810", [Bar(t(13), 96600, 96800, 96600, 96800, 1), Bar(t(14), 96700, 96900, 96600, 96900, 1)])
+    assert b.order_status(po) == (2, 96600, 0)  # 저가가 딱 주문가 → 체결
+    oid2 = b.place_limit("047810", "sell", 2, 97200)
+    po2 = SimpleNamespace(order_id=oid2)
+    assert b.order_status(po2)[2] == 2
+    b.feed("047810", b._bars["047810"] + [Bar(t(15), 96900, 97200, 96900, 97000, 1)])
+    assert b.order_status(po2) == (2, 97200, 0)

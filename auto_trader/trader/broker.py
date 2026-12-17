@@ -314,7 +314,10 @@ class PaperBroker:
     def get_cash(self) -> float:
         return self.cash
 
-    # ---- 지정가 주문 흉내: 주문 이후 봉에서 가격이 '뚫고' 지나가야 체결 (보수적) ----
+    # ---- 지정가 주문 흉내: 주문 이후 지금가나 봉의 저가/고가가 주문가에 닿으면 체결 ----
+    # 12/17: 예전엔 '뚫고 지나가야' 체결로 해서 가짜돈 매수 17번 중 8번이 미체결이었는데
+    #   실전(같은 방식으로 지금가에 지정가 주문)은 8번 중 7번이 30~60초 안에 체결됨.
+    #   예) 12/17 한국항공우주 96,600원: 실전은 체결, 가짜돈은 저가가 딱 96,600이라 미체결.
     def place_limit(self, code: str, side: str, qty: int, price: float) -> str | None:
         if side == "sell" and self.holdings.get(code, 0) < qty:
             return None
@@ -330,18 +333,23 @@ class PaperBroker:
     def order_status(self, po) -> tuple[int, float, int]:
         o = self.orders[po.order_id]
         if not o["filled"] and not o["canceled"]:
-            for b in self.get_minute_bars(o["code"], 400):
-                if o["after"] is not None and b.time <= o["after"]:
-                    continue
-                if (o["side"] == "buy" and b.low < o["price"]) or (o["side"] == "sell" and b.high > o["price"]):
-                    o["filled"] = o["qty"]
-                    if o["side"] == "buy":
-                        self.cash -= o["price"] * o["qty"]
-                        self.holdings[o["code"]] = self.holdings.get(o["code"], 0) + o["qty"]
-                    else:
-                        self.cash += o["price"] * o["qty"]
-                        self.holdings[o["code"]] -= o["qty"]
-                    break
+            try:
+                now_p = self.get_price(o["code"])
+            except Exception:
+                now_p = None
+            bars = [b for b in self.get_minute_bars(o["code"], 400)
+                    if o["after"] is None or b.time > o["after"]]
+            lows = [b.low for b in bars] + ([now_p] if now_p else [])
+            highs = [b.high for b in bars] + ([now_p] if now_p else [])
+            if (o["side"] == "buy" and lows and min(lows) <= o["price"]) or \
+               (o["side"] == "sell" and highs and max(highs) >= o["price"]):
+                o["filled"] = o["qty"]
+                if o["side"] == "buy":
+                    self.cash -= o["price"] * o["qty"]
+                    self.holdings[o["code"]] = self.holdings.get(o["code"], 0) + o["qty"]
+                else:
+                    self.cash += o["price"] * o["qty"]
+                    self.holdings[o["code"]] -= o["qty"]
         open_qty = 0 if (o["filled"] or o["canceled"]) else o["qty"]
         return o["filled"], o["price"], open_qty
 

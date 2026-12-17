@@ -27,18 +27,24 @@ def test_tick_size():
     assert tick_size(250_000) == 500 and tick_size(600_000) == 1000
 
 
-def test_limit_buy_fills_only_when_price_trades_through():
+def test_limit_buy_fills_when_price_touches():
+    # 12/17: 실전은 지금가에 낸 지정가가 30~60초 안에 거의 다 체결됨 → 닿으면 체결로 맞춤
     bars = mkbars([10000, 10000, 9990, 10050])
     br = ReplayBroker({"A": bars}, cash=10**7)
-    s = Settings()
-    eng = Engine(br, s, persist=False)
+    eng = Engine(br, Settings(), persist=False)
     br.now = bars[1].time
-    assert eng._place("A", "A", "buy", 10, 10000, br.now, 2, "test")
+    assert eng._place("A", "A", "buy", 10, 9990, br.now, 2, "test")
     eng._process_pending(br.now)
-    assert "A" in eng.pending                       # 아직 체결 X
-    br.now = bars[2].time                           # 저가 9990 < 10000 → 체결
+    assert "A" in eng.pending                       # 지금가 10000 > 9990 → 아직 체결 X
+    br.now = bars[2].time                           # 저가 9990 = 주문가 → 체결
     eng._process_pending(br.now)
-    assert "A" in eng.positions and eng.positions["A"].entry_price == 10000
+    assert "A" in eng.positions and eng.positions["A"].entry_price == 9990
+    br2 = ReplayBroker({"A": bars}, cash=10**7)
+    eng2 = Engine(br2, Settings(), persist=False)
+    br2.now = bars[1].time
+    eng2._place("A", "A", "buy", 10, 10000, br2.now, 2, "test")
+    eng2._process_pending(br2.now)                  # 지금가 = 주문가 → 바로 체결
+    assert "A" in eng2.positions
 
 
 def test_limit_buy_cancelled_after_wait():
