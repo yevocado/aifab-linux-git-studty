@@ -143,3 +143,18 @@ def test_naver_feed_warmup_adds_previous_day(monkeypatch):
     bars = feed.get_minute_bars("005930", 400)
     assert len(bars) == 160 and bars[0].time.date() == prev[-1].time.date()
     assert len(data.NaverBarFeed().get_minute_bars("005930", 400)) == 10
+
+
+def test_time_exit_sells_at_market_right_away():
+    """12/21: 보유시간 초과는 지정가로 기다리지 않고 바로 시장가."""
+    from trader.models import Position
+    bars = mkbars([10000] * 80)
+    br = ReplayBroker({"A": bars}, cash=10**7)
+    s = Settings()
+    eng = Engine(br, s, persist=False)
+    br.now = bars[-1].time
+    br.holdings["A"] = 10
+    eng.positions["A"] = Position("A", "A", 10, 10000, bars[-1].time - timedelta(minutes=s.strategy.max_hold_minutes + 1),
+                                  peak=10000, tp_pct=2.0, sl_pct=1.0)
+    eng.step(br.now)
+    assert "A" not in eng.pending and "A" not in eng.positions

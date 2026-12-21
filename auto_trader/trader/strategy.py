@@ -37,7 +37,7 @@ def _t(s: str) -> time:
 class Signal:
     action: str  # "BUY" | "SELL" | "HOLD"
     reason: str = ""
-    kind: str = ""  # SELL 종류: "profit"(지정가 가능) / "stop"·"force"(즉시 시장가)
+    kind: str = ""  # SELL 종류: "profit"(지정가 가능) / "stop"·"force"·"time"(즉시 시장가)
 
 
 class MeanReversionStrategy:
@@ -228,5 +228,7 @@ class MeanReversionStrategy:
                 return Signal("SELL", f"평균회귀 목표 도달 {pnl_pct:+.2f}%", "profit")
         held_min = (now - pos.entry_time).total_seconds() / 60
         if held_min >= c.max_hold_minutes:
-            return Signal("SELL", f"보유시간 초과({held_min:.0f}분) {pnl_pct:+.2f}%", "profit")
+            # 12/21 사용자 요청("바꿔"): 시간 초과 정리는 바로 시장가. 지정가로 1분 기다리면
+            #   실전 5번 중 3번 안 팔렸고 그 사이 더 밀림 (오리온 115,100 → 114,500, 한국항공우주 97,200 → 97,000)
+            return Signal("SELL", f"보유시간 초과({held_min:.0f}분) {pnl_pct:+.2f}%", "time")
         return Signal("HOLD")
