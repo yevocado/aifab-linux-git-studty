@@ -143,3 +143,26 @@ def test_token_retries_when_call_limit_exceeded(tmp_path, monkeypatch):
     b, fake = make(tmp_path, monkeypatch, mock=False)
     assert b._token == "TKN"
     assert sum(c[0].endswith("/oauth2/token") for c in fake.calls) == 3
+
+
+def test_token_retries_when_server_unreachable(tmp_path, monkeypatch):
+    # 12/23: 나무 서버가 잠깐 응답이 없어서 가짜돈이 시작하자마자 죽음 → 쉬었다가 다시
+    import pytest
+    import requests
+    import trader.broker as br
+    monkeypatch.setattr(br._time, "sleep", lambda s: None)
+    down = {"n": 2}
+    orig = FakeSession.post
+
+    def post(self, url, **kw):
+        if url.endswith("/oauth2/token") and down["n"] > 0:
+            down["n"] -= 1
+            raise requests.ConnectTimeout("url?appsecretkey=SECRET")
+        return orig(self, url, **kw)
+    monkeypatch.setattr(FakeSession, "post", post)
+    b, _ = make(tmp_path, monkeypatch, mock=False)
+    assert b._token == "TKN" and down["n"] == 0
+    down["n"] = 99
+    with pytest.raises(RuntimeError) as e:
+        b._token_now(force=True)
+    assert "SECRET" not in str(e.value)      # 오류 문구에 키가 새면 안 됨

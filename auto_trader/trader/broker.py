@@ -405,12 +405,21 @@ class NhBroker:
             except Exception:
                 pass
         for attempt in range(6):
-            r = self.session.post(f"{self.LIVE_URL}/oauth2/token", params={
-                "appkey": self.cfg.app_key,
-                "appsecretkey": self.cfg.app_secret,
-                "grant_type": "client_credentials",
-                "scope": "oob",
-            }, headers={"content-type": "application/x-www-form-urlencoded"}, timeout=10)
+            try:
+                r = self.session.post(f"{self.LIVE_URL}/oauth2/token", params={
+                    "appkey": self.cfg.app_key,
+                    "appsecretkey": self.cfg.app_secret,
+                    "grant_type": "client_credentials",
+                    "scope": "oob",
+                }, headers={"content-type": "application/x-www-form-urlencoded"}, timeout=10)
+            except (requests.ConnectionError, requests.Timeout) as e:
+                # 12/23 가짜돈 미시작 원인: 나무 서버가 잠깐 응답 없음. 토큰 요청은 주문이 아니라 다시 보내도 안전함
+                # (원래 오류에는 키가 든 주소가 있어서 종류만 남김)
+                if attempt == 5:
+                    raise RuntimeError(f"나무 서버 접속 실패 ({type(e).__name__})") from None
+                log.info("나무 서버 접속 실패(%s) → %d초 쉬고 다시", type(e).__name__, 5 * (attempt + 1))
+                _time.sleep(5 * (attempt + 1))
+                continue
             # 실전·가짜돈 작업이 같은 순간에 토큰을 받으면 '호출 건수 초과'(IGW42903/429)가 남 → 쉬고 다시
             busy = r.status_code == 429 or "IGW42903" in r.text
             if not busy or attempt == 5:
