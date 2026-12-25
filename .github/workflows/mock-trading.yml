@@ -66,7 +66,10 @@ jobs:
         run: |
           # 시간 밖이면 '실패'가 아니라 조용히 건너뜀 (예약 실행이 늦게 돌면 실패 메일이 가던 문제)
           now=$(TZ=Asia/Seoul date +%H%M)
-          if [ "$now" -lt 0830 ] || [ "$now" -ge 1400 ]; then echo "on=false" >> "$GITHUB_OUTPUT"; echo "지금(${now})은 시작 시간이 아님 → 건너뜀"
+          md=$(TZ=Asia/Seoul date +%m%d)
+          # 해마다 날짜가 같은 휴장일 (설·추석·대체공휴일은 여기 없음)
+          if [[ " 0101 0301 0501 0505 0606 0815 1003 1009 1225 1231 " == *" $md "* ]]; then echo "on=false" >> "$GITHUB_OUTPUT"; echo "오늘(${md})은 주식시장 휴장 → 건너뜀"
+          elif [ "$now" -lt 0830 ] || [ "$now" -ge 1400 ]; then echo "on=false" >> "$GITHUB_OUTPUT"; echo "지금(${now})은 시작 시간이 아님 → 건너뜀"
           else
             echo "on=true" >> "$GITHUB_OUTPUT"
             # 작업 제한(355분)에 걸리기 전에 정리: 시작 + 340분, 최대 15:15
