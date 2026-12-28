@@ -11,3 +11,4 @@ forward/.m_new_stock.mst
 /tuned.json
 !live/*.log
 !mock/*.log
+!live/state.json

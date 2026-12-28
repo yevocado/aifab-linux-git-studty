@@ -124,7 +124,7 @@ jobs:
           [ -f data/journal.csv ] && cp data/journal.csv live/journal.csv || true
           [ -f state.json ] && cp state.json live/state.json || true
           python main.py report > live/REPORT.md || true
-          [ -f trader.log ] && cp trader.log "live/log_$(date +%F).log" || true
+          [ -f trader.log ] && cat trader.log >> "live/log_$(date +%F).log" || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add live

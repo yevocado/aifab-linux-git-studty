@@ -32,6 +32,13 @@ def append(trades: list[Trade], mode: str, params: str = "", path: str = PATH) -
             })
 
 
+def load(path: str = PATH) -> list[dict]:
+    if not os.path.exists(path):
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
 def report(path: str = PATH) -> str:
     if not os.path.exists(path):
         return "아직 매매 일지가 없습니다 (data/journal.csv)."

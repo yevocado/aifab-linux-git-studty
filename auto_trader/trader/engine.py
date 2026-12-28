@@ -69,6 +69,20 @@ class Engine:
         if self.positions:
             log.warning("이전 실행에서 남은 포지션 복구: %s", list(self.positions))
 
+    def resume_today(self):
+        """같은 날 두 번째로 켜졌으면 매매일지에서 오늘 손익·횟수를 이어받음 → 하루 한도를 0부터 다시 세지 않게.
+
+        12/28: 가짜돈이 아침에 목표를 채우고 끝났는데 점심에 예약 실행으로 또 켜져서 한도를 새로 셈.
+        """
+        if self.trade_count or self.realized_pnl or not self.journal_mode:
+            return
+        from . import journal
+        rows = [r for r in journal.load() if r["date"] == self.day and r["mode"] == self.journal_mode]
+        if rows:
+            self.realized_pnl = sum(float(r["pnl"]) for r in rows)
+            self.trade_count = len(rows)
+            log.info("오늘 앞서 한 매매 %d번, 손익 %+.0f원 이어받음", self.trade_count, self.realized_pnl)
+
     def _save(self):
         if not self.persist:
             return

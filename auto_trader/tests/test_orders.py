@@ -158,3 +158,25 @@ def test_time_exit_sells_at_market_right_away():
                                   peak=10000, tp_pct=2.0, sl_pct=1.0)
     eng.step(br.now)
     assert "A" not in eng.pending and "A" not in eng.positions
+
+
+def test_second_run_same_day_keeps_daily_limits(tmp_path, monkeypatch):
+    """12/28: 같은 날 두 번 켜져도 하루 목표·손실한도를 이어서 셈 (다른 모드·다른 날은 무시)."""
+    from trader import journal
+    from trader.models import Trade
+    monkeypatch.chdir(tmp_path)
+    now = datetime.now().replace(hour=10, minute=0)
+
+    def tr(pnl, t):
+        return Trade("A", "A", 1, 10000, 9900, t, t, "x", pnl)
+    journal.append([tr(-2000, now), tr(-1200, now)], "real")
+    journal.append([tr(9999, now)], "paper")
+    journal.append([tr(-500, now - timedelta(days=3))], "real")
+    s = Settings()
+    s.risk.daily_max_loss = 3000
+    eng = Engine(ReplayBroker({"A": mkbars([10000] * 5)}, cash=10**7), s, persist=False)
+    eng.journal_mode = "real"
+    eng.resume_today()
+    assert eng.realized_pnl == -3200 and eng.trade_count == 2
+    eng._check_daily_limits()
+    assert eng.halted_reason and eng.done_for_today

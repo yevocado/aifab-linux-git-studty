@@ -259,6 +259,7 @@ def cmd_run(s, args):
     engine.market_codes = MARKET_CODES
     engine.journal_mode = "paper" if args.paper else ("mock" if mock else "real")
     engine.journal_params = str(tuned.get("params") if tuned else "")
+    engine.resume_today()
     screener = make_screener(s, broker)
     extra = parse_watch(args.watch)
     # 백테스트로 검증한 기본 종목들도 항상 후보에 포함 (뉴스 키가 없어도 매매 가능)
